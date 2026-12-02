@@ -6,11 +6,11 @@ import { StoreSource } from "./store-source.mjs";
 import { warmChoices, resetRestrictedCache } from "./choice-resolver.mjs";
 import { resetToolCache } from "./tool-source.mjs";
 import { resetWeaponIcons } from "./weapon-source.mjs";
-import { getEnabledPacks, resetPackIndexes } from "./compendium-util.mjs";
+import { getEnabledPacks, primeItemIndexes, resetPackIndexes } from "./compendium-util.mjs";
 import { invalidateJournalIndex, warmSourcePages } from "./journal-source.mjs";
 import { invalidateRulesPages, warmRulesPages } from "./rules-source.mjs";
 import { invalidateArtCache, resolveArtFor } from "./art-cache.mjs";
-import { foundryPregens, invalidatePregenCache } from "./premades.mjs";
+import { foundryPregens, hasFoundryPregens, invalidatePregenCache } from "./premades.mjs";
 import { resetWarcraftDocs } from "./warcraft.mjs";
 import { resetSpecializations, warmSpecializations } from "./specializations.mjs";
 
@@ -144,7 +144,9 @@ export function warmSources() {
   lastPct = 0;
   warmTrace = { startedAt: Date.now(), phases: {} };
   warming = (async () => {
-    await phase("index", () => source.load(), () => {});
+    // Every Item pack indexed once with the full field set first, so the readers below — ours,
+    // the Compendium Browser's and dnd5e's own — find it there instead of racing to fetch it.
+    await phase("index", async () => { await primeItemIndexes(); await source.load(); }, () => {});
     const classes = source.classes();
     const species = source.species();
     const backgrounds = source.backgrounds();
@@ -166,10 +168,6 @@ export function warmSources() {
       phase("choices", t => warmChoices(source, t), tick, origins),
       phase("equipment", t => equipment.warmAll(source, t), tick, classes.length + backgrounds.length),
       phase("spellLists", t => spells.warmLists(MAGIC_INITIATE_LISTS, 1, t), tick, MAGIC_INITIATE_LISTS.length),
-      // The entry chooser counts the ready-made characters, which means reading every one in full.
-      // Done here it overlaps the phases above; left to the chooser's first render it ran on its
-      // own after the warm, holding a "100%" spinner up for a further seventeen seconds. Untracked
-      // by the bar, which counts origins. Ember never shows the chooser, so it is spared the reads.
       // The class step awaits both of these before it renders, so left cold they sat behind the
       // first class click: over a second in the harness world, more in one with more journal packs.
       // Likewise the specialization index (World of Warcraft's class pages, read whole along with
@@ -179,9 +177,17 @@ export function warmSources() {
         warmSourcePages(), warmRulesPages(), warmSpecializations(),
         resolveArtFor(classes.map(card => ({ card, category: "class" })))
       ]), () => {}),
-      emberActive() ? null : phase("pregens", () => foundryPregens(), tick)
+      // The entry chooser asks only whether there are ready-made characters, which the indexes
+      // answer. Reading the characters themselves — some seventy large documents — was the warm's
+      // slowest phase, and held the server's queue in front of everything the first window needs.
+      // Ember never shows the chooser, so it is spared even this.
+      emberActive() ? null : phase("pregens", () => hasFoundryPregens(), tick)
     ]);
     emit(100);
+    // The shelf itself, read now that the warm is done, so it is there before the player opens it:
+    // the Ready-made path is a click past the chooser. One opened sooner awaits this same read.
+    // Untimed and unawaited, and nothing the first window waits on.
+    if ( !emberActive() ) foundryPregens().catch(err => log("ready-made characters failed to load", err));
     return cache;
   })();
   // Drop a failed warm so the next open can retry; swallow here so it isn't an unhandled rejection

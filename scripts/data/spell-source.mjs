@@ -1,7 +1,7 @@
 import { DEFAULT_CANTRIPS, DEFAULT_LEVEL1_SPELLS, FALLBACK_CANTRIP_SCALES, log } from "../config.mjs";
 import { spellbookRule } from "./spellbook.mjs";
 import { advancementArray, advancementTitle} from "./advancement-util.mjs";
-import { getEnabledPacks, isUsableItemPack, packIndex, ITEM_INDEX_FIELDS } from "./compendium-util.mjs";
+import { getEnabledPacks, indexEntryFor, isUsableItemPack, loadDocument, packIndex, itemIndexFields } from "./compendium-util.mjs";
 import { forEachLimit, WARM_CONCURRENCY } from "./concurrency.mjs";
 
 /** The class spell lists a Magic Initiate-style feat can draw from — warmed up front so the
@@ -80,7 +80,7 @@ export async function spellAlternatives(uuid, level) {
       seen.set(candidate, list.label);
     }
   }
-  const docs = await Promise.all([...seen.keys()].map(u => fromUuid(u).catch(() => null)));
+  const docs = await Promise.all([...seen.keys()].map(u => loadDocument(u)));
   const out = [];
   [...seen.keys()].forEach((u, i) => {
     const doc = docs[i];
@@ -229,7 +229,7 @@ export class SpellSource {
         const all = await browser.fetch(Item, {
           types: new Set(["spell"]),
           // A superset of SPELL_INDEX_FIELDS, shared with every other fetch — see ITEM_INDEX_FIELDS.
-          indexFields: new Set(ITEM_INDEX_FIELDS)
+          indexFields: new Set(itemIndexFields())
         });
         const map = new Map();
         for ( const e of all ) if ( e.uuid ) map.set(e.uuid, e);
@@ -349,7 +349,7 @@ export class SpellSource {
    *   would come back empty.
    */
   async #resolveAtLevel(classUuid, maxSpellLevel, listType, staged = null, listOverride = "") {
-    const doc = staged ?? await fromUuid(classUuid);
+    const doc = staged ?? await loadDocument(classUuid);
     const progression = doc?.system?.spellcasting?.progression;
     if ( !doc || !progression || progression === "none" ) return { isSpellcaster: false };
 
@@ -410,7 +410,7 @@ export class SpellSource {
   }
 
   async #resolve(classUuid, listOverride = "") {
-    const doc = await fromUuid(classUuid);
+    const doc = await loadDocument(classUuid);
     const progression = doc?.system?.spellcasting?.progression;
     if ( !doc || !progression || progression === "none" ) return { isSpellcaster: false };
 
@@ -470,7 +470,7 @@ export class SpellSource {
     if ( !uuid ) return Promise.resolve({ enriched: "", source: "" });
     if ( !this.#descriptions.has(uuid) ) {
       const promise = (async () => {
-        const doc = await fromUuid(uuid);
+        const doc = await loadDocument(uuid);
         const raw = doc?.system?.description?.value ?? "";
         const enriched = raw
           ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(raw, { relativeTo: doc, secrets: false })
@@ -755,9 +755,20 @@ async function fetchSpellsByUuids(uuids, maxLevel = 1, poolPromise = null) {
   }
   // Reconcile the misses concurrently (capped) — sequential fromUuid awaits made this loop the
   // slowest part of a cold list load. Order doesn't matter: every caller sorts the result.
+  // A miss is a spell in a pack the browser does not search (a legacy pack, a module's own spells),
+  // or a list entry naming a spell that no longer exists. Its pack's index answers both — one
+  // request per pack rather than one per spell, and nothing for a dangling reference, which
+  // `fromUuid` would ask the server about again for every list that names it.
   const misses = [...uuids].filter(uuid => !settled.has(uuid));
   await forEachLimit(misses, WARM_CONCURRENCY, async uuid => {
-    const doc = await fromUuid(uuid).catch(() => null);
+    const entry = await indexEntryFor(uuid, { fields: [...SPELL_INDEX_FIELDS] });
+    if ( entry === null ) return;
+    const within = entry ? withinLevel(entry, maxLevel) : null;
+    if ( within !== null ) {
+      if ( within && (entry.type === "spell") ) found.set(uuid, buildSpellFromEntry(entry));
+      return;
+    }
+    const doc = await loadDocument(uuid);
     if ( doc?.type === "spell" && (doc.system?.level ?? 99) <= maxLevel ) found.set(uuid, buildSpellFromEntry(doc));
   });
   return [...found.values()];

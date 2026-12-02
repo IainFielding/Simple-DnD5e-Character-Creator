@@ -2,6 +2,7 @@ import { log, t } from "../config.mjs";
 import { slugify } from "./origin-art.mjs";
 import { isPlaceholderName } from "../state/creator-state.mjs";
 import { getEnabledPacks, packIndex } from "./compendium-util.mjs";
+import { forEachLimit } from "./concurrency.mjs";
 
 /**
  * Ready-made characters: the third way into the creator.
@@ -36,6 +37,27 @@ export const DEFAULT_PREGEN_LEVEL = 1;
  * with no hint is filtered on `type` from the index instead, which is cheap, and only the
  * characters are loaded.
  */
+/**
+ * Characters per request when a pack's ready-made characters are loaded (see {@link readPregenPack}).
+ *
+ * Small on purpose. Each response is built into Actor5e documents in one go, every embedded item
+ * validated as a data model, at roughly 70ms a character. Fetched all at once, the dnd5e pack's 48
+ * froze the browser for 2.6s in the `ready` warm; one request each cost 48 round trips queued
+ * behind the rest of the warm. Four at a time keeps each build to a few hundred milliseconds, so
+ * the page stays responsive between them. (The index cannot stand in: Foundry indexes embedded
+ * items only by name and type, and a card needs each class item's levels.)
+ */
+const PREGEN_CHUNK = 4;
+
+/**
+ * How many of those requests are in flight at once. Not all of them: a character is a large
+ * document, and a dozen such requests side by side held the server's queue for seconds in the
+ * `ready` warm, in front of the small class and feature reads the first window is waiting on —
+ * every other phase finished a second or two sooner with them one at a time. One at a time made
+ * the characters themselves the slowest phase; two keeps the queue clear and halves that.
+ */
+const PREGEN_LANES = 2;
+
 export const PREGEN_SOURCES = [
   { pack: "dnd5e.actors24", idHint: /Lv\d\d/ },
   // `describe: false` because these characters' biographies are not biographies. Every one of the
@@ -168,26 +190,63 @@ export function foundryPregens() {
 }
 
 /**
+ * The pack a pregen source names, and the ids of its entries that could be characters — from the
+ * index alone, nothing loaded. No pack when it is not installed or the GM has switched it off.
+ * Throws when the index cannot be read; the callers each decide what that means.
+ * @param {{pack: string, idHint?: RegExp}} source
+ * @returns {Promise<{pack: CompendiumCollection|null, ids: string[]}>}
+ */
+async function candidateIds({ pack: packId, idHint }) {
+  const pack = game.packs?.get(packId);
+  if ( !pack ) return { pack: null, ids: [] };
+  // A pack the GM has switched off in dnd5e's source configuration is not offered, as it isn't on
+  // any other shelf — installed is not the same as wanted.
+  const enabled = getEnabledPacks();
+  if ( enabled && !enabled.has(packId) ) return { pack: null, ids: [] };
+  const index = await packIndex(pack);
+  const ids = [...index].filter(e => {
+    if ( idHint && !idHint.test(String(e._id)) ) return false;
+    // `type` is in every index; filtering on it here is what keeps a 166-actor pack of monsters
+    // from being loaded in full to find twelve characters.
+    return !e.type || e.type === "character";
+  }).map(e => e._id);
+  return { pack, ids };
+}
+
+/**
+ * Whether this world has any of Foundry's ready-made characters to offer, from the packs' indexes.
+ *
+ * All the entry chooser needs to know: it hides the Ready-made path, and moves a recommendation off
+ * it, when there is nothing to show. Reading the characters themselves to answer that put some
+ * seventy large documents in front of the first window — the slowest part of the `ready` warm. The
+ * shelf is still read in full, after the warm (see `source-cache.mjs`), before anyone opens it.
+ *
+ * Counts a candidate the shelf would drop — a character sheet with no class levels — as one. Such
+ * a pack offers nothing, so the path would open on an empty shelf; no pack this reads ships one.
+ * @returns {Promise<boolean>}
+ */
+export async function hasFoundryPregens() {
+  const found = await Promise.all(PREGEN_SOURCES.map(source => candidateIds(source)
+    .then(({ ids }) => ids.length > 0)
+    .catch(() => false)));
+  return found.some(Boolean);
+}
+
+/**
  * The characters in one pack, or an empty list if it is absent or unreadable.
  * @param {{pack: string, idHint?: RegExp, describe?: boolean}} source
  * @returns {Promise<object[]>}
  */
-async function readPregenPack({ pack: packId, idHint, describe = true }) {
-  const pack = game.packs?.get(packId);
-  if ( !pack ) return [];
-  // A pack the GM has switched off in dnd5e's source configuration is not offered, as it isn't on
-  // any other shelf — installed is not the same as wanted.
-  const enabled = getEnabledPacks();
-  if ( enabled && !enabled.has(packId) ) return [];
+async function readPregenPack(source) {
+  const { describe = true } = source;
   try {
-    const index = await packIndex(pack);
-    const wanted = [...index].filter(e => {
-      if ( idHint && !idHint.test(String(e._id)) ) return false;
-      // `type` is in every index; filtering on it here is what keeps a 166-actor pack of monsters
-      // from being loaded in full to find twelve characters.
-      return !e.type || e.type === "character";
-    });
-    const docs = await Promise.all(wanted.map(e => pack.getDocument(e._id).catch(() => null)));
+    const { pack, ids } = await candidateIds(source);
+    if ( !pack ) return [];
+    // A few characters per request, two requests at a time — see PREGEN_CHUNK and PREGEN_LANES.
+    const chunks = [];
+    for ( let i = 0; i < ids.length; i += PREGEN_CHUNK ) chunks.push(ids.slice(i, i + PREGEN_CHUNK));
+    const docs = [];
+    await forEachLimit(chunks, PREGEN_LANES, async chunk => docs.push(...await pack.getDocuments({ _id__in: chunk })));
 
     return docs
       // A character with no class levels is not a finished hero — it is a blank sheet someone left
@@ -221,7 +280,7 @@ async function readPregenPack({ pack: packId, idHint, describe = true }) {
       // copies side by side.
       .sort((a, b) => (a.level - b.level) || a.name.localeCompare(b.name, game.i18n?.lang ?? "en"));
   } catch ( err ) {
-    log(`could not read ready-made characters from ${packId}`, err);
+    log(`could not read ready-made characters from ${source.pack}`, err);
     return [];
   }
 }

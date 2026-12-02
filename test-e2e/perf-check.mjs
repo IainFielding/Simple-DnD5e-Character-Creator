@@ -49,7 +49,7 @@ const LAST = new URL("./perf-last.json", import.meta.url);
 const BUDGETS = [
   ["click.class", 750],
   ["step.", 1000],
-  ["open", 2000],   // ~1.47s on the release machine (3.5.1)
+  ["open", 500],   // ~40–70ms once the warm has settled
   ["levelup.open", 3000]
 ];
 
@@ -103,7 +103,8 @@ const rows = Object.entries(metrics).map(([metric, ms]) => {
     spread: `${Math.min(...samples[metric])}–${Math.max(...samples[metric])}`, verdict };
 });
 console.table(rows);
-if ( baseline ) console.log(`baseline: ${baseline.meta?.git?.commit ?? "?"} on ${baseline.meta?.versions?.module ?? "?"}`
+if ( baseline ) console.log(`baseline: ${baseline.meta?.git?.sha ?? "?"}${baseline.meta?.git?.dirty ? " (dirty)" : ""}`
+  + ` on ${baseline.meta?.versions?.module ?? "?"}`
   + ` (${baseline.meta?.startedAt ?? "?"}); tolerance ${TOLERANCE * 100}% and ${NOISE_FLOOR_MS}ms`);
 
 if ( UPDATE ) {
@@ -147,12 +148,10 @@ async function measureInWorld() {
   const chatBefore = new Set(game.messages.map(m => m.id));
   const shots = await import(`${M}/test-e2e/in-world/shots.mjs?v=${Date.now()}`);
   try {
-    // Timed to the frame the stage first has content: openCreator's own wait polls every 500ms
-    // and then settles for another 500ms, which would swamp the thing being measured.
-    let t0 = now();
-    const opened = until(stageReady).then(() => ms(t0));
-    await shots.openCreator();
-    out.open = await opened;
+    // From constructing the window to the first frame with stage content; the windows already open
+    // are closed before the clock starts (see shots.openCreatorTimed).
+    out.open = await shots.openCreatorTimed();
+    let t0;
     await shots.entryPath("custom");
     await shots.goto("class");
     await shots.picker(true);

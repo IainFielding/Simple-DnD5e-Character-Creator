@@ -839,7 +839,7 @@ checked two ways:
 
 | Check | Fails when | Needs |
 | --- | --- | --- |
-| Budget | an interactive path is over its absolute ceiling: class click 750ms, any step render 1s, open 2s, level-up 3s | nothing |
+| Budget | an interactive path is over its absolute ceiling: class click 750ms, any step render 1s, open 500ms, level-up 3s | nothing |
 | Baseline | a metric is both 50% slower (`--tolerance`) **and** 100ms slower (`--floor`) than `perf-baseline.json` | a baseline |
 
 Timings belong to one machine, so `perf-baseline.json` is gitignored. Write it on the machine that

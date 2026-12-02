@@ -75,7 +75,11 @@ async function buildIndex() {
  */
 async function scanPack(pack) {
   try {
-    const index = await packIndex(pack);
+    // `pages` must be asked for: a journal index carries only id, name, sort and folder by default,
+    // and without it every pack fell through to loading every entry — fifteen whole books in the
+    // `ready` warm. Asked for, each entry lists its pages by name and type (no deeper: a nested
+    // path such as `pages.system.item` makes the server throw), which is all the narrowing needs.
+    const index = await packIndex(pack, { fields: ["pages"] });
     // Narrow by the index where we can: only entries that actually contain a class/subclass page
     // are worth loading. Some index shapes omit `pages` entirely, in which case every entry in
     // this pack has to be loaded — correctness first, and the result is cached either way.
@@ -87,9 +91,12 @@ async function scanPack(pack) {
         if ( entry.pages.some(page => PAGE_TYPES.has(page.type)) ) wanted.push(entry._id);
       }
     }
-    return indexCarriesPages
-      ? await Promise.all(wanted.map(id => pack.getDocument(id).catch(() => null)))
-      : await pack.getDocuments();
+    if ( !indexCarriesPages ) return await pack.getDocuments();
+    // The wanted entries in one request rather than one each, returned in index order: the first
+    // page to claim an item wins, and the per-entry loads this replaces kept that order.
+    if ( !wanted.length ) return [];
+    const byId = new Map((await pack.getDocuments({ _id__in: wanted })).map(doc => [doc.id, doc]));
+    return wanted.map(id => byId.get(id)).filter(Boolean);
   } catch ( err ) {
     // A single unreadable pack must not cost us every other book's pages.
     log(`could not scan journal pack ${pack.collection}`, err);

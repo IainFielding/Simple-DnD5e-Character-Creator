@@ -4,10 +4,11 @@ import {
   thresholdRoll, thresholdRollAll
 } from "../scripts/app/threshold.mjs";
 import {
-  PREGEN_SOURCES, availablePremades, findCard, foundryPregens, invalidatePregenCache,
+  PREGEN_SOURCES, availablePremades, findCard, foundryPregens, hasFoundryPregens, invalidatePregenCache,
   portraitFor, profileFor
 } from "../scripts/data/premades.mjs";
 import { CreatorState } from "../scripts/state/creator-state.mjs";
+import { resetPackIndexes } from "../scripts/data/compendium-util.mjs";
 import { installFoundryShims } from "./helpers/foundry-shims.mjs";
 import { ENTRY_PATHS, SETTINGS, recommendedPath } from "../scripts/config.mjs";
 
@@ -401,9 +402,16 @@ describe("Foundry's pregenerated characters", () => {
     ]
   });
 
+  let requests;
   const pack = docs => ({
+    collection: "dnd5e.actors24",
     getIndex: async () => docs.map(d => ({ _id: d.id, name: d.name, type: d.type })),
-    getDocument: async id => docs.find(d => d.id === id) ?? null
+    getDocument: async id => docs.find(d => d.id === id) ?? null,
+    // The reader asks for its characters a few at a time, as Foundry's pack serves them.
+    getDocuments: async ({ _id__in: ids = [] } = {}) => {
+      requests.push(ids);
+      return docs.filter(d => ids.includes(d.id));
+    }
   });
 
   /** Only the dnd5e pack exists in these tests; the other sources contribute nothing. */
@@ -411,7 +419,25 @@ describe("Foundry's pregenerated characters", () => {
   /** The entries of the one group, flattened — what the card list is built from. */
   const entries = async () => (await foundryPregens()).flatMap(g => g.entries);
 
-  beforeEach(() => invalidatePregenCache());
+  beforeEach(() => { invalidatePregenCache(); resetPackIndexes(); requests = []; });
+
+  it("knows whether there are any from the index alone, loading no character", async () => {
+    game.packs = packs([doc("AkraLv0100000000", "Akra", "Cleric", "Dragonborn", "Acolyte")]);
+    expect(await hasFoundryPregens()).toBe(true);
+    expect(requests).toEqual([]);
+  });
+
+  it("says there are none in a world without the packs", async () => {
+    game.packs = { get: () => null };
+    expect(await hasFoundryPregens()).toBe(false);
+  });
+
+  it("loads the characters a few per request, not one request each nor all at once", async () => {
+    const roster = ["Akra", "Brin", "Cass", "Dell", "Eryn", "Fenn"].map(n => doc(`${n}Lv0100000000`.slice(0, 16), n, "Fighter", "Human", "Soldier"));
+    game.packs = packs(roster);
+    expect(await entries()).toHaveLength(6);
+    expect(requests.map(r => r.length)).toEqual([4, 2]);
+  });
 
   it("offers the pregens at every level, each carrying its level", async () => {
     // Level is read off the class items, not guessed from the id — the id only narrows the load.
