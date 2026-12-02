@@ -36,3 +36,6 @@ test-e2e/fixtures/
 test-e2e/BASELINES.md
 # Dropped by shell.mjs and screenshots.mjs when a run fails — a picture of the broken world.
 test-e2e/failure.png
+# perf-check.mjs: timings belong to one machine, so its accepted baseline and last run stay local.
+test-e2e/perf-baseline.json
+test-e2e/perf-last.json

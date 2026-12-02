@@ -2,6 +2,16 @@
 
 All notable changes to the Simple D&D Character Creator.
 
+## Unreleased
+
+### Changed
+
+- **The creator gets ready about 40% sooner after the world loads.** When a world loads, the
+  creator reads the spell lists in the background. It used to open every spell above 1st level on
+  every class's list one at a time, only to find it was too high a level and set it aside. It now
+  reads every spell's level from a single list. The spell lists offered are unchanged. In a world
+  with nine content modules, the background read went from about 25 seconds to about 14.
+
 ## 3.5.0 — dnd5e 6.1
 
 ### Added

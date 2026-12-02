@@ -821,6 +821,7 @@ node run.mjs --features               # party switch + card, level-up-ready card
 node run.mjs --spellbook              # Wizard spellbook at creation and level-up (both editions), Prepare tab,
                                       # granted spells as locked cards, legacy books, Cleric multi-swaps
 node probe-class-click.mjs            # first class click after the ready warm renders in < 750ms
+node perf-check.mjs                   # every timed path against budgets and the accepted baseline
 ```
 
 **`probe-class-click.mjs` is the timing check nothing else makes.** The suites above assert what a
@@ -829,6 +830,24 @@ warm never fills passes them all and ships. That happened with the World of Warc
 specializations: their index was built on the first class click (2.3s, against ~0.1s warmed). The unit test
 `test/warm-coverage.test.mjs` guards the code shape on every check-in (every cache
 `invalidateSources()` clears must be filled by `warmSources()`); this probe times the real click.
+
+**`perf-check.mjs` widens that to everything a player waits on**, so a release that is slower than
+the last one fails rather than ships. Over `--runs` fresh page loads (default 3) it takes the median of:
+the `ready` warm (total and per phase), opening the creator, the first class click, Quick Build,
+every step's render on first visit and on return, and opening the level-up window. Each metric is
+checked two ways:
+
+| Check | Fails when | Needs |
+| --- | --- | --- |
+| Budget | an interactive path is over its absolute ceiling: class click 750ms, any step render 1s, open 2s, level-up 3s | nothing |
+| Baseline | a metric is both 50% slower (`--tolerance`) **and** 100ms slower (`--floor`) than `perf-baseline.json` | a baseline |
+
+Timings belong to one machine, so `perf-baseline.json` is gitignored. Write it on the machine that
+runs the release checks, from a build you accept (`node perf-check.mjs --update`), and re-`--update`
+only on purpose — after a deliberate trade, or when the machine, Foundry or dnd5e changes. Each run's
+medians and raw samples go to `perf-last.json`; the table's `spread` column shows the min–max across
+runs, and a wide one means the machine was busy and the run should be repeated. The run builds one
+character in the `playwright` world for the level-up timing, then deletes it and its chat cards.
 
 `--only <text>` and `--limit <n>` narrow `--quick-build` and `--pregens` to matching classes or pregens.
 `--only <text>` also narrows `--spellbook` to cases whose name contains it. Its Ember case needs the
