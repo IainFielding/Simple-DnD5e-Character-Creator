@@ -2,7 +2,7 @@
 
 All notable changes to the Simple D&D Character Creator.
 
-## Unreleased
+## 3.6.0
 
 ### Changed
 
