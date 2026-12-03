@@ -1,0 +1,27 @@
+(node:28776) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+ "warm": {
+  "awaitedMs": 23863,
+  "totalMs": 25022,
+  "phases": [
+   "index 1161ms",
+   "origins 11563ms",
+   "classSpells 23861ms",
+   "choices 15147ms",
+   "equipment 12748ms",
+   "spellLists 23733ms",
+   "bookPages 14520ms",
+   "pregens 6914ms"
+  ]
+ },
+ "firstClickPaladinMs": 114,
+ "secondClickWizardMs": 61,
+ "coldClickRangerMs": 67,
+ "specCount": [
+  "Holy",
+  "Protection",
+  "Retribution"
+ ]
+}
+PASSED: class clicks 114ms / 61ms (budget 750ms)

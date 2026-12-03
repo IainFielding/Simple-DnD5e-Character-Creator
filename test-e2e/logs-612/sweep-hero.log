@@ -1,0 +1,17 @@
+(node:44380) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+sweeping 8 subclass(es) at level 20, one level at a time → test-e2e/sweep-results.jsonl
+
+hero axis, incremental, level 20 · 8 scenario(s) · 2026-11-27 15:20 · 14.371 / dnd5e 6.1.2 / module #{VERSION}# · Hotfix_ClassClickWarm@31f54b0+dirty
+[  1/8] PASS  Hero: Shaman 20 — Barbarian/Path of the Elements (33471ms)
+[  2/8] PASS  Hero: Priest 20 — Cleric/Discipline Domain (32603ms)
+[  3/8] PASS  Hero: Warrior 20 — Fighter/Battle Master (43518ms)
+[  4/8] PASS  Hero: Death Knight 20 — Paladin/Oath of the Ebon Blade (39759ms)
+[  5/8] PASS  Hero: Demon Hunter 20 — Ranger/Demon Hunter (41289ms)
+[  6/8] PASS  Hero: Hunter 20 — Ranger/Beast Master (34070ms)
+[  7/8] PASS  Hero: Evoker 20 — Sorcerer/Draconic Sorcery (34623ms)
+[  8/8] PASS  Hero: Mage 20 — Wizard/Abjurer (26933ms)
+
+8 identical, 0 differing, 0 errored (of 8)
+group sweep-results.jsonl by difference path to triage — one cause spans many subclasses

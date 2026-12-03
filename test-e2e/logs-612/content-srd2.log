@@ -1,0 +1,362 @@
+(node:12156) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+PASS   SRD barbarian/path-of-the-berserker-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Barbarian 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Barbarian 16: Ability Score Improvement
+  note: unanswered before the update: Barbarian 19: Epic Boon
+  note: scan: {"same":6,"refresh":17,"rebuild":8,"report":0}
+  note: decisions: {"carried":35,"ask":4}
+  note: to choose: Ability Score Improvement (Barbarian, level 16) wanted class:barbarian @16 id SI7lbuRXd2YfXXEi; candidates: Primal Champion/primal champion@20 [class:barbarian]
+  note: to choose: Epic Boon (Barbarian, level 19) wanted class:barbarian @19 id Ab9IuXTuVV9GY2s0; candidates: Primal Champion/primal champion@20 [class:barbarian]
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id 2oEywHTEWoMtpYcO, 28 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id 2oEywHTEWoMtpYcO, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 31 of 31
+  note: unanswered in the reference too: Barbarian 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Barbarian 16: Ability Score Improvement
+  note: unanswered in the reference too: Barbarian 19: Epic Boon
+
+PASS   SRD bard/college-of-lore-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Bard 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Bard 16: Ability Score Improvement
+  note: unanswered before the update: Bard 19: Epic Boon
+  note: scan: {"same":6,"refresh":8,"rebuild":10,"report":0}
+  note: decisions: {"carried":35,"ask":5,"none":14}
+  note: to choose: Ability Score Improvement (Bard, level 16) wanted class:bard @16 id qs1yWeyecJMaX17E; candidates: none
+  note: to choose: Epic Boon (Bard, level 19) wanted class:bard @19 id KMQMDuP3kQMIXti5; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Spells (Magical Discoveries, level 6) wanted class:bard @6 id oQwTWF2ZW1lXNbmd; candidates: none
+  note: planned class: id mLsehRZjrvb6SbJB, 24 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id mLsehRZjrvb6SbJB, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 24 of 24
+  note: left for the wrench: Bard 6: Choose Spells
+  note: unanswered in the reference too: Bard 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Bard 16: Ability Score Improvement
+  note: unanswered in the reference too: Bard 19: Epic Boon
+  note: repaired Bard 6: Choose Spells (1 step(s))
+
+PASS   SRD cleric/life-domain-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Cleric 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Cleric 16: Ability Score Improvement
+  note: unanswered before the update: Cleric 19: Epic Boon
+  note: scan: {"same":13,"refresh":12,"rebuild":9,"report":0}
+  note: decisions: {"carried":33,"ask":4}
+  note: to choose: Ability Score Improvement (Cleric, level 16) wanted class:cleric @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Cleric, level 19) wanted class:cleric @19 id GsYtOM3ismwNGVBK; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id vxZPCtUk4n8ayvb1, 21 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id vxZPCtUk4n8ayvb1, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 34 of 34
+  note: unanswered in the reference too: Cleric 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Cleric 16: Ability Score Improvement
+  note: unanswered in the reference too: Cleric 19: Epic Boon
+
+PASS   SRD druid/circle-of-the-land-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Druid 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Druid 16: Ability Score Improvement
+  note: unanswered before the update: Druid 19: Epic Boon
+  note: scan: {"same":4,"refresh":10,"rebuild":13,"report":0}
+  note: decisions: {"carried":33,"ask":6}
+  note: to choose: Ability Score Improvement (Druid, level 16) wanted class:druid @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Druid, level 19) wanted class:druid @19 id rXdhQDJgZhG0AXRZ; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Land Type (Circle of the Land Spells, level 3) wanted class:druid @3 id QM7OFjZqyGG50Aj1; candidates: none
+  note: to choose: Extra Druid Cantrip (Primal Order: Magician, level 1) wanted class:druid @1 id 5q6BGNFGfbiofo4a; candidates: none
+  note: planned class: id 7K1Bk9WTEBo0iAA3, 22 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id 7K1Bk9WTEBo0iAA3, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 27 of 27
+  note: left for the wrench: Druid 1: Extra Druid Cantrip, Two Cantrips, Level 1 Spell
+  note: left for the wrench: Druid 3: Choose Land Type
+  note: unanswered in the reference too: Druid 1: Extra Druid Cantrip, Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Druid 16: Ability Score Improvement
+  note: unanswered in the reference too: Druid 19: Epic Boon
+  note: repaired Druid 3: Choose Land Type (1 step(s))
+
+PASS   SRD fighter/champion-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Fighter 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Fighter 12: Ability Score Improvement
+  note: unanswered before the update: Fighter 14: Ability Score Improvement
+  note: unanswered before the update: Fighter 16: Ability Score Improvement
+  note: unanswered before the update: Fighter 19: Epic Boon
+  note: scan: {"same":4,"refresh":15,"rebuild":10,"report":0}
+  note: decisions: {"carried":36,"ask":7,"none":19}
+  note: to choose: Ability Score Improvement (Fighter, level 12) wanted class:fighter @12 id mhZh3LfLMa15tXee; candidates: none
+  note: to choose: Ability Score Improvement (Fighter, level 14) wanted class:fighter @14 id a70EF7pL9l3Y48QL; candidates: none
+  note: to choose: Ability Score Improvement (Fighter, level 16) wanted class:fighter @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Fighter, level 19) wanted class:fighter @19 id F4xsrA82RQCn3gEF; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Fighting Style (Additional Fighting Style, level 7) wanted class:fighter @7 id F4BJnjlTZ7nAuzjg; candidates: none
+  note: planned class: id N71QsLDOUARF3Um8, 24 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id N71QsLDOUARF3Um8, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 28 of 29
+  note: left for the wrench: Fighter 7: Choose Fighting Style
+  note: unanswered in the reference too: Fighter 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Fighter 12: Ability Score Improvement
+  note: unanswered in the reference too: Fighter 14: Ability Score Improvement
+  note: unanswered in the reference too: Fighter 16: Ability Score Improvement
+  note: unanswered in the reference too: Fighter 19: Epic Boon
+  note: repaired Fighter 7: Choose Fighting Style (1 step(s))
+
+PASS   SRD monk/warrior-of-the-open-hand-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Monk 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Monk 16: Ability Score Improvement
+  note: unanswered before the update: Monk 19: Epic Boon
+  note: scan: {"same":2,"refresh":24,"rebuild":6,"report":0}
+  note: decisions: {"carried":32,"ask":4}
+  note: to choose: Ability Score Improvement (Monk, level 16) wanted class:monk @16 id FOf5CkGnSs0OlppY; candidates: Monk/body and mind@20 [class:monk]
+  note: to choose: Epic Boon (Monk, level 19) wanted class:monk @19 id 29Ufd0MpG7PBckVs; candidates: Monk/body and mind@20 [class:monk]
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id DJ3527lTwxT3mhQM, 28 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id DJ3527lTwxT3mhQM, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 32 of 32
+  note: unanswered in the reference too: Monk 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Monk 16: Ability Score Improvement
+  note: unanswered in the reference too: Monk 19: Epic Boon
+
+PASS   SRD paladin/oath-of-devotion-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Paladin 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Paladin 16: Ability Score Improvement
+  note: unanswered before the update: Paladin 19: Epic Boon
+  note: scan: {"same":15,"refresh":17,"rebuild":11,"report":0}
+  note: decisions: {"carried":34,"ask":4}
+  note: to choose: Ability Score Improvement (Paladin, level 16) wanted class:paladin @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Paladin, level 19) wanted class:paladin @19 id 29Ufd0MpG7PBckVs; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id 7Z5b9aCTfAp1U8L7, 26 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id 7Z5b9aCTfAp1U8L7, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 43 of 43
+  note: unanswered in the reference too: Paladin 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Paladin 16: Ability Score Improvement
+  note: unanswered in the reference too: Paladin 19: Epic Boon
+
+PASS   SRD rogue/thief-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Rogue 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Rogue 12: Ability Score Improvement
+  note: unanswered before the update: Rogue 16: Ability Score Improvement
+  note: unanswered before the update: Rogue 19: Epic Boon
+  note: scan: {"same":2,"refresh":18,"rebuild":9,"report":0}
+  note: decisions: {"carried":35,"ask":5}
+  note: to choose: Ability Score Improvement (Rogue, level 12) wanted class:rogue @12 id mhZh3LfLMa15tXee; candidates: none
+  note: to choose: Ability Score Improvement (Rogue, level 16) wanted class:rogue @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Rogue, level 19) wanted class:rogue @19 id 29Ufd0MpG7PBckVs; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id zVaO27TQTASiVq6j, 25 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id zVaO27TQTASiVq6j, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 29 of 29
+  note: unanswered in the reference too: Rogue 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Rogue 12: Ability Score Improvement
+  note: unanswered in the reference too: Rogue 16: Ability Score Improvement
+  note: unanswered in the reference too: Rogue 19: Epic Boon
+
+PASS   SRD ranger/hunter-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Ranger 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Ranger 16: Ability Score Improvement
+  note: unanswered before the update: Ranger 19: Epic Boon
+  note: scan: {"same":10,"refresh":13,"rebuild":10,"report":0}
+  note: decisions: {"carried":37,"ask":4}
+  note: to choose: Ability Score Improvement (Ranger, level 16) wanted class:ranger @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Ranger, level 19) wanted class:ranger @19 id 29Ufd0MpG7PBckVs; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id L1cgTzi02GmXyXqK, 26 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id L1cgTzi02GmXyXqK, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 32 of 33
+  note: unanswered in the reference too: Ranger 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Ranger 16: Ability Score Improvement
+  note: unanswered in the reference too: Ranger 19: Epic Boon
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgrFavoredEne.system.advancement.DOENALOWWjAUHzb7.value.added.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar#2: Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar → <missing>
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgrFavoredEne.system.advancement.DOENALOWWjAUHzb7.value.added.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar: <missing> → Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar#2: {"name":"Hunter's Mark","system":{"description":{"value":"<p>You magically mark  → <missing>
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.system.prepared: 0 → 2
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.effects[1]: {"_id":"dnd5espellchange","type":"enchantment","name":"Spell Changes","img":"sys → <missing>
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.flags.dnd5e.cachedFor: .Item.Compendium.dnd5e.classes24.Item.phbrgrFavoredEne.Activity.<activity> → <missing>
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.flags.dnd5e.sourceId: <missing> → Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.flags.dnd5e.advancementOrigin: <missing> → Compendium.dnd5e.classes24.Item.phbrgrFavoredEne.DOENALOWWjAUHzb7
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.flags.dnd5e.advancementRoot: <missing> → Compendium.dnd5e.classes24.Item.phbrgrRanger0000.R77BAIzMfcPq0urg
+  note: by design: derived.itemsByType.spell[]: Hunter's Mark ×2 → Hunter's Mark
+
+PASS   SRD sorcerer/draconic-sorcery-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Sorcerer 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Sorcerer 16: Ability Score Improvement
+  note: unanswered before the update: Sorcerer 19: Epic Boon
+  note: scan: {"same":12,"refresh":17,"rebuild":8,"report":0}
+  note: decisions: {"carried":34,"ask":5,"none":16}
+  note: to choose: Ability Score Improvement (Sorcerer, level 16) wanted class:sorcerer @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Sorcerer, level 19) wanted class:sorcerer @19 id 29Ufd0MpG7PBckVs; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Elemental Affinity (Elemental Affinity, level 6) wanted class:sorcerer @6 id tIEBqrBkIEA8fkPQ; candidates: none
+  note: planned class: id oKwDsbWQHupQm2LG, 18 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id oKwDsbWQHupQm2LG, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 37 of 37
+  note: left for the wrench: Sorcerer 6: Choose Elemental Affinity
+  note: unanswered in the reference too: Sorcerer 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Sorcerer 16: Ability Score Improvement
+  note: unanswered in the reference too: Sorcerer 19: Epic Boon
+  note: repaired Sorcerer 6: Choose Elemental Affinity (1 step(s))
+
+PASS   SRD warlock/fiend-patron-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Warlock 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Warlock 16: Ability Score Improvement
+  note: unanswered before the update: Warlock 19: Epic Boon
+  note: scan: {"same":14,"refresh":21,"rebuild":10,"report":0}
+  note: decisions: {"carried":40,"ask":8,"none":36}
+  note: to choose: Ability Score Improvement (Warlock, level 16) wanted class:warlock @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Warlock, level 19) wanted class:warlock @19 id 29Ufd0MpG7PBckVs; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Level 7 Spell (Mystic Arcanum, level 13) wanted class:warlock @13 id hV2gBwZvAiky8P1e; candidates: none
+  note: to choose: Choose Level 8 Spell (Mystic Arcanum, level 15) wanted class:warlock @15 id YaKmnEYwyXBi3WHi; candidates: none
+  note: to choose: Choose Level 9 Spell (Mystic Arcanum, level 17) wanted class:warlock @17 id 6ZTc3KSWn0Ug1Kx7; candidates: none
+  note: to choose: Choose Origin Feat (Lessons of the First Ones, level 18) wanted class:warlock @18 id ysQ48LtppKVlaYwB; candidates: none
+  note: planned class: id nwYNhoYLlg1VrqZ6, 19 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id nwYNhoYLlg1VrqZ6, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 42 of 45
+  note: left for the wrench: Warlock 13: Choose Level 7 Spell
+  note: left for the wrench: Warlock 15: Choose Level 8 Spell
+  note: left for the wrench: Warlock 17: Choose Level 9 Spell
+  note: left for the wrench: Warlock 18: Choose Origin Feat
+  note: unanswered in the reference too: Warlock 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Warlock 16: Ability Score Improvement
+  note: unanswered in the reference too: Warlock 19: Epic Boon
+  note: repaired Warlock 13: Choose Level 7 Spell (1 step(s))
+  note: repaired Warlock 15: Choose Level 8 Spell (1 step(s))
+  note: repaired Warlock 17: Choose Level 9 Spell (1 step(s))
+  note: repaired Warlock 18: Choose Origin Feat (1 step(s))
+
+PASS   SRD wizard/evoker-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Wizard 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Wizard 16: Ability Score Improvement
+  note: unanswered before the update: Wizard 19: Epic Boon
+  note: scan: {"same":2,"refresh":13,"rebuild":6,"report":0}
+  note: decisions: {"carried":32,"ask":4}
+  note: to choose: Ability Score Improvement (Wizard, level 16) wanted class:wizard @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Wizard, level 19) wanted class:wizard @19 id 29Ufd0MpG7PBckVs; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id pCiV7oC710XJCftc, 17 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id pCiV7oC710XJCftc, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 21 of 21
+  note: unanswered in the reference too: Wizard 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Wizard 16: Ability Score Improvement
+  note: unanswered in the reference too: Wizard 19: Epic Boon
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbwzdOverchanne.system.uses.spent: 20 → 0
+
+FAIL   SRD sorcerer/draconic-bloodline at 20: built on the legacy package, updated to the installed one
+  error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.6T08zzKtmmpVwlXU
+         Error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.6T08zzKtmmpVwlXU
+             at buildLegacyCharacter (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:523:29)
+             at async runLegacy (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:360:19)
+             at async Module.checkContentUpdate (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:82:18)
+             at async <anonymous>:337:30
+
+FAIL   SRD druid/circle-of-the-land-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.ygVYgPbJkaH0tH1N
+         Error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.ygVYgPbJkaH0tH1N
+             at buildLegacyCharacter (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:523:29)
+             at async runLegacy (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:360:19)
+             at async Module.checkContentUpdate (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:82:18)
+             at async <anonymous>:337:30
+
+FAIL   SRD cleric/life-domain-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.tlwBnN8GmqJcTgub
+         Error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.tlwBnN8GmqJcTgub
+             at buildLegacyCharacter (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:523:29)
+             at async runLegacy (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:360:19)
+             at async Module.checkContentUpdate (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:82:18)
+             at async <anonymous>:337:30
+
+FAIL   SRD monk/way-of-the-open-hand at 20: built on the legacy package, updated to the installed one
+  error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.6VoZrWxhOEKGYhnq
+         Error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.6VoZrWxhOEKGYhnq
+             at buildLegacyCharacter (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:523:29)
+             at async runLegacy (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:360:19)
+             at async Module.checkContentUpdate (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:82:18)
+             at async <anonymous>:337:30
+
+FAIL   SRD rogue/thief-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.xEb8jmA5HlNs7xTF
+         Error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.xEb8jmA5HlNs7xTF
+             at buildLegacyCharacter (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:523:29)
+             at async runLegacy (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:360:19)
+             at async Module.checkContentUpdate (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:82:18)
+             at async <anonymous>:337:30
+
+FAIL   SRD bard/college-of-lore-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.ILvRZGEx3aXqSVUt
+         Error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.ILvRZGEx3aXqSVUt
+             at buildLegacyCharacter (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:523:29)
+             at async runLegacy (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:360:19)
+             at async Module.checkContentUpdate (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:82:18)
+             at async <anonymous>:337:30
+
+FAIL   SRD fighter/champion-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.ABEBgWyRhVlDUIfq
+         Error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.ABEBgWyRhVlDUIfq
+             at buildLegacyCharacter (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:523:29)
+             at async runLegacy (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:360:19)
+             at async Module.checkContentUpdate (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:82:18)
+             at async <anonymous>:337:30
+
+FAIL   SRD paladin/oath-of-devotion-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.gZiUvbXWLs0pOp0c
+         Error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.gZiUvbXWLs0pOp0c
+             at buildLegacyCharacter (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:523:29)
+             at async runLegacy (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:360:19)
+             at async Module.checkContentUpdate (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:82:18)
+             at async <anonymous>:337:30
+
+FAIL   SRD barbarian/path-of-the-berserker-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.pvEzGSv71zBhaolc
+         Error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.pvEzGSv71zBhaolc
+             at buildLegacyCharacter (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:523:29)
+             at async runLegacy (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:360:19)
+             at async Module.checkContentUpdate (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:82:18)
+             at async <anonymous>:337:30
+
+FAIL   SRD ranger/hunter-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.VkRQ7glQvTWWiOCS
+         Error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.VkRQ7glQvTWWiOCS
+             at buildLegacyCharacter (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:523:29)
+             at async runLegacy (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:360:19)
+             at async Module.checkContentUpdate (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:82:18)
+             at async <anonymous>:337:30
+
+FAIL   SRD warlock/the-fiend at 20: built on the legacy package, updated to the installed one
+  error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.7WJp9vhi6F6SlAFa
+         Error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.7WJp9vhi6F6SlAFa
+             at buildLegacyCharacter (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:523:29)
+             at async runLegacy (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:360:19)
+             at async Module.checkContentUpdate (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:82:18)
+             at async <anonymous>:337:30
+
+FAIL   SRD wizard/school-of-evocation at 20: built on the legacy package, updated to the installed one
+  error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.wZK2Q0rXB0AQo8h3
+         Error: the legacy package has no Compendium.world.legacy-dnd5e-classes.Item.wZK2Q0rXB0AQo8h3
+             at buildLegacyCharacter (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:523:29)
+             at async runLegacy (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:360:19)
+             at async Module.checkContentUpdate (https://127.0.0.1:30099/modules/sogrom-dnd5e-character-creator/test-e2e/in-world/content-update.mjs?v=1795794614265:82:18)
+             at async <anonymous>:337:30
+
+FAIL   a content-update case

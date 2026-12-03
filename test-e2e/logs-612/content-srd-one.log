@@ -1,0 +1,19 @@
+(node:31236) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+PASS   SRD wizard/school-of-evocation at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Wizard 12: Ability Score Improvement
+  note: unanswered before the update: Wizard 16: Ability Score Improvement
+  note: unanswered before the update: Wizard 19: Ability Score Improvement
+  note: scan: {"same":18,"refresh":1,"rebuild":0,"report":0}
+  note: no advancement changed: refresh only
+  note: decisions: {}
+  note: planned class: id UCUM83AxZy6jg0bh, 18 adv, "As a wizard, you gain the following class features"
+  note: commit completed: false; class now: id UCUM83AxZy6jg0bh, "As a wizard, you gain the following class features"
+  note: item ids kept: 19 of 19
+  note: unanswered in the reference too: Wizard 12: Ability Score Improvement
+  note: unanswered in the reference too: Wizard 16: Ability Score Improvement
+  note: unanswered in the reference too: Wizard 19: Ability Score Improvement
+
+PASS   every content-update case

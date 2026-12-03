@@ -1,0 +1,57 @@
+(node:67860) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+skipping 9 subclass(es):
+  High Elf                       2014 species; the axis class is 2024
+  Half-Elf                       2014 species; the axis class is 2024
+  Half-Orc                       2014 species; the axis class is 2024
+  Rock Gnome                     2014 species; the axis class is 2024
+  Hill Dwarf                     2014 species; the axis class is 2024
+  Lightfoot Halfling             2014 species; the axis class is 2024
+  Tiefling                       2014 species; the axis class is 2024
+  Dragonborn                     2014 species; the axis class is 2024
+  Human                          2014 species; the axis class is 2024
+
+sweeping 38 subclass(es) at level 20, one level at a time → test-e2e/sweep-results.jsonl
+
+renown axis, incremental, level 20 · 38 scenario(s) · 2026-12-02 22:21 · 14.371 / dnd5e 6.1.2 / module #{VERSION}# · Perf_SpellPoolWarm@c8f5c8a+dirty
+[  1/38] PASS  Species: Elf (Blood Elf) 20 — Wizard/Evoker (dnd5e.origins24) (Renown on) (29104ms)
+[  2/38] PASS  Species: Elf (Nightborne) 20 — Wizard/Evoker (dnd5e.origins24) (Renown on) (28535ms)
+[  3/38] PASS  Species: Elf (Night Elf) 20 — Wizard/Evoker (dnd5e.origins24) (Renown on) (27974ms)
+[  4/38] PASS  Species: Elf (Void Elf) 20 — Wizard/Evoker (dnd5e.origins24) (Renown on) (28486ms)
+[  5/38] PASS  Species: Dwarf 20 — Wizard/Evoker (dnd5e.origins24) (Renown on) (25698ms)
+[  6/38] PASS  Species: Human 20 — Wizard/Evoker (dnd5e.origins24) (Renown on) (26407ms)
+[  7/38] PASS  Species: Gnome (Forest Gnome) 20 — Wizard/Evoker (dnd5e.origins24) (Renown on) (27203ms)
+[  8/38] PASS  Species: Gnome (Rock Gnome) 20 — Wizard/Evoker (dnd5e.origins24) (Renown on) (27191ms)
+[  9/38] PASS  Species: Orc 20 — Wizard/Evoker (dnd5e.origins24) (Renown on) (25384ms)
+[ 10/38] PASS  Species: Dracthyr 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (26322ms)
+[ 11/38] PASS  Species: Draenei (Draenei) 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (28073ms)
+[ 12/38] PASS  Species: Draenei (Krokul) 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (26851ms)
+[ 13/38] PASS  Species: Draenei (Lightforged) 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (27801ms)
+[ 14/38] PASS  Species: Draenei (Mar'ari) 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (27061ms)
+[ 15/38] PASS  Species: Earthen 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (25691ms)
+[ 16/38] PASS  Species: Forsaken 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (25726ms)
+[ 17/38] PASS  Species: Goblin 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (25504ms)
+[ 18/38] PASS  Species: Haranir 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (27047ms)
+[ 19/38] PASS  Species: Mechagnome 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (26403ms)
+[ 20/38] PASS  Species: Pandaren 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (25327ms)
+[ 21/38] PASS  Species: Tauren (Highmountain Tauren) 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (26893ms)
+[ 22/38] PASS  Species: Tauren (Mulgore Tauren) 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (26812ms)
+[ 23/38] PASS  Species: Tauren (Taunka) 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (27072ms)
+[ 24/38] PASS  Species: Troll (Amani Troll) 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (25112ms)
+[ 25/38] PASS  Species: Troll (Darkspear Troll) 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (25938ms)
+[ 26/38] PASS  Species: Troll (Zandalari Troll) 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (25588ms)
+[ 27/38] PASS  Species: Vulpera 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (25410ms)
+[ 28/38] PASS  Species: Worgen 20 — Wizard/Evoker (dnd-world-warcraft.origins) (Renown on) (25731ms)
+[ 29/38] PASS  Species: Dwarf 20 — Wizard/Evoker (dnd-heroes-borderlands.options) (Renown on) (25827ms)
+[ 30/38] PASS  Species: Human 20 — Wizard/Evoker (dnd-heroes-borderlands.options) (Renown on) (25626ms)
+[ 31/38] PASS  Species: Dwarf 20 — Wizard/Evoker (dnd-players-handbook.origins) (Renown on) (25725ms)
+[ 32/38] PASS  Species: Gnome (Forest Gnome) 20 — Wizard/Evoker (dnd-players-handbook.origins) (Renown on) (26891ms)
+[ 33/38] PASS  Species: Gnome (Rock Gnome) 20 — Wizard/Evoker (dnd-players-handbook.origins) (Renown on) (27033ms)
+[ 34/38] PASS  Species: Human 20 — Wizard/Evoker (dnd-players-handbook.origins) (Renown on) (26616ms)
+[ 35/38] PASS  Species: Orc 20 — Wizard/Evoker (dnd-players-handbook.origins) (Renown on) (25327ms)
+[ 36/38] PASS  Species: Goblin 20 — Wizard/Evoker (sogrom-dms-toolkit.species) (Renown on) (26083ms)
+[ 37/38] PASS  Hero: Shaman 20 — Barbarian/Path of the Elements (Renown on) (33906ms)
+[ 38/38] PASS  Hero: Mage 20 — Wizard/Abjurer (Renown on) (27272ms)
+
+38 identical, 0 differing, 0 errored (of 38)
+group sweep-results.jsonl by difference path to triage — one cause spans many subclasses

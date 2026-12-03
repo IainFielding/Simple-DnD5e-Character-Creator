@@ -1,0 +1,53 @@
+(node:37256) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+PASS   Add to party from the Review page
+  switch on joined [e2e] Party; switch off stayed out
+
+PASS   Add to party from the chat card
+  card added the character; spent after; hidden from non-owners and without a party
+
+PASS   The level-up-ready card's button
+  sheet button unlit below the threshold, lit at it
+  card posted at 300 XP; its button opened the level-up wizard
+
+PASS   Milestone grants
+  right-click granted level 2; sheet button lit; card whispered
+  the party's dialog lists only its 2 member(s)
+  batch dialog ticked the party member and stacked the grant to 3
+  the card's button opened the level-up wizard
+
+PASS   The GM's welcome card
+  welcome whispered once, recorded 3.4.0; its House Rules button opened the window
+  what's new for an older world; nothing with the setting off
+
+PASS   One window per job
+  same character: one window, brought forward; another character: its own window beside it
+  a second Create Character returned the open creator
+
+PASS   Suggest for a class
+  point buy and standard array laid out INT > CON > DEX; absent before a roll
+
+PASS   Class guide on the drawer and the quick screen
+  Fighter 1; Rogue 1; Wizard 2; Cleric 2; Bard 3; Warlock 3; Artificer 3; pips under the icon; quick card: Ranger
+
+PASS   The quick screen keeps a typed name
+  created as "[e2e] Typed Name"
+
+PASS   Origin art for a player who can't browse files
+  Wizard: modules/dnd-players-handbook/assets/journal-art/wizard.webp
+  Acolyte: modules/dnd-players-handbook/assets/journal-art/acolyte-origin.webp
+  GM with empty listings (as on The Forge): both still resolved
+
+PASS   Maximum only level-up hit points
+  level 1 → 2: +12 HP (full d10 + Con)
+
+PASS   Heroic Inspiration at creation
+  Human (dnd-players-handbook): inspiration true, card row true
+  Dwarf (dnd-players-handbook): inspiration false, card row false
+
+PASS   Card buttons work on cards already in chat when the world loads
+  party button shown and working on a card rendered at load
+  Level Up button opened the wizard from a card rendered at load
+
+PASS   13/13 feature cases

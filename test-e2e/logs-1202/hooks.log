@@ -1,0 +1,25 @@
+(node:37052) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+PASS   API object shape
+  mode=creation-levelup creation=true levelUp=true
+  version=#{VERSION}#
+
+PASS   Creation at level 1: full sequence
+  built a Fighter
+  simpleCharacterCreator.preOpenCreator → simpleCharacterCreator.creatorOpened → simpleCharacterCreator.creationStepChanged → simpleCharacterCreator.creationStepChanged → simpleCharacterCreator.preCreateCharacter → simpleCharacterCreator.characterCreated
+
+PASS   preCreateCharacter veto leaves nothing behind
+  actors before 140, after 140
+
+PASS   Creation climbing above level 1: characterCreated fires once, after the climb
+  simpleCharacterCreator.preOpenCreator → simpleCharacterCreator.creatorOpened → simpleCharacterCreator.creationStepChanged → simpleCharacterCreator.creationStepChanged → simpleCharacterCreator.preCreateCharacter → simpleCharacterCreator.levelUpStarted → simpleCharacterCreator.preLevelUpApply → simpleCharacterCreator.characterCreated
+
+PASS   Ordinary level-up: levelUpApplied, not characterCreated
+  simpleCharacterCreator.preLevelUpTakeover → simpleCharacterCreator.levelUpStarted → simpleCharacterCreator.preLevelUpApply → simpleCharacterCreator.levelUpApplied
+  level 1 → 2
+
+PASS   Discarded level-up: levelUpCancelled
+  simpleCharacterCreator.preLevelUpTakeover → simpleCharacterCreator.levelUpStarted → simpleCharacterCreator.levelUpCancelled
+
+PASS   every hook fires where and when it should

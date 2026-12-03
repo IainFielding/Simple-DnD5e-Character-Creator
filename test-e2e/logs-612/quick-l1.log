@@ -1,0 +1,30 @@
+(node:71168) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS   Quick Build: Artificer (Sage) — 18 item(s), 8 spell(s)
+PASS   Quick Build: Artificer (Acolyte) — 10 item(s), 4 spell(s)
+PASS   Quick Build: Barbarian (Sage) — 15 item(s), 3 spell(s)
+PASS   Quick Build: Barbarian (Acolyte) — 6 item(s), 0 spell(s)
+PASS   Quick Build: Bard (Sage) — 19 item(s), 9 spell(s)
+PASS   Quick Build: Bard (Acolyte) — 13 item(s), 6 spell(s)
+PASS   Quick Build: Cleric (Sage) — 21 item(s), 10 spell(s)
+PASS   Quick Build: Cleric (Acolyte) — 17 item(s), 7 spell(s)
+PASS   Quick Build: Druid (Sage) — 22 item(s), 10 spell(s)
+PASS   Quick Build: Druid (Acolyte) — 13 item(s), 6 spell(s)
+PASS   Quick Build: Fighter (Sage) — 15 item(s), 3 spell(s)
+PASS   Quick Build: Fighter (Acolyte) — 8 item(s), 0 spell(s)
+PASS   Quick Build: Monk (Sage) — 14 item(s), 3 spell(s)
+PASS   Quick Build: Monk (Acolyte) — 7 item(s), 0 spell(s)
+PASS   Quick Build: Paladin (Sage) — 16 item(s), 5 spell(s)
+PASS   Quick Build: Paladin (Acolyte) — 6 item(s), 0 spell(s)
+PASS   Quick Build: Ranger (Sage) — 18 item(s), 7 spell(s)
+PASS   Quick Build: Ranger (Acolyte) — 6 item(s), 0 spell(s)
+PASS   Quick Build: Rogue (Sage) — 15 item(s), 3 spell(s)
+PASS   Quick Build: Rogue (Acolyte) — 7 item(s), 0 spell(s)
+PASS   Quick Build: Sorcerer (Sage) — 19 item(s), 9 spell(s)
+PASS   Quick Build: Sorcerer (Acolyte) — 16 item(s), 6 spell(s)
+PASS   Quick Build: Warlock (Sage) — 18 item(s), 7 spell(s)
+PASS   Quick Build: Warlock (Acolyte) — 15 item(s), 4 spell(s)
+PASS   Quick Build: Wizard (Sage) — 23 item(s), 12 spell(s) — book 6/6, prepared 4/4, unprepared 2
+PASS   Quick Build: Wizard (Acolyte) — 16 item(s), 9 spell(s) — book 6/6, prepared 4/4, unprepared 2
+
+PASS   26/26 quick builds are complete and correct

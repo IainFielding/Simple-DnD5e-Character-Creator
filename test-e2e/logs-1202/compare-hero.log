@@ -1,0 +1,15 @@
+now      sweep-results-1202-hero.jsonl
+         hero axis, incremental, level 20 · 8 scenario(s) · 2026-12-02 22:16 · 14.371 / dnd5e 6.1.2 / module #{VERSION}# · Perf_SpellPoolWarm@c8f5c8a+dirty
+baseline sweep-results-612-hero.jsonl
+         hero axis, incremental, level 20 · 8 scenario(s) · 2026-11-27 15:20 · 14.371 / dnd5e 6.1.2 / module #{VERSION}# · Hotfix_ClassClickWarm@31f54b0+dirty
+
+  same   PASS  hero:barbarian/shaman
+  same   PASS  hero:cleric/priest
+  same   PASS  hero:fighter/warrior
+  same   PASS  hero:paladin/death-knight
+  same   PASS  hero:ranger/demon-hunter
+  same   PASS  hero:ranger/hunter
+  same   PASS  hero:sorcerer/evoker
+  same   PASS  hero:wizard/mage
+
+8 scenario(s) compared, 0 changed  (now: 8 pass, 0 fail, 0 error)

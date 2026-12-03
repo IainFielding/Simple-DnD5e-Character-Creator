@@ -1,0 +1,186 @@
+(node:60440) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+PASS   rebuild is a no-op: fighter/champion at 5
+  note: decision choice Versatile (Versatile) @0: carried Skilled
+  note: decision choice Level 1 Spell (Magic Initiate) @0: ask 
+  note: decision choice Two Cantrips (Magic Initiate) @0: ask 
+  note: decision choice Fighting Style (Fighting Style) @1: carried Arcane Warrior
+  note: decision choice Fighting Style (Fighting Style) @2: none 
+  note: decision choice Fighting Style (Fighting Style) @3: none 
+  note: decision choice Fighting Style (Fighting Style) @4: none 
+  note: decision choice Fighting Style (Fighting Style) @5: none 
+  note: decision choice Arcane Warrior Cantrips (Arcane Warrior) @2: none 
+  note: decision choice Arcane Warrior Cantrips (Arcane Warrior) @3: none 
+  note: decision choice Arcane Warrior Cantrips (Arcane Warrior) @4: none 
+  note: decision choice Arcane Warrior Cantrips (Arcane Warrior) @5: none 
+  note: decision choice Arcane Warrior Cantrips (Arcane Warrior) @1: ask 
+  note: not carried: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: not carried: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: not carried: Arcane Warrior Cantrips (Arcane Warrior, level 2) wanted class:fighter @2 id bO7bNHwkXzs14isW; candidates: none
+  note: not carried: Arcane Warrior Cantrips (Arcane Warrior, level 3) wanted class:fighter @3 id bO7bNHwkXzs14isW; candidates: none
+  note: not carried: Arcane Warrior Cantrips (Arcane Warrior, level 4) wanted class:fighter @4 id bO7bNHwkXzs14isW; candidates: none
+  note: not carried: Arcane Warrior Cantrips (Arcane Warrior, level 5) wanted class:fighter @5 id bO7bNHwkXzs14isW; candidates: none
+  note: not carried: Arcane Warrior Cantrips (Arcane Warrior, level 1) wanted undefined; candidates: none
+
+PASS   rebuild is a no-op: wizard/conjurer at 6
+  note: decision choice Versatile (Versatile) @0: carried Skilled
+  note: decision choice Level 1 Spell (Magic Initiate) @0: ask 
+  note: decision choice Two Cantrips (Magic Initiate) @0: ask 
+  note: decision choice Conjuration Savant (Conjuration Savant) @3: carried Air Bubble, Battle Familiar
+  note: decision choice Conjuration Savant (Conjuration Savant) @5: carried Cloud of Daggers
+  note: not carried: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: not carried: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+
+PASS   rebuild is a no-op: warlock/archfey at 11
+  note: decision choice Versatile (Versatile) @0: carried Skilled
+  note: decision choice Level 1 Spell (Magic Initiate) @0: ask 
+  note: decision choice Two Cantrips (Magic Initiate) @0: ask 
+  note: decision choice Choose Eldritch Invocation (Eldritch Invocations) @1: carried Armor of Shadows
+  note: decision choice Choose Eldritch Invocation (Eldritch Invocations) @2: carried Agonizing Blast, Devil's Sight
+  note: decision choice Choose Eldritch Invocation (Eldritch Invocations) @3: none 
+  note: decision choice Choose Eldritch Invocation (Eldritch Invocations) @4: none 
+  note: decision choice Choose Eldritch Invocation (Eldritch Invocations) @5: carried Ascendant Step, Eldritch Mind
+  note: decision choice Choose Eldritch Invocation (Eldritch Invocations) @6: none 
+  note: decision choice Choose Eldritch Invocation (Eldritch Invocations) @7: carried Eldritch Spear
+  note: decision choice Choose Eldritch Invocation (Eldritch Invocations) @8: none 
+  note: decision choice Choose Eldritch Invocation (Eldritch Invocations) @9: carried Fiendish Vigor
+  note: decision choice Choose Eldritch Invocation (Eldritch Invocations) @10: none 
+  note: decision choice Choose Eldritch Invocation (Eldritch Invocations) @11: none 
+  note: decision choice Choose Level 6 Spell (Mystic Arcanum) @11: carried Arcane Gate
+  note: not carried: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: not carried: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+
+PASS   rebuild is a no-op: rogue/arcane-trickster at 10
+  note: decision choice Versatile (Versatile) @0: carried Skilled
+  note: decision choice Level 1 Spell (Magic Initiate) @0: ask 
+  note: decision choice Two Cantrips (Magic Initiate) @0: ask 
+  note: decision choice Choose Cantrips (Spellcasting) @3: carried Acid Splash, Arcane Pulse
+  note: decision choice Choose Cantrips (Spellcasting) @4: none 
+  note: decision choice Choose Cantrips (Spellcasting) @5: none 
+  note: decision choice Choose Cantrips (Spellcasting) @6: none 
+  note: decision choice Choose Cantrips (Spellcasting) @7: none 
+  note: decision choice Choose Cantrips (Spellcasting) @8: none 
+  note: decision choice Choose Cantrips (Spellcasting) @9: none 
+  note: decision choice Choose Cantrips (Spellcasting) @10: carried Blade Ward
+  note: not carried: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: not carried: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+
+PASS   rebuild is a no-op: bard/college-of-lore at 6
+  note: decision choice Versatile (Versatile) @0: carried Skilled
+  note: decision choice Level 1 Spell (Magic Initiate) @0: ask 
+  note: decision choice Two Cantrips (Magic Initiate) @0: ask 
+  note: decision choice Choose Spells (Magical Discoveries) @6: carried Absorb Elements, Acid Arrow
+  note: not carried: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: not carried: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+
+PASS   rebuild is a no-op: sorcerer/draconic-sorcery at 10
+  note: decision choice Versatile (Versatile) @0: carried Skilled
+  note: decision choice Level 1 Spell (Magic Initiate) @0: ask 
+  note: decision choice Two Cantrips (Magic Initiate) @0: ask 
+  note: decision choice Metamagic (Metamagic) @2: carried Careful Spell, Distant Spell
+  note: decision choice Metamagic (Metamagic) @3: none 
+  note: decision choice Metamagic (Metamagic) @4: none 
+  note: decision choice Metamagic (Metamagic) @5: none 
+  note: decision choice Metamagic (Metamagic) @6: none 
+  note: decision choice Metamagic (Metamagic) @7: none 
+  note: decision choice Metamagic (Metamagic) @8: none 
+  note: decision choice Metamagic (Metamagic) @9: none 
+  note: decision choice Metamagic (Metamagic) @10: carried Empowered Spell, Extended Spell
+  note: decision choice Choose Elemental Affinity (Elemental Affinity) @6: carried Elemental Affinity: Acid
+  note: not carried: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: not carried: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+
+PASS   rebuild is a no-op: fighter/champion-dnd5e-subclasses at 5
+  note: decision optional Tasha's Optional Features (Fighter) @1: carried Fighting Style Options
+  note: decision optional Tasha's Optional Features (Fighter) @4: carried Martial Versatility
+  note: decision choice Fighting Style (Fighter) @1: carried Blind Fighting
+
+PASS   rebuild is a no-op: ranger/hunter-dnd5e-subclasses at 6
+  note: decision optional Features (Ranger) @1: carried Favored Enemy, Natural Explorer
+  note: decision optional Tasha's Optional Features (Ranger) @2: carried Additional Ranger Spells, Spellcasting Focus, Fighting Style Options
+  note: decision optional Features (Ranger) @3: carried Ranger Archetype, Primeval Awareness
+  note: decision optional Tasha's Optional Features (Ranger) @4: carried Martial Versatility
+  note: decision choice Fighting Style (Ranger) @2: carried Blind Fighting
+  note: decision choice Hunter's Prey (Hunter) @3: carried Colossus Slayer
+
+PASS   refresh in place keeps id and state; Keep mine leaves the item
+
+PASS   PHB fighter/champion at 5: built on the legacy package, updated to the installed one
+  note: legacy dnd-players-handbook 2.1.0
+  note: unanswered before the update: Fighter 1: Two Cantrips, Level 1 Spell
+  note: scan: {"same":7,"refresh":7,"rebuild":5,"report":0}
+  note: decisions: {"carried":18,"ask":2,"none":4}
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id tPn2QcdIyqsx1SrO, 24 adv, "A Master of All Arms and Armor   Fighters rule man"
+  note: commit completed: true; class now: id tPn2QcdIyqsx1SrO, "A Master of All Arms and Armor   Fighters rule man"
+  note: item ids kept: 19 of 19
+
+PASS   PHB wizard/conjurer at 6: built on the legacy package, updated to the installed one
+  note: legacy dnd-players-handbook 2.1.0
+  note: unanswered before the update: Wizard 1: Two Cantrips, Level 1 Spell
+  note: scan: {"same":15,"refresh":4,"rebuild":2,"report":0}
+  note: decisions: {"carried":19,"ask":2}
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id wtTWiiegftO4u8yu, 17 adv, "A Scholarly Magic-User of Arcane Power   Wizards a"
+  note: commit completed: true; class now: id wtTWiiegftO4u8yu, "A Scholarly Magic-User of Arcane Power   Wizards a"
+  note: item ids kept: 21 of 21
+
+PASS   PHB rogue/arcane-trickster at 10: built on the legacy package, updated to the installed one
+  note: legacy dnd-players-handbook 2.1.0
+  note: unanswered before the update: Rogue 1: Two Cantrips, Level 1 Spell
+  note: scan: {"same":9,"refresh":8,"rebuild":7,"report":0}
+  note: decisions: {"carried":26,"ask":4,"none":6}
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Cantrips (Spellcasting, level 3) wanted class:rogue @3 id pmEzhtpVHKTAjiYX; candidates: none
+  note: to choose: Choose Cantrips (Spellcasting, level 10) wanted class:rogue @10 id pmEzhtpVHKTAjiYX; candidates: none
+  note: planned class: id PtoOUxsGXtUpi7i5, 25 adv, "A Dexterous Expert in Stealth and Subterfuge   Rog"
+  note: commit completed: true; class now: id PtoOUxsGXtUpi7i5, "A Dexterous Expert in Stealth and Subterfuge   Rog"
+  note: item ids kept: 24 of 24
+  note: left for the wrench: Rogue 3: Choose Cantrips
+  note: left for the wrench: Rogue 10: Choose Cantrips
+
+PASS   PHB warlock/archfey-patron at 11: built on the legacy package, updated to the installed one
+  note: legacy dnd-players-handbook 2.1.0
+  note: unanswered before the update: Warlock 1: Two Cantrips, Level 1 Spell
+  note: scan: {"same":18,"refresh":17,"rebuild":7,"report":0}
+  note: decisions: {"carried":27,"ask":3,"none":6}
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Level 6 Spell (Mystic Arcanum, level 11) wanted class:warlock @11 id bidwV9ancvt7yMMn; candidates: none
+  note: planned class: id k2A9f3BplwHcvgkg, 19 adv, "An Occultist Empowered by Otherworldly Pacts   War"
+  note: commit completed: true; class now: id k2A9f3BplwHcvgkg, "An Occultist Empowered by Otherworldly Pacts   War"
+  note: item ids kept: 41 of 42
+  note: left for the wrench: Warlock 11: Choose Level 6 Spell
+
+PASS   PHB bard/college-of-lore at 6: built on the legacy package, updated to the installed one
+  note: legacy dnd-players-handbook 2.1.0
+  note: unanswered before the update: Bard 1: Two Cantrips, Level 1 Spell
+  note: scan: {"same":7,"refresh":4,"rebuild":6,"report":0}
+  note: decisions: {"carried":19,"ask":3}
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Spells (Magical Discoveries, level 6) wanted class:bard @6 id oQwTWF2ZW1lXNbmd; candidates: none
+  note: planned class: id p9IFx8OZft2QuuCo, 24 adv, "An Inspiring Performer of Music, Dance, and Magic "
+  note: commit completed: true; class now: id p9IFx8OZft2QuuCo, "An Inspiring Performer of Music, Dance, and Magic "
+  note: item ids kept: 17 of 17
+  note: left for the wrench: Bard 6: Choose Spells
+
+PASS   PHB ranger/hunter at 6: built on the legacy package, updated to the installed one
+  note: legacy dnd-players-handbook 2.1.0
+  note: unanswered before the update: Ranger 1: Two Cantrips, Level 1 Spell
+  note: scan: {"same":7,"refresh":7,"rebuild":6,"report":0}
+  note: decisions: {"carried":20,"ask":2}
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id D2IQM6jJj53hbzfQ, 26 adv, "A Wandering Warrior Imbued with Primal Magic   Far"
+  note: commit completed: true; class now: id D2IQM6jJj53hbzfQ, "A Wandering Warrior Imbued with Primal Magic   Far"
+  note: item ids kept: 20 of 20
+
+PASS   the review window: entry point, lists, backup gate, Update
+  note: rebuilt 20 item row(s), 20 decision row(s)
+
+PASS   every content-update case

@@ -1,0 +1,51 @@
+[17:51] START base
+[17:53] END   base rc=0 (1m) :: 10/10 scenarios identical
+[17:53] START probe-class-click
+[17:54] END   probe-class-click rc=0 (1m) :: 
+[17:54] START hooks
+[17:55] END   hooks rc=0 (1m) :: 
+[17:55] START repair
+[17:57] END   repair rc=0 (2m) :: 
+[17:57] START content-update
+[18:03] END   content-update rc=0 (5m) :: 
+[18:03] START content-srd
+[18:22] END   content-srd rc=1 (19m) :: FAIL   a content-update case
+[18:22] START blank-build
+[18:23] END   blank-build rc=0 (1m) :: PASS   5/5 blank-sheet cases
+[18:23] START pregens
+[18:25] END   pregens rc=0 (1m) :: PASS   76/76 ready-made character(s) imported whole from 3 book(s)
+[18:25] START quick-l1
+[18:26] END   quick-l1 rc=0 (1m) :: PASS   26/26 quick builds are complete and correct
+[18:26] START quick-l5
+[18:29] END   quick-l5 rc=0 (2m) :: PASS   78/78 quick builds are complete and correct
+[18:29] START features
+[18:31] END   features rc=0 (1m) :: PASS   13/13 feature cases
+[18:31] START granted-spells
+[18:31] END   granted-spells rc=0 (0m) :: 
+[18:31] START spellbook
+[18:34] END   spellbook rc=0 (2m) :: PASS   13/13 spellbook cases
+[18:34] START sidekicks
+[18:35] END   sidekicks rc=0 (0m) :: 
+[18:35] START ember
+[18:36] END   ember rc=0 (1m) :: 3/3 scenarios identical
+[18:36] START ember-spellbook
+[18:36] END   ember-spellbook rc=0 (0m) :: PASS   1/1 spellbook cases
+[18:36] START sweep-subclass
+[20:11] END   sweep-subclass rc=0 (94m) :: [144/144] PASS  Sweep: Wizard 20 — Geomancy (sogrom-dms-toolkit.classes) [class: dnd-players-handbook.classes] (35292ms)
+        compare subclass vs sweep-results-612-subclass.jsonl ::   same   PASS  sweep:wizard/geomancy  144 scenario(s) compared, 0 changed  (now: 144 pass, 0 fail, 0 error) 
+[20:11] START sweep-species
+[21:00] END   sweep-species rc=0 (49m) :: [113/113] PASS  Species: Goblin 20 — Wizard/Evoker (sogrom-dms-toolkit.species) (25698ms)
+        compare species vs sweep-results-612-species.jsonl ::   same   PASS  species:goblin@sogrom-dms-toolkit  113 scenario(s) compared, 0 changed  (now: 113 pass, 0 fail, 0 error) 
+[21:00] START sweep-background
+[21:52] END   sweep-background rc=0 (51m) :: [ 71/71] PASS  Background: Vampire Devotee 20 — Fighter/Champion, feats at every ASI (sogrom-dms-toolkit.species) (39450ms)
+        compare background vs sweep-results-612-background.jsonl ::   same   PASS  background:vampire-devotee  71 scenario(s) compared, 0 changed  (now: 71 pass, 0 fail, 0 error) 
+[21:52] START sweep-specialization
+[22:15] END   sweep-specialization rc=0 (23m) :: [ 37/37] PASS  Spec: Frost Mage 20 — Abjurer (28143ms)
+        compare specialization vs sweep-results-612-specialization.jsonl ::   same   PASS  spec:wizard/mage/frost  37 scenario(s) compared, 0 changed  (now: 37 pass, 0 fail, 0 error) 
+[22:15] START sweep-hero
+[22:21] END   sweep-hero rc=0 (5m) :: [  8/8] PASS  Hero: Mage 20 — Wizard/Abjurer (26570ms)
+        compare hero vs sweep-results-612-hero.jsonl ::   same   PASS  hero:wizard/mage  8 scenario(s) compared, 0 changed  (now: 8 pass, 0 fail, 0 error) 
+[22:21] START sweep-renown
+[22:38] END   sweep-renown rc=0 (17m) :: [ 38/38] PASS  Hero: Mage 20 — Wizard/Abjurer (Renown on) (27272ms)
+        compare renown vs sweep-results-612-renown.jsonl ::   same   PASS  hero:wizard/mage+renown  38 scenario(s) compared, 0 changed  (now: 38 pass, 0 fail, 0 error) 
+[22:38] ALL DONE

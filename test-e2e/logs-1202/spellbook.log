@@ -1,0 +1,38 @@
+(node:57248) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS   Creation: 2024 Wizard's book and Prepare tab
+  Compare is in the footer, opens the comparison; no "Choose N more" label
+  2024: book 6/6, prepared 4/4, class ledger 6, unprepared Absorb Elements, Charm Person
+PASS   Creation: 2014 Wizard's book and Prepare tab
+  Compare is in the footer, opens the comparison; no "Choose N more" label
+  2014: book 6/6, prepared 4/4, class ledger 6, unprepared Absorb Elements, Charm Person
+PASS   Creation: granted spells as locked cards
+  Aasimar (2024 species) grants Light
+PASS   Level-up: 2024 Wizard 3 → 4
+  Compare is in the footer, opens the comparison; no "Choose N more" label
+  look: 13 badges, lowest contrast 4.7:1; 4 faded chip(s); no sideways spill at 720px
+  2024 Wizard 4: book 12/12, prepared 7/7, class ledger 12; swapped Burning Hands → Absorb Elements
+PASS   Level-up: 2014 Wizard 3 → 4
+  Compare is in the footer, opens the comparison; no "Choose N more" label
+  look: 12 badges, lowest contrast 4.7:1; 4 faded chip(s); no sideways spill at 720px
+  2014 Wizard 4: book 12/12, prepared 7/7, class ledger 12; swapped Burning Hands → Absorb Elements
+PASS   Level-up: a short book catches up
+  8-spell level-5 book offered 8 (catch-up 6); now 16/16, prepared 10/10
+PASS   Level-up: spells copied in play don't reduce the free picks
+  copied 5 spells (5 tagged to the Wizard by dnd5e); level-up still offers 2
+PASS   Level-up: a 2014 Wizard over its prepared limit
+  6 prepared against a limit of 5: warned, applied
+PASS   Level-up: a Cleric replaces several prepared spells
+  swapped out Guiding Bolt, Healing Word, Shield of Faith; learned Ceremony, Command, Create or Destroy Water, Detect Evil and Good; 5 domain spell(s) shown as Always
+PASS   Level-up: a Savant subclass's free book spells at level 3
+  Conjuration Savant (level 3): took 2 of 2
+  Savant granted Air Bubble, Battle Familiar; free book 10/10, ledger 10, prepared 6/6
+PASS   Level-up: Spell Mastery and Signature Spells at levels 18 and 20
+  level 18: new features [Spell Mastery]; new always-prepared spells [none]; locked on the Prepare tab [Find Familiar]; book 40/40, prepared 23/23
+  level 20: new features [Signature Spells]; new always-prepared spells [none]; locked on the Prepare tab [Find Familiar]; book 44/44, prepared 25/25
+PASS   Level-up: a Fighter multiclassing into Wizard
+  Fighter 3 / Wizard 1: book 6/6, prepared 4/4, ledger 6
+PASS   Ember: a Wizard built through Ember's hand-off
+  skipped: Ember isn't active in this world (run with playwright-ember)
+
+PASS   13/13 spellbook cases
