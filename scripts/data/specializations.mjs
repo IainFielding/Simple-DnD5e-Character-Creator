@@ -1,5 +1,6 @@
 import { log, MODULE_ID } from "../config.mjs";
 import { heroClassesFor, isHeroName } from "./warcraft.mjs";
+import { indexEntryFor } from "./compendium-util.mjs";
 
 /**
  * World of Warcraft's class specializations — Paladin's Holy, Protection and Retribution, Mage's
@@ -149,6 +150,11 @@ function keyOf(classIdentifier, heroClass = null) {
 
 /** What an item link points at: its document type and identifier, from its pack's index. */
 async function describeLink(uuid) {
+  // Everything this returns is in the index, so the index answers when it can: the class pages
+  // link some four hundred items, and loading each whole made this the warm's busiest caller.
+  const entry = await indexEntryFor(uuid);
+  if ( entry === null ) return null;
+  if ( entry ) return { uuid: entry.uuid ?? uuid, type: entry.type, identifier: entry.system?.identifier ?? null, name: entry.name };
   const doc = await fromUuid(uuid).catch(() => null);
   if ( !doc ) return null;
   return { uuid: doc.uuid ?? uuid, type: doc.type, identifier: doc.system?.identifier ?? null, name: doc.name };

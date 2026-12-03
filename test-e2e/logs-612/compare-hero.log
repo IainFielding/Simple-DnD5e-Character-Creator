@@ -1,0 +1,18 @@
+now      sweep-results-612-hero.jsonl
+         hero axis, incremental, level 20 · 8 scenario(s) · 2026-11-27 15:20 · 14.371 / dnd5e 6.1.2 / module #{VERSION}# · Hotfix_ClassClickWarm@31f54b0+dirty
+baseline sweep-results-wow11-hero.jsonl
+         hero axis, incremental, level 20 · 8 scenario(s) · 2026-11-19 22:52 · 14.370 / dnd5e 6.1.1 / module #{VERSION}# · ContentUpdate_Window@4d54a24
+
+!! these runs are not comparable — they differ in system (dnd5e 6.1.2 now, dnd5e 6.1.1 there), Foundry (14.371 now, 14.370 there).
+!! differences below are at least partly the run shape, not the module.
+
+  same   PASS  hero:barbarian/shaman
+  same   PASS  hero:cleric/priest
+  same   PASS  hero:fighter/warrior
+  same   PASS  hero:paladin/death-knight
+  same   PASS  hero:ranger/demon-hunter
+  same   PASS  hero:ranger/hunter
+  same   PASS  hero:sorcerer/evoker
+  same   PASS  hero:wizard/mage
+
+8 scenario(s) compared, 0 changed  (now: 8 pass, 0 fail, 0 error)

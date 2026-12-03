@@ -1,5 +1,5 @@
 import { log } from "../config.mjs";
-import { packIndex, ITEM_INDEX_FIELDS } from "./compendium-util.mjs";
+import { loadDocument, packIndex, itemIndexFields } from "./compendium-util.mjs";
 import { advancementArray, appliesToClass } from "./advancement-util.mjs";
 import { forEachLimit, WARM_CONCURRENCY } from "./concurrency.mjs";
 import { dedupeCards as dedupe } from "./dedupe.mjs";
@@ -147,7 +147,7 @@ export class SourceIndex {
     const cards = [...this.#cards.class, ...this.#cards.race, ...this.#cards.background];
     await forEachLimit(cards, WARM_CONCURRENCY, async card => {
       try {
-        const doc = await fromUuid(card.uuid);
+        const doc = await loadDocument(card.uuid);
         await this.detail(card.uuid, doc);
         await this.advancementGroups(card.uuid, doc);
         await this.abilityScoreIncrease(card.uuid, doc);
@@ -223,7 +223,7 @@ export class SourceIndex {
           // `system.source`): see ITEM_INDEX_FIELDS for why every fetch asks for the same one.
           // It names `system.source`, the parent object rather than `system.source.rules`, because
           // dnd5e 6.0.0 indexes `system.source` itself and a sub-path of it throws for every pack.
-          indexFields: new Set(ITEM_INDEX_FIELDS)
+          indexFields: new Set(itemIndexFields())
         });
       } catch ( err ) {
         log("Compendium Browser fetch failed for subclasses, scanning packs directly", err);
@@ -272,7 +272,7 @@ export class SourceIndex {
         entries = await browser.fetch(Item, {
           types: new Set([type]),
           // Reads `system.identifier` and `system.source`; asks for the shared set (ITEM_INDEX_FIELDS).
-          indexFields: new Set(ITEM_INDEX_FIELDS)
+          indexFields: new Set(itemIndexFields())
         });
       } catch ( err ) {
         log(`Compendium Browser fetch failed for "${type}", scanning packs directly`, err);
@@ -333,7 +333,7 @@ export class SourceIndex {
   }
 
   async #resolveDetail(uuid, doc) {
-    doc ??= await fromUuid(uuid);
+    doc ??= await loadDocument(uuid);
     if ( !doc ) return null;
 
     // Work on a clone, never the cached compendium document. `enrichHTML` prepares whatever it is
@@ -384,7 +384,7 @@ export class SourceIndex {
     if ( !uuid ) return null;
     if ( !this.#asi.has(uuid) ) {
       const promise = (async () => {
-        doc ??= await fromUuid(uuid);
+        doc ??= await loadDocument(uuid);
         return doc ? readAsi(doc) : null;
       })().catch(err => { this.#asi.delete(uuid); throw err; });
       this.#asi.set(uuid, promise);
@@ -406,7 +406,7 @@ export class SourceIndex {
     if ( !uuid ) return null;
     if ( !this.#groups.has(uuid) ) {
       const promise = (async () => {
-        doc ??= await fromUuid(uuid);
+        doc ??= await loadDocument(uuid);
         return doc ? await this.#buildGroups(doc) : null;
       })().catch(err => { this.#groups.delete(uuid); throw err; });
       this.#groups.set(uuid, promise);
@@ -494,7 +494,7 @@ export class SourceIndex {
         // Sync first (the pack is usually already cached), falling back to the async fetch — which
         // is also the only thing the old catch branch could do, so it duplicated this line rather
         // than adding a recovery path.
-        const doc = fromUuidSync(uuid) ?? await fromUuid(uuid);
+        const doc = fromUuidSync(uuid) ?? await loadDocument(uuid);
         if ( !doc ) return null;
         return { uuid: doc.uuid, name: doc.name, img: doc.img || "icons/svg/item-bag.svg", type: doc.type };
       })().catch(err => {

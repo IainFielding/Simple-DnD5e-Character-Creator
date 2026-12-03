@@ -41,9 +41,10 @@ function pack({ collection = "dnd-players-handbook.content", documentName = "Jou
       loaded.push(id);
       return entries.find(e => e.id === id) ?? null;
     },
-    async getDocuments() {
-      loaded.push(...entries.map(e => e.id));
-      return entries;
+    async getDocuments({ _id__in: ids } = {}) {
+      const docs = ids ? entries.filter(e => ids.includes(e.id)) : entries;
+      loaded.push(...docs.map(e => e.id));
+      return docs;
     }
   };
 }

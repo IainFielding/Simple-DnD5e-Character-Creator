@@ -20,12 +20,11 @@ vi.mock("../scripts/data/art-cache.mjs", () => ({
  *
  * It hides itself in a world that has none, and a hidden card is not in `ctx.paths` — so without
  * this every assertion about its artwork below would pass vacuously, on a card that was never
- * drawn. Only the count is read here, so one entry with an id is enough.
+ * drawn. The chooser asks only whether there are any (from the indexes), so that is all faked.
  */
 vi.mock("../scripts/data/premades.mjs", async importOriginal => ({
   ...(await importOriginal()),
-  foundryPregens: async () => [{ pack: "dnd5e.actors24", label: "Starter", badge: null,
-    entries: [{ id: "pc", uuid: "Actor.pc", name: "Pregen", line: "", img: "pregen.webp" }] }]
+  hasFoundryPregens: async () => true
 }));
 
 const { chooserContext } = await import("../scripts/app/entry-chooser.mjs");

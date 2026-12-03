@@ -1,0 +1,39 @@
+(node:50972) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+PASS   Fighter 5 (Champion) — skipped Fighting Style, subclass and first ASI
+  gap      Fighter 1: Two Cantrips, Level 1 Spell
+  gap      Fighter 3: Subclass
+  gap      Fighter 4: Ability Score Improvement
+  repaired level 3 (1 step(s))
+  repaired level 4 (1 step(s))
+
+PASS   Wizard 5 (Conjurer) — skipped subclass, so its Savant choice arrives with the repair
+  gap      Wizard 1: Two Cantrips, Level 1 Spell
+  gap      Wizard 3: Subclass
+  repaired level 3 (1 step(s))
+
+PASS   Fighter 5 (2014 SRD Champion, Tasha's options) — skipped Fighting Style, subclass and first ASI
+  gap      Fighter 1: Fighting Style
+  gap      Fighter 3: Martial Archetype
+  gap      Fighter 4: Ability Score Improvement
+  repaired level 1 (1 step(s))
+  repaired level 3 (1 step(s))
+  repaired level 4 (1 step(s))
+
+PASS   Fighter 4 (Champion) — skipped only the ASI, everything else answered
+  gap      Fighter 1: Two Cantrips, Level 1 Spell
+  gap      Fighter 4: Ability Score Improvement
+  repaired level 4 (1 step(s))
+
+PASS   The sheet's wrench opens the real shell on the one level, and Apply fixes it
+  gap      Fighter 1: Two Cantrips, Level 1 Spell
+  gap      Fighter 4: Ability Score Improvement
+  repaired level 4 (1 step(s))
+
+PASS   Check Character reports the skipped level and its Repair button repairs it
+  gap      Fighter 1: never chosen — Two Cantrips, Level 1 Spell
+  gap      Fighter 4: never chosen — Ability Score Improvement
+  repaired level 4 (1 step(s))
+
+PASS   every repaired character matches its fully answered reference

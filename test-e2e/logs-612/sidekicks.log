@@ -1,0 +1,38 @@
+(node:72832) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  expert       Expert                 hidden (expected)
+  warrior      Warrior                hidden (expected)
+  healer       Spellcaster Healer     hidden (expected)
+  mage         Spellcaster Mage       hidden (expected)
+  prodigy      Spellcaster Prodigy    hidden (expected)
+  artificer    Artificer              offered (expected)
+
+26 class(es) offered by the creator:
+  artificer — Artificer
+  artificer — Artificer
+  barbarian — Barbarian
+  barbarian — Barbarian
+  bard — Bard
+  bard — Bard
+  cleric — Cleric
+  cleric — Cleric
+  druid — Druid
+  druid — Druid
+  fighter — Fighter
+  fighter — Fighter
+  monk — Monk
+  monk — Monk
+  paladin — Paladin
+  paladin — Paladin
+  ranger — Ranger
+  ranger — Ranger
+  rogue — Rogue
+  rogue — Rogue
+  sorcerer — Sorcerer
+  sorcerer — Sorcerer
+  warlock — Warlock
+  warlock — Warlock
+  wizard — Wizard
+  wizard — Wizard
+
+PASS   no sidekick class is offered

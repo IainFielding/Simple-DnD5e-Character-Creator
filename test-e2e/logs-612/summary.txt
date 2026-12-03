@@ -1,0 +1,64 @@
+[10:23] START probe-class-click
+[10:24] END   probe-class-click rc=0 (1m) :: 
+[10:24] START hooks
+[10:26] END   hooks rc=0 (1m) :: 
+[10:26] START repair
+[10:28] END   repair rc=0 (2m) :: 
+[10:28] START content-update
+[10:33] END   content-update rc=0 (5m) :: 
+[10:33] START content-srd
+[10:53] END   content-srd rc=1 (19m) :: FAIL   a content-update case
+[10:53] START blank-build
+[10:54] END   blank-build rc=0 (1m) :: PASS   5/5 blank-sheet cases
+[10:54] START pregens
+---- restart after BG3 off (provisioned) ----
+[10:58] START content-srd
+[11:17] END   content-srd rc=1 (18m) :: FAIL   a content-update case
+[11:17] START blank-build
+[11:18] END   blank-build rc=0 (1m) :: PASS   5/5 blank-sheet cases
+[11:18] START pregens
+[11:19] END   pregens rc=0 (1m) :: PASS   76/76 ready-made character(s) imported whole from 3 book(s)
+[11:19] START quick-l1
+[11:21] END   quick-l1 rc=0 (1m) :: PASS   26/26 quick builds are complete and correct
+[11:21] START quick-l5
+[11:24] END   quick-l5 rc=0 (3m) :: PASS   78/78 quick builds are complete and correct
+[11:24] START features
+[11:26] END   features rc=0 (2m) :: PASS   13/13 feature cases
+[11:26] START granted-spells
+[11:27] END   granted-spells rc=1 (0m) :: FAIL   1 problem(s)
+[11:27] START spellbook
+[11:31] END   spellbook rc=0 (3m) :: PASS   13/13 spellbook cases
+[11:31] START sidekicks
+[11:31] END   sidekicks rc=0 (0m) :: 
+[11:31] START ember
+[11:33] END   ember rc=0 (1m) :: 3/3 scenarios identical
+[11:33] START ember-spellbook
+[11:34] END   ember-spellbook rc=0 (1m) :: PASS   1/1 spellbook cases
+[11:34] START sweep-subclass
+[13:16] END   sweep-subclass rc=0 (101m) :: [144/144] PASS  Sweep: Wizard 20 — Geomancy (sogrom-dms-toolkit.classes) [class: dnd-players-handbook.classes] (36017ms)
+        compare subclass vs sweep-results-611-wow-followups-subclass.jsonl ::   same   PASS  sweep:wizard/geomancy  144 scenario(s) compared, 0 changed  (now: 144 pass, 0 fail, 0 error) 
+[13:16] START sweep-species
+[14:06] END   sweep-species rc=0 (49m) :: [113/113] PASS  Species: Goblin 20 — Wizard/Evoker (sogrom-dms-toolkit.species) (25333ms)
+        compare species vs sweep-results-wow11-species.jsonl ::   same   PASS  species:goblin@sogrom-dms-toolkit  113 scenario(s) compared, 0 changed  (now: 113 pass, 0 fail, 0 error) 
+[14:06] START sweep-background
+[14:55] END   sweep-background rc=0 (49m) :: [ 71/71] PASS  Background: Vampire Devotee 20 — Fighter/Champion, feats at every ASI (sogrom-dms-toolkit.species) (39304ms)
+        compare background vs sweep-results-611-wow-background.jsonl ::   same   PASS  background:vampire-devotee  71 scenario(s) compared, 0 changed  (now: 71 pass, 0 fail, 0 error) 
+[14:55] START sweep-specialization
+[15:19] END   sweep-specialization rc=0 (23m) :: [ 37/37] PASS  Spec: Frost Mage 20 — Abjurer (28365ms)
+        compare specialization vs sweep-results-611-spec-l20-ritual.jsonl ::   same   PASS  spec:wizard/mage/frost  37 scenario(s) compared, 0 changed  (now: 37 pass, 0 fail, 0 error) 
+[15:19] START sweep-hero
+[15:25] END   sweep-hero rc=0 (5m) :: [  8/8] PASS  Hero: Mage 20 — Wizard/Abjurer (26933ms)
+        compare hero vs sweep-results-wow11-hero.jsonl ::   same   PASS  hero:wizard/mage  8 scenario(s) compared, 0 changed  (now: 8 pass, 0 fail, 0 error) 
+[15:25] START sweep-renown
+[15:43] END   sweep-renown rc=0 (18m) :: [ 38/38] PASS  Hero: Mage 20 — Wizard/Abjurer (Renown on) (28279ms)
+        compare renown vs sweep-results-wow11-renown.jsonl ::   same   PASS  hero:wizard/mage+renown  38 scenario(s) compared, 0 changed  (now: 38 pass, 0 fail, 0 error) 
+[15:43] ALL DONE
+[15:44] END   drop-legacy rc=0 :: "active": false, "deleted": [  "world.legacy-dnd-players-handbook-classes",  "world.legacy-dnd-players-handbook-feats",  "world.legacy-dnd-players-handbook-orig
+[15:44] START content-update
+[15:49] END   content-update rc=0 :: pass=17 fail=0 bg3=0
+[15:49] START content-srd2
+[16:01] END   content-srd2 rc=1 :: pass=12 fail=13 bg3=0
+[16:01] FOLLOWUP DONE
+[16:01] START granted-spells2
+[16:02] END   granted-spells2 rc=0 :: PASS   no granted spell is duplicated, and feat spells stay separate
+[16:02] FOLLOWUP2 DONE

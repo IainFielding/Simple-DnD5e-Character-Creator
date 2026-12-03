@@ -2,6 +2,28 @@
 
 All notable changes to the Simple D&D Character Creator.
 
+## 3.6.0
+
+### Changed
+
+- **The creator is ready about eight times sooner after the world loads.** When a world loads,
+  the creator reads classes, species, backgrounds, spells and equipment in the background, and a
+  window opened before it finishes waits for it. In a world with nine content modules this took
+  about 25 seconds and now takes about 3. The choices it offers are unchanged. What changed:
+  - Spells above 1st level used to be opened one at a time, only to be set aside for being too
+    high a level. Their levels are now read from a single list.
+  - Items it only needs the name, picture or type of are read from the compendium's list instead
+    of being opened, and a reference to an item that no longer exists is no longer looked up again
+    for every list that mentions it.
+  - Items opened together from the same compendium are fetched in one request, and each
+    compendium's list is read once instead of up to seven times.
+  - Only the book chapters that describe a class or subclass are opened, not whole books.
+  - The ready-made characters are read after everything else, since the first screen only needs to
+    know whether there are any. If you open **Ready-made** in the first few seconds after the world
+    loads, it may take a moment to fill.
+- **No more freeze after the world loads.** Reading the ready-made characters could lock up
+  Foundry for two or three seconds just after the world loaded. They are now read a few at a time.
+
 ## 3.5.0 — dnd5e 6.1
 
 ### Added

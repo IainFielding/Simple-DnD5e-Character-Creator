@@ -1,0 +1,6 @@
+(node:58776) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS   Ember: a Wizard built through Ember's hand-off
+  Ember Wizard 1: book 6/6, prepared 4/4, class ledger 6, unprepared Cause Fear, Charm Person
+
+PASS   1/1 spellbook cases

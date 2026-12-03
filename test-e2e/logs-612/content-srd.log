@@ -1,0 +1,1367 @@
+(node:71560) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+FAIL   SRD barbarian/path-of-the-berserker-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Barbarian 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Barbarian 16: Ability Score Improvement
+  note: unanswered before the update: Barbarian 19: Epic Boon
+  note: scan: {"same":5,"refresh":18,"rebuild":8,"report":0}
+  note: decisions: {"carried":35,"ask":4}
+  note: to choose: Ability Score Improvement (Barbarian, level 16) wanted class:barbarian @16 id SI7lbuRXd2YfXXEi; candidates: Primal Champion/primal champion@20 [class:barbarian]
+  note: to choose: Epic Boon (Barbarian, level 19) wanted class:barbarian @19 id Ab9IuXTuVV9GY2s0; candidates: Primal Champion/primal champion@20 [class:barbarian]
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id 2BwH0zh2f0jiyhdU, 28 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id 2BwH0zh2f0jiyhdU, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 31 of 31
+  note: unanswered in the reference too: Barbarian 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Barbarian 16: Ability Score Improvement
+  note: unanswered in the reference too: Barbarian 19: Epic Boon
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.img: icons/magic/symbols/chevron-elipse-circle-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatewiz
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrbRage000000.img: icons/creatures/abilities/mouth-teeth-human.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/rage.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrbUnarmoredD.img: icons/magic/control/buff-strength-muscle-damage-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/unarmoureddefenc
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrbDangerSens.img: icons/skills/wounds/injury-face-impact-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/dangersense.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrbRecklessAt.img: icons/skills/melee/blade-tips-triple-bent-white.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/weapon-actions/recklessattack.web
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrbFrenzy0000.img: icons/skills/melee/blood-slash-foam-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/frenzy.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrbExtraAttac.img: icons/skills/melee/spear-tips-triple-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/extraattack.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrbFastMoveme.img: icons/skills/movement/feet-winged-boots-brown.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/fastmovement.web
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrbMindlessRa.img: icons/magic/fire/flame-burning-eye.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/mindlessrage.web
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrbFeralInsti.img: icons/creatures/mammals/wolf-howl-moon-forest-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/feralinstinct.we
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrbRelentless.img: icons/skills/wounds/injury-pain-body-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/relentlessrage.w
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrbIntimidati.img: icons/creatures/magical/construct-iron-stomping-yellow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/intimidatingpresence.webp
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/chevron-elipse-circle-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrbRage000000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/abilities/mouth-teeth-human.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrbUnarmoredD.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/buff-strength-muscle-damage-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrbDangerSens.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/wounds/injury-face-impact-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrbRecklessAt.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/blade-tips-triple-bent-white.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrbFrenzy0000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/blood-slash-foam-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrbExtraAttac.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/spear-tips-triple-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrbFastMoveme.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/movement/feet-winged-boots-brown.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrbMindlessRa.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/fire/flame-burning-eye.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrbFeralInsti.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/mammals/wolf-howl-moon-forest-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrbRelentless.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/wounds/injury-pain-body-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrbIntimidati.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/magical/construct-iron-stomping-yellow.webp"}
+
+FAIL   SRD bard/college-of-lore-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Bard 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Bard 16: Ability Score Improvement
+  note: unanswered before the update: Bard 19: Epic Boon
+  note: scan: {"same":6,"refresh":8,"rebuild":10,"report":0}
+  note: decisions: {"carried":35,"ask":5,"none":14}
+  note: to choose: Ability Score Improvement (Bard, level 16) wanted class:bard @16 id qs1yWeyecJMaX17E; candidates: none
+  note: to choose: Epic Boon (Bard, level 19) wanted class:bard @19 id KMQMDuP3kQMIXti5; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Spells (Magical Discoveries, level 6) wanted class:bard @6 id oQwTWF2ZW1lXNbmd; candidates: none
+  note: planned class: id 0vjZSJvzU5PKSiO4, 24 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id 0vjZSJvzU5PKSiO4, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 24 of 24
+  note: left for the wrench: Bard 6: Choose Spells
+  note: unanswered in the reference too: Bard 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Bard 16: Ability Score Improvement
+  note: unanswered in the reference too: Bard 19: Epic Boon
+  note: repaired Bard 6: Choose Spells (1 step(s))
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.img: icons/magic/symbols/chevron-elipse-circle-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatewiz
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrdBardicInsp.img: icons/magic/light/orbs-firefly-hand-yellow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/bardicinspiration.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrdJackOfAllT.img: icons/skills/trades/academics-investigation-puzzles.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/jackofalltrades.
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrdCuttingWor.img: icons/magic/sonic/scream-wail-shout-teal.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/cuttingwords.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrdFontOfInsp.img: icons/magic/light/hand-sparks-glow-yellow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/fontofinspiratio
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbbrdCountercha.img: icons/skills/trades/music-singing-voice-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/countercharm.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplPowerWordH.img: icons/magic/life/heart-red-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/pearlescentrestoration.we
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplPowerWordK.img: icons/magic/death/projectile-skull-flaming-yellow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/powerwordkill.webp
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/chevron-elipse-circle-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrdBardicInsp.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/orbs-firefly-hand-yellow.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrdJackOfAllT.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/trades/academics-investigation-puzzles.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrdCuttingWor.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/sonic/scream-wail-shout-teal.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrdFontOfInsp.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/hand-sparks-glow-yellow.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbbrdCountercha.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/trades/music-singing-voice-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplPowerWordH.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/heart-red-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplPowerWordK.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/death/projectile-skull-flaming-yellow.webp"}
+
+FAIL   SRD cleric/life-domain-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Cleric 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Cleric 16: Ability Score Improvement
+  note: unanswered before the update: Cleric 19: Epic Boon
+  note: scan: {"same":10,"refresh":15,"rebuild":9,"report":0}
+  note: decisions: {"carried":33,"ask":4}
+  note: to choose: Ability Score Improvement (Cleric, level 16) wanted class:cleric @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Cleric, level 19) wanted class:cleric @19 id GsYtOM3ismwNGVBK; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id 4Lwr4FIsTla49dd4, 21 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id 4Lwr4FIsTla49dd4, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 34 of 34
+  note: unanswered in the reference too: Cleric 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Cleric 16: Ability Score Improvement
+  note: unanswered in the reference too: Cleric 19: Epic Boon
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.img: icons/magic/symbols/chevron-elipse-circle-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatewiz
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbclcDiscipleOf.img: icons/magic/life/cross-beam-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/discipleoflife.w
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbclcPreserveLi.img: icons/magic/life/heart-hand-gold-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/preservelife.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplAid0000000.img: icons/magic/life/cross-flared-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/aid.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplCureWounds.img: icons/magic/nature/leaf-drip-light-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/curewounds.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplLesserRest.img: icons/magic/holy/prayer-hands-glowing-yellow-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/lesserrestoration.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplBless00000.img: icons/magic/holy/prayer-hands-glowing-yellow-white.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/bless.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplMassHealin.img: icons/magic/life/heart-area-circle-red-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/masshealingword.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplRevivify00.img: icons/magic/holy/chalice-glowing-gold-water.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/revivify.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplAuraofLife.img: icons/magic/holy/meditation-chi-focus-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/wardenofvitality.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplDeathWard0.img: icons/magic/death/skull-horned-worn-fire-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/deathward.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplGreaterRes.img: icons/magic/life/heart-hand-gold-green-light.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/greaterrestoration.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplMassCureWo.img: icons/magic/life/cross-area-circle-green-white.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/masscurewounds.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbclcDivineInte.img: icons/magic/light/beam-rays-yellow-blue-small.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/divineinterventiongoldeng
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/chevron-elipse-circle-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbclcDiscipleOf.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/cross-beam-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbclcPreserveLi.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/heart-hand-gold-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplAid0000000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/cross-flared-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplCureWounds.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/nature/leaf-drip-light-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplLesserRest.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/holy/prayer-hands-glowing-yellow-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplBless00000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/holy/prayer-hands-glowing-yellow-white.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplMassHealin.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/heart-area-circle-red-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplRevivify00.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/holy/chalice-glowing-gold-water.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplAuraofLife.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/holy/meditation-chi-focus-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplDeathWard0.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/death/skull-horned-worn-fire-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplGreaterRes.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/heart-hand-gold-green-light.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplMassCureWo.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/cross-area-circle-green-white.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbclcDivineInte.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/beam-rays-yellow-blue-small.webp"}
+
+FAIL   SRD druid/circle-of-the-land-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Druid 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Druid 16: Ability Score Improvement
+  note: unanswered before the update: Druid 19: Epic Boon
+  note: scan: {"same":3,"refresh":11,"rebuild":13,"report":0}
+  note: decisions: {"carried":33,"ask":6}
+  note: to choose: Ability Score Improvement (Druid, level 16) wanted class:druid @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Druid, level 19) wanted class:druid @19 id rXdhQDJgZhG0AXRZ; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Land Type (Circle of the Land Spells, level 3) wanted class:druid @3 id QM7OFjZqyGG50Aj1; candidates: none
+  note: to choose: Extra Druid Cantrip (Primal Order: Magician, level 1) wanted class:druid @1 id 5q6BGNFGfbiofo4a; candidates: none
+  note: planned class: id vC9FfleN8igroNLC, 22 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id vC9FfleN8igroNLC, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 27 of 27
+  note: left for the wrench: Druid 1: Extra Druid Cantrip, Two Cantrips, Level 1 Spell
+  note: left for the wrench: Druid 3: Choose Land Type
+  note: unanswered in the reference too: Druid 1: Extra Druid Cantrip, Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Druid 16: Ability Score Improvement
+  note: unanswered in the reference too: Druid 19: Epic Boon
+  note: repaired Druid 3: Choose Land Type (1 step(s))
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.img: icons/magic/symbols/chevron-elipse-circle-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatewiz
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplSpeakwithA.img: icons/creatures/mammals/dog-husky-white-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/speakwithanimals.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbdrdWildShape0.img: icons/creatures/mammals/bull-horns-eyes-glowin-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/wildshape.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbdrdNaturalRec.img: icons/magic/control/sihouette-hold-beam-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/naturalrecovery.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbdrdNaturesWar.img: icons/magic/nature/root-vine-caduceus-healing.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/naturesward.webp
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/chevron-elipse-circle-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplSpeakwithA.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/mammals/dog-husky-white-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbdrdWildShape0.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/mammals/bull-horns-eyes-glowin-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbdrdNaturalRec.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/sihouette-hold-beam-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbdrdNaturesWar.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/nature/root-vine-caduceus-healing.webp"}
+
+FAIL   SRD fighter/champion-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Fighter 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Fighter 12: Ability Score Improvement
+  note: unanswered before the update: Fighter 14: Ability Score Improvement
+  note: unanswered before the update: Fighter 16: Ability Score Improvement
+  note: unanswered before the update: Fighter 19: Epic Boon
+  note: scan: {"same":2,"refresh":17,"rebuild":10,"report":0}
+  note: decisions: {"carried":36,"ask":7,"none":19}
+  note: to choose: Ability Score Improvement (Fighter, level 12) wanted class:fighter @12 id mhZh3LfLMa15tXee; candidates: none
+  note: to choose: Ability Score Improvement (Fighter, level 14) wanted class:fighter @14 id a70EF7pL9l3Y48QL; candidates: none
+  note: to choose: Ability Score Improvement (Fighter, level 16) wanted class:fighter @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Fighter, level 19) wanted class:fighter @19 id F4xsrA82RQCn3gEF; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Fighting Style (Additional Fighting Style, level 7) wanted class:fighter @7 id F4BJnjlTZ7nAuzjg; candidates: none
+  note: planned class: id orQlEwjTQOKWMa5Z, 24 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id orQlEwjTQOKWMa5Z, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 28 of 29
+  note: left for the wrench: Fighter 7: Choose Fighting Style
+  note: unanswered in the reference too: Fighter 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Fighter 12: Ability Score Improvement
+  note: unanswered in the reference too: Fighter 14: Ability Score Improvement
+  note: unanswered in the reference too: Fighter 16: Ability Score Improvement
+  note: unanswered in the reference too: Fighter 19: Epic Boon
+  note: repaired Fighter 7: Choose Fighting Style (1 step(s))
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.img: icons/magic/symbols/chevron-elipse-circle-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatewiz
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbftrSecondWind.img: icons/magic/life/cross-worn-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/secondwind.webp
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbfstArchery000.img: icons/skills/ranged/arrow-flying-broadhead-metal.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/archery.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbftrActionSurg.img: icons/magic/control/buff-strength-muscle-damage-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/actionsurge.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbftrImprovedCr.img: icons/skills/melee/strike-sword-dagger-runes-gray.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/improvedcritical
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbftrRemarkable.img: icons/magic/control/buff-strength-muscle-damage.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/remarkableathlet
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbftrExtraAttac.img: icons/skills/melee/strike-sword-gray.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/extraattack.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbftrIndomitabl.img: icons/skills/melee/shield-block-fire-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/indomitable.webp
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/chevron-elipse-circle-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbftrSecondWind.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/cross-worn-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbfstArchery000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/ranged/arrow-flying-broadhead-metal.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbftrActionSurg.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/buff-strength-muscle-damage-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbftrImprovedCr.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/strike-sword-dagger-runes-gray.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbftrRemarkable.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/buff-strength-muscle-damage.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbftrExtraAttac.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/strike-sword-gray.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbftrIndomitabl.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/shield-block-fire-orange.webp"}
+
+FAIL   SRD monk/warrior-of-the-open-hand-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Monk 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Monk 16: Ability Score Improvement
+  note: unanswered before the update: Monk 19: Epic Boon
+  note: scan: {"same":2,"refresh":24,"rebuild":6,"report":0}
+  note: decisions: {"carried":32,"ask":4}
+  note: to choose: Ability Score Improvement (Monk, level 16) wanted class:monk @16 id FOf5CkGnSs0OlppY; candidates: Monk/body and mind@20 [class:monk]
+  note: to choose: Epic Boon (Monk, level 19) wanted class:monk @19 id 29Ufd0MpG7PBckVs; candidates: Monk/body and mind@20 [class:monk]
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id LacuiQAQAVDmr95n, 28 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id LacuiQAQAVDmr95n, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 32 of 32
+  note: unanswered in the reference too: Monk 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Monk 16: Ability Score Improvement
+  note: unanswered in the reference too: Monk 19: Epic Boon
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.img: icons/magic/symbols/chevron-elipse-circle-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatewiz
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmnkMartialArt.img: icons/skills/melee/maneuver-sword-katana-yellow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/martialartsbonus
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmnkUnarmoredD.img: icons/magic/control/silhouette-hold-change-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/unarmoureddefenc
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmnkUnarmoredM.img: icons/skills/movement/figure-running-gray.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/unarmouredmoveme
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmnkOpenHandTe.img: icons/magic/unholy/strike-hand-glow-pink.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/flurryofblowstopple.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmnkSlowFall00.img: icons/magic/control/silhouette-fall-slip-prone.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/slowfall.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmnkExtraAttac.img: icons/skills/melee/spear-tips-triple-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/extraattack.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmnkStunningSt.img: icons/skills/melee/unarmed-punch-fist-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/stunningstrikemelee.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmnkWholenessO.img: icons/magic/life/heart-glowing-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/wholenessofbody.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmnkEvasion000.img: icons/skills/movement/arrow-down-pink.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/evasion.webp
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/chevron-elipse-circle-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmnkMartialArt.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/maneuver-sword-katana-yellow.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmnkUnarmoredD.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/silhouette-hold-change-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmnkUnarmoredM.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/movement/figure-running-gray.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmnkOpenHandTe.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/unholy/strike-hand-glow-pink.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmnkSlowFall00.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/silhouette-fall-slip-prone.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmnkExtraAttac.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/spear-tips-triple-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmnkStunningSt.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/unarmed-punch-fist-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmnkWholenessO.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/heart-glowing-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmnkEvasion000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/movement/arrow-down-pink.webp"}
+
+FAIL   SRD paladin/oath-of-devotion-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Paladin 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Paladin 16: Ability Score Improvement
+  note: unanswered before the update: Paladin 19: Epic Boon
+  note: scan: {"same":9,"refresh":23,"rebuild":11,"report":0}
+  note: decisions: {"carried":34,"ask":4}
+  note: to choose: Ability Score Improvement (Paladin, level 16) wanted class:paladin @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Paladin, level 19) wanted class:paladin @19 id 29Ufd0MpG7PBckVs; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id VRlhRIz9wi4NVhzt, 26 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id VRlhRIz9wi4NVhzt, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 43 of 43
+  note: unanswered in the reference too: Paladin 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Paladin 16: Ability Score Improvement
+  note: unanswered in the reference too: Paladin 19: Epic Boon
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.img: icons/magic/symbols/chevron-elipse-circle-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatewiz
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbpdnLayOnHands.img: icons/magic/light/orbs-firefly-hand-yellow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/layonhandscure.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbfstBlessedWar.img: icons/skills/melee/sword-winged-holy-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatecle
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplDivineSmit.img: icons/skills/melee/strike-flail-destructive-yellow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/divinesmite.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbpdnSacredWeap.img: icons/skills/melee/strike-weapons-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/sacredweapon.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplShieldofFa.img: icons/magic/holy/barrier-shield-winged-cross.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/shieldoffaith.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbEvilAndGoodPr.img: icons/magic/symbols/fleur-de-lis-yellow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/protectionfromevilandgood.
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbpdnExtraAttac.img: icons/skills/melee/spear-tips-triple-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/extraattack.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplZoneofTrut.img: icons/skills/social/diplomacy-unity-alliance.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/magiccircle.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplAid0000000.img: icons/magic/life/cross-flared-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/aid.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFindSteed0.img: icons/commodities/claws/claw-blue-grey.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/aspectofthebeast
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbpdnProtection.img: icons/magic/defensive/barrier-shield-dome-deflect-teal.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/auraofprotection.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbpdnDevotionAu.img: icons/magic/life/heart-glowing-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/auraofdevotion.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplDispelMagi.img: icons/skills/melee/sword-damaged-broken-purple.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/dispelevilandgooddismissal
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplBeaconofHo.img: icons/magic/holy/chalice-glowing-gold.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/beaconofhope.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbpdnCourageAur.img: icons/magic/light/explosion-beam-impact-silhouette.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/auraofcourage.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplGuardianof.img: icons/magic/holy/barrier-shield-winged-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/guardianoffaith.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFreedomofM.img: icons/magic/water/elemental-water.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/freedomofmovement.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFlameStrik.img: icons/magic/fire/beam-jet-stream-embers.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/flamestrike.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplCommune000.img: icons/tools/laboratory/bowl-liquid-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/contactmizora.webp
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/chevron-elipse-circle-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbpdnLayOnHands.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/orbs-firefly-hand-yellow.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbfstBlessedWar.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/sword-winged-holy-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplDivineSmit.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/strike-flail-destructive-yellow.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbpdnSacredWeap.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/strike-weapons-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplShieldofFa.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/holy/barrier-shield-winged-cross.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbEvilAndGoodPr.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/fleur-de-lis-yellow.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbpdnExtraAttac.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/spear-tips-triple-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplZoneofTrut.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/social/diplomacy-unity-alliance.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplAid0000000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/cross-flared-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFindSteed0.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/commodities/claws/claw-blue-grey.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbpdnProtection.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/defensive/barrier-shield-dome-deflect-teal.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbpdnDevotionAu.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/heart-glowing-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplDispelMagi.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/sword-damaged-broken-purple.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplBeaconofHo.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/holy/chalice-glowing-gold.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbpdnCourageAur.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/explosion-beam-impact-silhouette.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplGuardianof.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/holy/barrier-shield-winged-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFreedomofM.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/water/elemental-water.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFlameStrik.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/fire/beam-jet-stream-embers.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplCommune000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/tools/laboratory/bowl-liquid-orange.webp"}
+
+FAIL   SRD rogue/thief-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Rogue 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Rogue 12: Ability Score Improvement
+  note: unanswered before the update: Rogue 16: Ability Score Improvement
+  note: unanswered before the update: Rogue 19: Epic Boon
+  note: scan: {"same":2,"refresh":18,"rebuild":9,"report":0}
+  note: decisions: {"carried":35,"ask":5}
+  note: to choose: Ability Score Improvement (Rogue, level 12) wanted class:rogue @12 id mhZh3LfLMa15tXee; candidates: none
+  note: to choose: Ability Score Improvement (Rogue, level 16) wanted class:rogue @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Rogue, level 19) wanted class:rogue @19 id 29Ufd0MpG7PBckVs; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id 4q89UjeT4VFwnAw8, 25 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id 4q89UjeT4VFwnAw8, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 29 of 29
+  note: unanswered in the reference too: Rogue 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Rogue 12: Ability Score Improvement
+  note: unanswered in the reference too: Rogue 16: Ability Score Improvement
+  note: unanswered in the reference too: Rogue 19: Epic Boon
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.img: icons/magic/symbols/chevron-elipse-circle-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatewiz
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgeSneakAttac.img: icons/skills/melee/strike-dagger-white-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/weapon-actions/sneakattackmelee.w
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgeCunningAct.img: icons/skills/movement/figure-running-gray.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/dashbonusaction.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgeFastHands0.img: icons/skills/social/theft-pickpocket-bribery-brown.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/fasthands.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgeSecondstor.img: icons/environment/settlement/stone-stairs.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/secondstorywork.
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgeUncannyDod.img: icons/skills/movement/feet-winged-sandals-tan.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/uncannydodge.web
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgeEvasion000.img: icons/skills/movement/feet-winged-boots-brown.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/evasion.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgeReliableTa.img: icons/skills/ranged/target-bullseye-arrow-glowing.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/reliabletalent.w
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgeSupremeSne.img: icons/magic/perception/shadow-stealth-eyes-purple.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/supremesneak.webp
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/chevron-elipse-circle-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbrgeSneakAttac.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/strike-dagger-white-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbrgeCunningAct.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/movement/figure-running-gray.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbrgeFastHands0.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/social/theft-pickpocket-bribery-brown.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbrgeSecondstor.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/environment/settlement/stone-stairs.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbrgeUncannyDod.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/movement/feet-winged-sandals-tan.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbrgeEvasion000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/movement/feet-winged-boots-brown.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbrgeReliableTa.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/ranged/target-bullseye-arrow-glowing.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbrgeSupremeSne.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/perception/shadow-stealth-eyes-purple.webp"}
+
+FAIL   SRD ranger/hunter-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Ranger 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Ranger 16: Ability Score Improvement
+  note: unanswered before the update: Ranger 19: Epic Boon
+  note: scan: {"same":9,"refresh":14,"rebuild":10,"report":0}
+  note: decisions: {"carried":37,"ask":4}
+  note: to choose: Ability Score Improvement (Ranger, level 16) wanted class:ranger @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Ranger, level 19) wanted class:ranger @19 id 29Ufd0MpG7PBckVs; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id 5U5ozYVRxJMDo4Qe, 26 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id 5U5ozYVRxJMDo4Qe, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 32 of 33
+  note: unanswered in the reference too: Ranger 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Ranger 16: Ability Score Improvement
+  note: unanswered in the reference too: Ranger 19: Epic Boon
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.img: icons/magic/symbols/chevron-elipse-circle-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatewiz
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgrFavoredEne.system.advancement.DOENALOWWjAUHzb7.value.added.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar#2: Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar → <missing>
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgrFavoredEne.system.advancement.DOENALOWWjAUHzb7.value.added.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar: <missing> → Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar#2: {"name":"Hunter's Mark","system":{"description":{"value":"<p>You magically mark  → <missing>
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.system.prepared: 0 → 2
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.img: icons/skills/targeting/crosshair-scope-sniper-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/huntersmark.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.effects[1]: {"_id":"dnd5espellchange","type":"enchantment","name":"Spell Changes","img":"sys → <missing>
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.flags.dnd5e.cachedFor: .Item.Compendium.dnd5e.classes24.Item.phbrgrFavoredEne.Activity.<activity> → <missing>
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.flags.dnd5e.sourceId: <missing> → Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.flags.dnd5e.advancementOrigin: <missing> → Compendium.dnd5e.classes24.Item.phbrgrFavoredEne.DOENALOWWjAUHzb7
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.flags.dnd5e.advancementRoot: <missing> → Compendium.dnd5e.classes24.Item.phbrgrRanger0000.R77BAIzMfcPq0urg
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplHuntersMar.flags.sogrom-baldurs-gate-3-5e: <missing> → {"originalImg":"icons/skills/targeting/crosshair-scope-sniper-green.webp"}
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbfstDruidicWar.img: icons/magic/nature/root-vines-face-glow-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatedru
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbrgrExtraAttac.img: icons/skills/melee/spear-tips-triple-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/extraattack.webp
+  note: by design: derived.itemsByType.spell[]: Hunter's Mark ×2 → Hunter's Mark
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/chevron-elipse-circle-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbfstDruidicWar.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/nature/root-vines-face-glow-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbrgrExtraAttac.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/spear-tips-triple-orange.webp"}
+
+FAIL   SRD sorcerer/draconic-sorcery-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Sorcerer 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Sorcerer 16: Ability Score Improvement
+  note: unanswered before the update: Sorcerer 19: Epic Boon
+  note: scan: {"same":8,"refresh":21,"rebuild":8,"report":0}
+  note: decisions: {"carried":34,"ask":5,"none":16}
+  note: to choose: Ability Score Improvement (Sorcerer, level 16) wanted class:sorcerer @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Sorcerer, level 19) wanted class:sorcerer @19 id 29Ufd0MpG7PBckVs; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Elemental Affinity (Elemental Affinity, level 6) wanted class:sorcerer @6 id tIEBqrBkIEA8fkPQ; candidates: none
+  note: planned class: id WvWV94oeYDfJ8YS4, 18 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id WvWV94oeYDfJ8YS4, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 37 of 37
+  note: left for the wrench: Sorcerer 6: Choose Elemental Affinity
+  note: unanswered in the reference too: Sorcerer 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Sorcerer 16: Ability Score Improvement
+  note: unanswered in the reference too: Sorcerer 19: Epic Boon
+  note: repaired Sorcerer 6: Choose Elemental Affinity (1 step(s))
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.img: icons/magic/symbols/chevron-elipse-circle-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatewiz
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbscrFontOfMagi.img: icons/magic/light/hand-sparks-glow-yellow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/wildmagicsorcerypoints.we
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbscrMetamagic0.img: icons/magic/unholy/orb-colllecting-energy-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/genericmagical.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmmoCarefulSpe.img: icons/magic/nature/beam-hand-leaves-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/metamagiccarefulspell.web
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmmoDistantSpe.img: icons/skills/targeting/target-strike-triple-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/metamagicdistantspell.web
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbscrDraconicRe.img: icons/creatures/claws/claw-scaled-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/draconicresilien
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplAlterSelf0.img: icons/magic/control/silhouette-hold-change-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/illusoryself.web
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplChromaticO.img: icons/magic/light/explosion-star-small-teal-purple.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/chromaticorb.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplCommand000.img: icons/magic/sonic/scream-wail-shout-teal.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/commandhalt.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplDragonsBre.img: icons/creatures/abilities/dragon-fire-breath-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/firebreathline.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbscrSorcerousR.img: icons/magic/life/cross-beam-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/createsorcerypoints.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFear000000.img: icons/magic/unholy/silhouette-robe-evil-glow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/fear.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFly0000000.img: icons/creatures/birds/songbird-yellow-flying.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/grantflight.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbscrElementalA.img: icons/magic/symbols/elements-air-earth-fire-water.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/elementalaffinit
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplArcaneEye0.img: icons/magic/perception/eye-slit-pink.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/arcaneeye.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplCharmMonst.img: icons/creatures/magical/humanoid-silhouette-glowing-pink.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/fiendishcharm.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplLegendLore.img: icons/sundries/books/book-red-exclamation.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/artificerslore.w
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplSummonDrag.img: icons/creatures/abilities/dragon-breath-purple.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/starryformdragon.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplSummonDrag.flags.sogrom-baldurs-gate-3-5e: <missing> → {"originalImg":"icons/creatures/abilities/dragon-breath-purple.webp"}
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmmoEmpoweredS.img: icons/magic/air/wind-tornado-wall-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/metamagicempoweredspell.w
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmmoExtendedSp.img: icons/magic/time/hourglass-brown-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/metamagicextendedspell.we
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmmoHeightened.img: icons/magic/fire/explosion-mushroom-nuke-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/metamagicheightenedspell.
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbmmoQuickenedS.img: icons/magic/time/clock-stopwatch-white-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/metamagicquickenedspell.w
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/chevron-elipse-circle-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbscrFontOfMagi.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/hand-sparks-glow-yellow.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbscrMetamagic0.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/unholy/orb-colllecting-energy-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmmoCarefulSpe.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/nature/beam-hand-leaves-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmmoDistantSpe.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/targeting/target-strike-triple-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbscrDraconicRe.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/claws/claw-scaled-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplAlterSelf0.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/silhouette-hold-change-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplChromaticO.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/explosion-star-small-teal-purple.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplCommand000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/sonic/scream-wail-shout-teal.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplDragonsBre.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/abilities/dragon-fire-breath-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbscrSorcerousR.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/cross-beam-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFear000000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/unholy/silhouette-robe-evil-glow.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFly0000000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/birds/songbird-yellow-flying.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbscrElementalA.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/elements-air-earth-fire-water.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplArcaneEye0.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/perception/eye-slit-pink.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplCharmMonst.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/magical/humanoid-silhouette-glowing-pink.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplLegendLore.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/sundries/books/book-red-exclamation.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmmoEmpoweredS.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/air/wind-tornado-wall-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmmoExtendedSp.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/time/hourglass-brown-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmmoHeightened.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/fire/explosion-mushroom-nuke-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbmmoQuickenedS.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/time/clock-stopwatch-white-blue.webp"}
+
+FAIL   SRD warlock/fiend-patron-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Warlock 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Warlock 16: Ability Score Improvement
+  note: unanswered before the update: Warlock 19: Epic Boon
+  note: scan: {"same":12,"refresh":23,"rebuild":10,"report":0}
+  note: decisions: {"carried":40,"ask":8,"none":36}
+  note: to choose: Ability Score Improvement (Warlock, level 16) wanted class:warlock @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Warlock, level 19) wanted class:warlock @19 id 29Ufd0MpG7PBckVs; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Choose Level 7 Spell (Mystic Arcanum, level 13) wanted class:warlock @13 id hV2gBwZvAiky8P1e; candidates: none
+  note: to choose: Choose Level 8 Spell (Mystic Arcanum, level 15) wanted class:warlock @15 id YaKmnEYwyXBi3WHi; candidates: none
+  note: to choose: Choose Level 9 Spell (Mystic Arcanum, level 17) wanted class:warlock @17 id 6ZTc3KSWn0Ug1Kx7; candidates: none
+  note: to choose: Choose Origin Feat (Lessons of the First Ones, level 18) wanted class:warlock @18 id ysQ48LtppKVlaYwB; candidates: none
+  note: planned class: id WcBWu1dOnOiJm8ap, 19 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id WcBWu1dOnOiJm8ap, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 42 of 45
+  note: left for the wrench: Warlock 13: Choose Level 7 Spell
+  note: left for the wrench: Warlock 15: Choose Level 8 Spell
+  note: left for the wrench: Warlock 17: Choose Level 9 Spell
+  note: left for the wrench: Warlock 18: Choose Origin Feat
+  note: unanswered in the reference too: Warlock 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Warlock 16: Ability Score Improvement
+  note: unanswered in the reference too: Warlock 19: Epic Boon
+  note: repaired Warlock 13: Choose Level 7 Spell (1 step(s))
+  note: repaired Warlock 15: Choose Level 8 Spell (1 step(s))
+  note: repaired Warlock 17: Choose Level 9 Spell (1 step(s))
+  note: repaired Warlock 18: Choose Origin Feat (1 step(s))
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.img: icons/magic/symbols/chevron-elipse-circle-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatewiz
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbinvAgonizingB.img: icons/magic/acid/projectile-stream-bubbles.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/agonisingblast.w
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbinvDevilsSigh.img: icons/magic/perception/silhouette-stealth-shadow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/devilssight.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbwlkDarkOnesBl.img: icons/magic/life/heart-cross-strong-purple-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/darkonesblessing
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplBurningHan.img: icons/magic/fire/blast-jet-stream-embers-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/burninghands.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplCommand000.img: icons/magic/sonic/scream-wail-shout-teal.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/commandhalt.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplScorchingR.img: icons/magic/fire/projectiles-salvo-trio-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/scorchingray.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplSuggestion.img: icons/magic/control/mouth-smile-deception-purple.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/psionicsuggestionhush.web
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFireball00.img: icons/magic/fire/barrier-shield-explosion-yellow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/fireball.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplStinkingCl.img: icons/magic/air/fog-gas-smoke-dense-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/stinkingcloud.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFireShield.img: icons/equipment/shield/heater-stone-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/fireshield.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplWallofFire.img: icons/magic/fire/flame-burning-fence.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/walloffire.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplGeas000000.img: icons/equipment/head/hat-pointed-leather-black-glowing.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/karsitegrip.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplInsectPlag.img: icons/creatures/invertebrates/wasp-swarm-attack.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/spells/insectplague.webp
+  note: by design: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplContactOth.img: icons/creatures/magical/spirit-fear-energy-pink.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/contactmizora.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbwlkFiendishRe.img: icons/magic/defensive/armor-stone-skin.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/fiendishresilien
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbwlkHurlThroug.img: icons/creatures/abilities/mouth-teeth-fire-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/hellcrawler.webp
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/chevron-elipse-circle-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbinvAgonizingB.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/acid/projectile-stream-bubbles.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbinvDevilsSigh.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/perception/silhouette-stealth-shadow.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbwlkDarkOnesBl.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/heart-cross-strong-purple-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplBurningHan.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/fire/blast-jet-stream-embers-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplCommand000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/sonic/scream-wail-shout-teal.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplScorchingR.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/fire/projectiles-salvo-trio-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplSuggestion.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/mouth-smile-deception-purple.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFireball00.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/fire/barrier-shield-explosion-yellow.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplStinkingCl.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/air/fog-gas-smoke-dense-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplFireShield.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/equipment/shield/heater-stone-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplWallofFire.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/fire/flame-burning-fence.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplGeas000000.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/equipment/head/hat-pointed-leather-black-glowing.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplInsectPlag.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/invertebrates/wasp-swarm-attack.webp"}
+  ! ≠ native: source.items.Compendium.dnd-players-handbook.spells.Item.phbsplContactOth.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/magical/spirit-fear-energy-pink.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbwlkFiendishRe.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/defensive/armor-stone-skin.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbwlkHurlThroug.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/abilities/mouth-teeth-fire-orange.webp"}
+
+FAIL   SRD wizard/evoker-dnd5e-classes24 at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Wizard 1: Two Cantrips, Level 1 Spell
+  note: unanswered before the update: Wizard 16: Ability Score Improvement
+  note: unanswered before the update: Wizard 19: Epic Boon
+  note: scan: {"same":2,"refresh":13,"rebuild":6,"report":0}
+  note: decisions: {"carried":32,"ask":4}
+  note: to choose: Ability Score Improvement (Wizard, level 16) wanted class:wizard @16 id FOf5CkGnSs0OlppY; candidates: none
+  note: to choose: Epic Boon (Wizard, level 19) wanted class:wizard @19 id 29Ufd0MpG7PBckVs; candidates: none
+  note: to choose: Level 1 Spell (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: to choose: Two Cantrips (Magic Initiate, level 0) wanted undefined; candidates: none
+  note: planned class: id 9Umc5rc1HrYV6t5U, 17 adv, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: commit completed: true; class now: id 9Umc5rc1HrYV6t5U, "@Embed[Compendium.dnd5e.content24.JournalEntry.phb"
+  note: item ids kept: 21 of 21
+  note: unanswered in the reference too: Wizard 1: Two Cantrips, Level 1 Spell
+  note: unanswered in the reference too: Wizard 16: Ability Score Improvement
+  note: unanswered in the reference too: Wizard 19: Epic Boon
+  note: by design: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.img: icons/magic/symbols/chevron-elipse-circle-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/magicinitiatewiz
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbwzdArcaneReco.img: icons/magic/earth/explosion-lava-stone-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/arcanerecovery.webp
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbwzdPotentCant.img: icons/magic/earth/projectiles-fire-stone-salvo.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/potentcantrip.we
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbwzdSculptSpel.img: icons/creatures/slimes/slime-movement-dripping-pseudopods-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/sculptspells.web
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbwzdEmpoweredE.img: icons/magic/fire/explosion-mushroom-nuke-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/empoweredevocati
+  note: by design: source.items.Compendium.dnd5e.classes24.Item.phbwzdOverchanne.system.uses.spent: 20 → 0
+  ! ≠ native: source.items.Compendium.dnd5e.feats24.Item.phbftMagicInitia.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/symbols/chevron-elipse-circle-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbwzdArcaneReco.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/earth/explosion-lava-stone-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbwzdPotentCant.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/earth/projectiles-fire-stone-salvo.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbwzdSculptSpel.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/slimes/slime-movement-dripping-pseudopods-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes24.Item.phbwzdEmpoweredE.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/fire/explosion-mushroom-nuke-orange.webp"}
+
+FAIL   SRD sorcerer/draconic-bloodline at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Sorcerer 12: Ability Score Improvement
+  note: unanswered before the update: Sorcerer 16: Ability Score Improvement
+  note: unanswered before the update: Sorcerer 19: Ability Score Improvement
+  note: scan: {"same":22,"refresh":1,"rebuild":0,"report":0}
+  note: no advancement changed: refresh only
+  note: decisions: {}
+  note: planned class: id LrXSKt8rt5pI9cwA, 21 adv, "As a sorcerer, you gain the following class featur"
+  note: commit completed: false; class now: id LrXSKt8rt5pI9cwA, "As a sorcerer, you gain the following class featur"
+  note: item ids kept: 23 of 23
+  note: unanswered in the reference too: Sorcerer 12: Ability Score Improvement
+  note: unanswered in the reference too: Sorcerer 16: Ability Score Improvement
+  note: unanswered in the reference too: Sorcerer 19: Ability Score Improvement
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.MW1ExvBLm8Hg82aA.img: icons/creatures/claws/claw-scaled-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/draconicresilien
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.LBKChJY5n02Afhnq.img: icons/magic/control/silhouette-hold-change-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/wildmagicsorcerypoints.we
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.9Uh7uTDNZ04oTJsL.img: icons/magic/unholy/orb-colllecting-energy-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/genericmagical.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.x6eEZ9GUsuOcEa3G.img: icons/magic/water/projectile-icecicles-salvo.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/elementalaffinit
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.DZpAa3LzMNBexbmX.img: icons/skills/targeting/target-strike-triple-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/metamagicdistantspell.web
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.fXa0DMhoVLtbBu9l.img: icons/creatures/slimes/slime-movement-swirling-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/metamagicsubtlespell.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.F2lEKSmOY0NUruzY.img: icons/magic/water/orb-water-ice-pink.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/createsorcerypoints.webp
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.MW1ExvBLm8Hg82aA.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/claws/claw-scaled-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.LBKChJY5n02Afhnq.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/silhouette-hold-change-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.9Uh7uTDNZ04oTJsL.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/unholy/orb-colllecting-energy-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.x6eEZ9GUsuOcEa3G.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/water/projectile-icecicles-salvo.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.DZpAa3LzMNBexbmX.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/targeting/target-strike-triple-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.fXa0DMhoVLtbBu9l.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/slimes/slime-movement-swirling-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.F2lEKSmOY0NUruzY.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/water/orb-water-ice-pink.webp"}
+
+FAIL   SRD druid/circle-of-the-land-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Druid 12: Ability Score Improvement
+  note: unanswered before the update: Druid 16: Ability Score Improvement
+  note: unanswered before the update: Druid 19: Ability Score Improvement
+  note: scan: {"same":19,"refresh":2,"rebuild":0,"report":0}
+  note: no advancement changed: refresh only
+  note: decisions: {}
+  note: planned class: id 1wpYLXWE1DUmua3p, 23 adv, "As a druid, you gain the following class features."
+  note: commit completed: false; class now: id 1wpYLXWE1DUmua3p, "As a druid, you gain the following class features."
+  note: item ids kept: 21 of 21
+  note: unanswered in the reference too: Druid 12: Ability Score Improvement
+  note: unanswered in the reference too: Druid 16: Ability Score Improvement
+  note: unanswered in the reference too: Druid 19: Ability Score Improvement
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.swK0r5TOIxredxWS.img: icons/creatures/mammals/elk-moose-marked-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/wildshape.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.wKdRtFsvGfMKQHLY.img: icons/magic/control/sihouette-hold-beam-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/naturalrecovery.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.3FB25qKxmkmxcxuC.img: icons/magic/nature/root-vine-entangle-foot-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/landsstrideadvan
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.OTvrJSJSUgAwXrWX.img: icons/commodities/flowers/lotus-pink.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/naturesward.webp
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.swK0r5TOIxredxWS.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/mammals/elk-moose-marked-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.wKdRtFsvGfMKQHLY.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/sihouette-hold-beam-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.3FB25qKxmkmxcxuC.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/nature/root-vine-entangle-foot-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.OTvrJSJSUgAwXrWX.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/commodities/flowers/lotus-pink.webp"}
+
+FAIL   SRD cleric/life-domain-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Cleric 12: Ability Score Improvement
+  note: unanswered before the update: Cleric 16: Ability Score Improvement
+  note: unanswered before the update: Cleric 19: Ability Score Improvement
+  note: scan: {"same":21,"refresh":0,"rebuild":0,"report":0}
+  note: no advancement changed: refresh only
+  note: decisions: {}
+  note: planned class: id Y9Fhoh2fHx0gwahb, 22 adv, "As a cleric, you gain the following class features"
+  note: commit completed: false; class now: id Y9Fhoh2fHx0gwahb, "As a cleric, you gain the following class features"
+  note: item ids kept: 21 of 21
+  note: unanswered in the reference too: Cleric 12: Ability Score Improvement
+  note: unanswered in the reference too: Cleric 16: Ability Score Improvement
+  note: unanswered in the reference too: Cleric 19: Ability Score Improvement
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.jF8AFfEMICIJnAkR.img: icons/magic/light/hand-sparks-smoke-teal.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/discipleoflife.w
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.T6u5z8ZTX6UftXqE.img: icons/skills/melee/weapons-crossed-swords-yellow-teal.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/weapon-actions/divinestrikemelee.
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.eVXqHn0ojWrEuYGU.img: icons/magic/light/explosion-star-glow-blue-purple.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/divineinterventiongoldeng
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.jF8AFfEMICIJnAkR.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/hand-sparks-smoke-teal.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.T6u5z8ZTX6UftXqE.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/weapons-crossed-swords-yellow-teal.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.eVXqHn0ojWrEuYGU.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/explosion-star-glow-blue-purple.webp"}
+
+FAIL   SRD monk/way-of-the-open-hand at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Monk 12: Ability Score Improvement
+  note: unanswered before the update: Monk 16: Ability Score Improvement
+  note: unanswered before the update: Monk 19: Ability Score Improvement
+  note: scan: {"same":33,"refresh":2,"rebuild":0,"report":0}
+  note: no advancement changed: refresh only
+  note: decisions: {}
+  note: planned class: id xJsjzAhhNWD406XA, 31 adv, "As a monk, you gain the following class features. "
+  note: commit completed: false; class now: id xJsjzAhhNWD406XA, "As a monk, you gain the following class features. "
+  note: item ids kept: 35 of 35
+  note: unanswered in the reference too: Monk 12: Ability Score Improvement
+  note: unanswered in the reference too: Monk 16: Ability Score Improvement
+  note: unanswered in the reference too: Monk 19: Ability Score Improvement
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.UAvV7N7T4zJhxdfI.img: icons/magic/control/silhouette-hold-change-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/unarmoureddefenc
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.UAvV7N7T4zJhxdfI.effects[0].img: icons/magic/control/silhouette-hold-change-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/unarmoureddefenc
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.l50hjTxO2r0iecKw.img: icons/skills/melee/unarmed-punch-fist.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/martialartsbonus
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.5MwNlVZK7m6VolOH.img: icons/skills/melee/unarmed-punch-fist-yellow-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/flurryofblows.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.TDglPcxIVEzvVSgK.img: icons/magic/defensive/shield-barrier-glowing-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/patientdefence.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.yrSFIGTaQOH2PFRI.img: icons/magic/air/air-wave-gust-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/stepofthewinddash.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.zCeqyQ8uIPNdYJSW.img: icons/magic/nature/root-vine-entangle-foot-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/unarmouredmoveme
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.iQxLNydNLlCHNKbp.img: icons/magic/unholy/strike-hand-glow-pink.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/flurryofblowstopple.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.KQz9bqxVkXjDl8gK.img: icons/magic/water/pseudopod-teal.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/slowfall.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.XogoBnFWmCAHXppo.img: icons/skills/melee/spear-tips-triple-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/extraattack.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.pvRc6GAu1ok6zihC.img: icons/skills/melee/unarmed-punch-fist-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/stunningstrikemelee.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.Q7mOdk4b1lgjcptF.img: icons/magic/life/heart-glowing-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/wholenessofbody.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.a4P4DNMmH8CqSNkC.img: icons/magic/light/beam-red-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/evasion.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.bqWA7t9pDELbNRkp.img: icons/magic/control/encase-creature-humanoid-hold.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/purityofbody.web
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.rBDZLatuoolT2FUW.img: icons/magic/nature/tree-spirit-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/tranquility.webp
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.UAvV7N7T4zJhxdfI.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/silhouette-hold-change-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.UAvV7N7T4zJhxdfI.effects[0].flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/silhouette-hold-change-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.l50hjTxO2r0iecKw.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/unarmed-punch-fist.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.5MwNlVZK7m6VolOH.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/unarmed-punch-fist-yellow-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.TDglPcxIVEzvVSgK.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/defensive/shield-barrier-glowing-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.yrSFIGTaQOH2PFRI.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/air/air-wave-gust-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.zCeqyQ8uIPNdYJSW.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/nature/root-vine-entangle-foot-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.iQxLNydNLlCHNKbp.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/unholy/strike-hand-glow-pink.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.KQz9bqxVkXjDl8gK.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/water/pseudopod-teal.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.XogoBnFWmCAHXppo.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/spear-tips-triple-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.pvRc6GAu1ok6zihC.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/unarmed-punch-fist-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.Q7mOdk4b1lgjcptF.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/heart-glowing-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.a4P4DNMmH8CqSNkC.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/beam-red-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.bqWA7t9pDELbNRkp.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/encase-creature-humanoid-hold.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.rBDZLatuoolT2FUW.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/nature/tree-spirit-blue.webp"}
+
+FAIL   SRD rogue/thief-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Rogue 10: Ability Score Improvement
+  note: unanswered before the update: Rogue 12: Ability Score Improvement
+  note: unanswered before the update: Rogue 16: Ability Score Improvement
+  note: unanswered before the update: Rogue 19: Ability Score Improvement
+  note: scan: {"same":22,"refresh":1,"rebuild":0,"report":0}
+  note: no advancement changed: refresh only
+  note: decisions: {}
+  note: planned class: id EZ9WzVY2KFQu8SFM, 30 adv, "As a rogue, you have the following class features."
+  note: commit completed: false; class now: id EZ9WzVY2KFQu8SFM, "As a rogue, you have the following class features."
+  note: item ids kept: 23 of 23
+  note: unanswered in the reference too: Rogue 10: Ability Score Improvement
+  note: unanswered in the reference too: Rogue 12: Ability Score Improvement
+  note: unanswered in the reference too: Rogue 16: Ability Score Improvement
+  note: unanswered in the reference too: Rogue 19: Ability Score Improvement
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.DPN2Gfk8yi1Z5wp7.img: icons/skills/melee/strike-dagger-arcane-pink.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/weapon-actions/sneakattackmelee.w
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.01pcLg6PRu5zGrsb.img: icons/magic/control/hypnosis-mesmerism-watch.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/dashbonusaction.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.ga3dt2zrCn2MHK8R.img: icons/skills/social/theft-pickpocket-bribery-brown.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/fasthands.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.FGrbXs6Ku5qxFK5G.img: icons/environment/settlement/stone-stairs.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/secondstorywork.
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.Mm64SKAHJWYecgXS.img: icons/skills/movement/feet-winged-boots-brown.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/uncannydodge.web
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.a4P4DNMmH8CqSNkC.img: icons/magic/light/beam-red-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/evasion.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.Ei1Oh4UAA2E30jcD.img: icons/magic/perception/silhouette-stealth-shadow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/supremesneak.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.YN9xm6MCvse4Y60u.img: icons/skills/ranged/target-bullseye-arrow-glowing.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/reliabletalent.w
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.DPN2Gfk8yi1Z5wp7.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/strike-dagger-arcane-pink.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.01pcLg6PRu5zGrsb.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/hypnosis-mesmerism-watch.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.ga3dt2zrCn2MHK8R.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/social/theft-pickpocket-bribery-brown.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.FGrbXs6Ku5qxFK5G.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/environment/settlement/stone-stairs.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.Mm64SKAHJWYecgXS.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/movement/feet-winged-boots-brown.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.a4P4DNMmH8CqSNkC.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/beam-red-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.Ei1Oh4UAA2E30jcD.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/perception/silhouette-stealth-shadow.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.YN9xm6MCvse4Y60u.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/ranged/target-bullseye-arrow-glowing.webp"}
+
+FAIL   SRD bard/college-of-lore-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Bard 12: Ability Score Improvement
+  note: unanswered before the update: Bard 16: Ability Score Improvement
+  note: unanswered before the update: Bard 19: Ability Score Improvement
+  note: scan: {"same":30,"refresh":0,"rebuild":0,"report":0}
+  note: no advancement changed: refresh only
+  note: decisions: {}
+  note: planned class: id HwfHe0giYW5MjEJw, 31 adv, "As a bard, you gain the following class features. "
+  note: commit completed: false; class now: id HwfHe0giYW5MjEJw, "As a bard, you gain the following class features. "
+  note: item ids kept: 30 of 30
+  note: unanswered in the reference too: Bard 12: Ability Score Improvement
+  note: unanswered in the reference too: Bard 16: Ability Score Improvement
+  note: unanswered in the reference too: Bard 19: Ability Score Improvement
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.hpLNiGq7y67d2EHA.img: icons/skills/melee/unarmed-punch-fist.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/bardicinspiration.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.ezWijmCnlnQ9ZRX2.img: icons/commodities/tech/cog-steel.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/jackofalltrades.
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.ezWijmCnlnQ9ZRX2.effects[0].img: icons/commodities/tech/cog-steel.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/jackofalltrades.
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.he8RpPXwSl2lVSIk.img: icons/magic/life/cross-worn-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/songofrest.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.5zPmHPQUne7RDfaU.img: icons/skills/wounds/injury-face-impact-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/cuttingwords.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.3VDZGs5Ug3hIE322.img: icons/magic/control/sihouette-hold-beam-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/fontofinspiratio
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.SEJmsjkEhdAZ90ki.img: icons/magic/sonic/scream-wail-shout-teal.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/countercharm.webp
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.hpLNiGq7y67d2EHA.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/unarmed-punch-fist.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.ezWijmCnlnQ9ZRX2.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/commodities/tech/cog-steel.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.ezWijmCnlnQ9ZRX2.effects[0].flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/commodities/tech/cog-steel.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.he8RpPXwSl2lVSIk.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/cross-worn-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.5zPmHPQUne7RDfaU.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/wounds/injury-face-impact-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.3VDZGs5Ug3hIE322.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/control/sihouette-hold-beam-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.SEJmsjkEhdAZ90ki.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/sonic/scream-wail-shout-teal.webp"}
+
+FAIL   SRD fighter/champion-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Fighter 8: Ability Score Improvement
+  note: unanswered before the update: Fighter 12: Ability Score Improvement
+  note: unanswered before the update: Fighter 14: Ability Score Improvement
+  note: unanswered before the update: Fighter 16: Ability Score Improvement
+  note: unanswered before the update: Fighter 19: Ability Score Improvement
+  note: scan: {"same":20,"refresh":0,"rebuild":0,"report":0}
+  note: no advancement changed: refresh only
+  note: decisions: {}
+  note: planned class: id Ud4j5uC2AKSerhdh, 24 adv, "As a fighter, you gain the following class feature"
+  note: commit completed: false; class now: id Ud4j5uC2AKSerhdh, "As a fighter, you gain the following class feature"
+  note: item ids kept: 20 of 20
+  note: unanswered in the reference too: Fighter 8: Ability Score Improvement
+  note: unanswered in the reference too: Fighter 12: Ability Score Improvement
+  note: unanswered in the reference too: Fighter 14: Ability Score Improvement
+  note: unanswered in the reference too: Fighter 16: Ability Score Improvement
+  note: unanswered in the reference too: Fighter 19: Ability Score Improvement
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.nTjmWbyHweXuIqwc.img: icons/magic/life/heart-glowing-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/secondwind.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.xF1VTcJ3AdkbTsdQ.img: icons/skills/social/intimidation-impressing.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/actionsurge.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.YgLQV1O849wE5TgM.img: icons/skills/melee/blade-tip-chipped-blood-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/improvedcritical
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.q9g1MLXuLZyxjQMg.img: icons/skills/melee/spear-tips-triple-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/extraattack.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.dHu1yzIjD38BvGGd.img: icons/skills/movement/feet-winged-boots-brown.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/remarkableathlet
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.653ZHbNcmm7ZGXbw.img: icons/magic/fire/flame-burning-fist-strike.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/indomitable.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.06NVMYf58Z76O85O.img: icons/magic/defensive/shield-barrier-deflect-gold.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/protection.webp
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.nTjmWbyHweXuIqwc.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/heart-glowing-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.xF1VTcJ3AdkbTsdQ.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/social/intimidation-impressing.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.YgLQV1O849wE5TgM.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/blade-tip-chipped-blood-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.q9g1MLXuLZyxjQMg.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/spear-tips-triple-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.dHu1yzIjD38BvGGd.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/movement/feet-winged-boots-brown.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.653ZHbNcmm7ZGXbw.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/fire/flame-burning-fist-strike.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.06NVMYf58Z76O85O.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/defensive/shield-barrier-deflect-gold.webp"}
+
+FAIL   SRD paladin/oath-of-devotion-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Paladin 12: Ability Score Improvement
+  note: unanswered before the update: Paladin 16: Ability Score Improvement
+  note: unanswered before the update: Paladin 19: Ability Score Improvement
+  note: scan: {"same":25,"refresh":3,"rebuild":0,"report":0}
+  note: no advancement changed: refresh only
+  note: decisions: {}
+  note: planned class: id LqBDee0EtQLxnUzZ, 26 adv, "As a paladin, you gain the following class feature"
+  note: commit completed: false; class now: id LqBDee0EtQLxnUzZ, "As a paladin, you gain the following class feature"
+  note: item ids kept: 28 of 28
+  note: unanswered in the reference too: Paladin 12: Ability Score Improvement
+  note: unanswered in the reference too: Paladin 16: Ability Score Improvement
+  note: unanswered in the reference too: Paladin 19: Ability Score Improvement
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.E8ozg8avUVOX9N7u.img: icons/creatures/eyes/human-single-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/divinesense.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.OdrvL3afwLOPeuYZ.img: icons/magic/light/orbs-hand-gray.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/layonhandscure.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.ySMPQ6zNSlvkrl2f.img: icons/skills/melee/weapons-crossed-swords-yellow-teal.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/divinesmite.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.dY9yrqkyEDuF0CG2.img: icons/magic/life/cross-worn-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/divinehealth.web
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.XogoBnFWmCAHXppo.img: icons/skills/melee/spear-tips-triple-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/extraattack.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.carGDhkIdoduTC0I.img: icons/magic/air/wind-tornado-wall-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/auraofprotection.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.M2DxVsgLeZgXOznT.img: icons/magic/life/heart-glowing-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/auraofdevotion.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.nahSkBO6LH4HkpaT.img: icons/magic/light/explosion-beam-impact-silhouette.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/auraofcourage.webp
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.E8ozg8avUVOX9N7u.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/eyes/human-single-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.OdrvL3afwLOPeuYZ.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/orbs-hand-gray.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.ySMPQ6zNSlvkrl2f.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/weapons-crossed-swords-yellow-teal.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.dY9yrqkyEDuF0CG2.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/cross-worn-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.XogoBnFWmCAHXppo.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/spear-tips-triple-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.carGDhkIdoduTC0I.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/air/wind-tornado-wall-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.M2DxVsgLeZgXOznT.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/life/heart-glowing-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.nahSkBO6LH4HkpaT.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/light/explosion-beam-impact-silhouette.webp"}
+
+FAIL   SRD barbarian/path-of-the-berserker-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Barbarian 12: Ability Score Improvement
+  note: unanswered before the update: Barbarian 16: Ability Score Improvement
+  note: unanswered before the update: Barbarian 19: Ability Score Improvement
+  note: scan: {"same":23,"refresh":1,"rebuild":0,"report":0}
+  note: no advancement changed: refresh only
+  note: decisions: {}
+  note: planned class: id JVzPuTRZUq0bk63E, 27 adv, "As a barbarian, you gain the following class featu"
+  note: commit completed: false; class now: id JVzPuTRZUq0bk63E, "As a barbarian, you gain the following class featu"
+  note: item ids kept: 24 of 24
+  note: unanswered in the reference too: Barbarian 12: Ability Score Improvement
+  note: unanswered in the reference too: Barbarian 16: Ability Score Improvement
+  note: unanswered in the reference too: Barbarian 19: Ability Score Improvement
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.VoR0SUrNX5EJVPIO.img: icons/creatures/abilities/mouth-teeth-human.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/rage.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.VoR0SUrNX5EJVPIO.effects[0].img: icons/creatures/abilities/mouth-teeth-human.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/rage.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.SCVjqRdlZ9cvHVSR.img: icons/skills/melee/blade-tips-triple-bent-white.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/weapon-actions/recklessattack.web
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.vt31lWAULygEl7yk.img: icons/skills/wounds/injury-face-impact-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/dangersense.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.CkbbAckeCtyHXEnL.img: icons/skills/wounds/anatomy-organ-heart-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/frenzy.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.XogoBnFWmCAHXppo.img: icons/skills/melee/spear-tips-triple-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/extraattack.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.Kl6zifJ5OmdHlOi2.img: icons/skills/movement/feet-winged-boots-brown.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/fastmovement.web
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.0Jgf8fYY2ExwgQpN.img: icons/skills/toxins/cup-goblet-poisoned-spilled.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/mindlessrage.web
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.NlXslw4yAqmKZWtN.img: icons/creatures/mammals/wolf-howl-moon-forest-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/feralinstinct.we
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.NlXslw4yAqmKZWtN.effects[0].img: icons/creatures/mammals/wolf-howl-moon-forest-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/feralinstinct.we
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.L94gyvNpUhUe0rwh.img: icons/skills/melee/strike-axe-blood-red.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/brutalcritical.w
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.M6VSMzVtKPhh8B0i.img: icons/creatures/magical/construct-iron-stomping-yellow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/intimidatingpresence.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.FqfmbPgxiyrWzhYk.img: icons/skills/social/intimidation-impressing.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/relentlessrage.w
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.VoR0SUrNX5EJVPIO.effects[0].flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/abilities/mouth-teeth-human.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.VoR0SUrNX5EJVPIO.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/abilities/mouth-teeth-human.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.SCVjqRdlZ9cvHVSR.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/blade-tips-triple-bent-white.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.vt31lWAULygEl7yk.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/wounds/injury-face-impact-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.CkbbAckeCtyHXEnL.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/wounds/anatomy-organ-heart-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.XogoBnFWmCAHXppo.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/spear-tips-triple-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.Kl6zifJ5OmdHlOi2.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/movement/feet-winged-boots-brown.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.0Jgf8fYY2ExwgQpN.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/toxins/cup-goblet-poisoned-spilled.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.NlXslw4yAqmKZWtN.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/mammals/wolf-howl-moon-forest-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.NlXslw4yAqmKZWtN.effects[0].flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/mammals/wolf-howl-moon-forest-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.L94gyvNpUhUe0rwh.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/strike-axe-blood-red.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.M6VSMzVtKPhh8B0i.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/magical/construct-iron-stomping-yellow.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.FqfmbPgxiyrWzhYk.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/social/intimidation-impressing.webp"}
+
+FAIL   SRD ranger/hunter-dnd5e-subclasses at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Ranger 12: Ability Score Improvement
+  note: unanswered before the update: Ranger 16: Ability Score Improvement
+  note: unanswered before the update: Ranger 19: Ability Score Improvement
+  note: scan: {"same":28,"refresh":1,"rebuild":1,"report":0}
+  note: decisions: {"carried":32,"ask":6}
+  note: to choose: Features (Ranger, level 1) wanted class:ranger @1 id L0DHAlnRhNlttHtT; candidates: none
+  note: to choose: Features (Ranger, level 3) wanted class:ranger @3 id uBfO0VT74Ubkb3Vq; candidates: none
+  note: to choose: Features (Ranger, level 10) wanted class:ranger @10 id DpZ2KsGzNrxyFJEQ; candidates: none
+  note: to choose: Ability Score Improvement (Ranger, level 12) wanted class:ranger @12 id zDIECkwBeV96xABF; candidates: Human/Z9hvZFkWUNvowbQX@0 [race]
+  note: to choose: Ability Score Improvement (Ranger, level 16) wanted class:ranger @16 id 5VCLK1OCRzEZxMy3; candidates: Human/Z9hvZFkWUNvowbQX@0 [race]
+  note: to choose: Ability Score Improvement (Ranger, level 19) wanted class:ranger @19 id puDaUsYrlks0z5gm; candidates: Human/Z9hvZFkWUNvowbQX@0 [race]
+  note: planned class: id r3ImNeHgrNcAzrmx, 27 adv, "As a ranger, you gain the following class features"
+  note: commit completed: true; class now: id r3ImNeHgrNcAzrmx, "As a ranger, you gain the following class features"
+  note: item ids kept: 30 of 30
+  note: unanswered in the reference too: Ranger 12: Ability Score Improvement
+  note: unanswered in the reference too: Ranger 16: Ability Score Improvement
+  note: unanswered in the reference too: Ranger 19: Ability Score Improvement
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.kaHcUGiwi8AtfZIm.img: icons/magic/perception/eye-slit-pink.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/magicawareness.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.5gx1O0sxK08awEO9.img: icons/creatures/magical/construct-iron-stomping-yellow.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/colossusslayer.w
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.XogoBnFWmCAHXppo.img: icons/skills/melee/spear-tips-triple-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/extraattack.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.pAQMJU5R9SGUmzHU.img: icons/creatures/mammals/bats-movement-flying-black.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/escapethehorde.w
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.C5fzaOBc6HxyOWRn.img: icons/magic/nature/root-vine-entangle-foot-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/landsstrideadvan
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.r0unvWK0lPsDthDx.img: icons/magic/nature/stealth-hide-eyes-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/hideinplainsight.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.7zlTRRXT1vWSBGjX.img: icons/magic/death/skull-trio-badge-purple.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/genericmultiattack.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.1DY8w3CXeD7PHDXF.img: icons/skills/melee/spear-tips-quintuple-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/weapon-actions/whirlwindattack.we
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.7pyZjz5vlUWV01qQ.img: icons/magic/air/air-wave-gust-blue.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/uncannydodge.web
+  ! ≠ native: source.items.Compendium.dnd5e.classes.Item.VkRQ7glQvTWWiOCS.system.advancement.tcoe6Rep00000000.value.added
+      before: <missing>
+      after : {"Compendium.dnd-tashas-cauldron.tcoe-character-options.Item.tcoeRoving000000":"Compendium.dnd-tashas-cauldron.tcoe-character-options.Item.tcoeRoving000000"}
+  ! ≠ native: source.items.Compendium.dnd5e.classes.Item.VkRQ7glQvTWWiOCS.system.advancement.tcoe10Rep0000000.value.added
+      before: <missing>
+      after : {"Compendium.dnd-tashas-cauldron.tcoe-character-options.Item.tcoeTireless0000":"Compendium.dnd-tashas-cauldron.tcoe-character-options.Item.tcoeTireless0000"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.kaHcUGiwi8AtfZIm.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/perception/eye-slit-pink.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.5gx1O0sxK08awEO9.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/magical/construct-iron-stomping-yellow.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.XogoBnFWmCAHXppo.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/spear-tips-triple-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.pAQMJU5R9SGUmzHU.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/mammals/bats-movement-flying-black.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.C5fzaOBc6HxyOWRn.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/nature/root-vine-entangle-foot-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.r0unvWK0lPsDthDx.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/nature/stealth-hide-eyes-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.7zlTRRXT1vWSBGjX.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/death/skull-trio-badge-purple.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.1DY8w3CXeD7PHDXF.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/melee/spear-tips-quintuple-orange.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.7pyZjz5vlUWV01qQ.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/air/air-wave-gust-blue.webp"}
+  ! ≠ native: source.items.Compendium.dnd-tashas-cauldron.tcoe-character-options.Item.tcoeRoving000000
+      before: <missing>
+      after : {"name":"Roving","type":"feat","img":"icons/skills/movement/feet-winged-boots-blue.webp","system":{"description":{"value":"<p>Your walking speed increases by 5,… (1660 chars)
+  ! ≠ native: source.items.Compendium.dnd-tashas-cauldron.tcoe-character-options.Item.tcoeTireless0000
+      before: <missing>
+      after : {"name":"Tireless","type":"feat","img":"icons/creatures/mammals/ox-buffalo-horned-green.webp","system":{"description":{"value":"<p>As an action, you can give yo… (2334 chars)
+  ! ≠ native: derived.itemsByType.feat[]
+      before: <missing>
+      after : Roving
+  ! ≠ native: derived.itemsByType.feat[]
+      before: <missing>
+      after : Tireless
+
+FAIL   SRD warlock/the-fiend at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Warlock 12: Ability Score Improvement
+  note: unanswered before the update: Warlock 16: Ability Score Improvement
+  note: unanswered before the update: Warlock 19: Ability Score Improvement
+  note: scan: {"same":32,"refresh":1,"rebuild":0,"report":0}
+  note: no advancement changed: refresh only
+  note: decisions: {}
+  note: planned class: id lrBKllpbRv9XmvoQ, 27 adv, "As a warlock, you gain the following class feature"
+  note: commit completed: false; class now: id lrBKllpbRv9XmvoQ, "As a warlock, you gain the following class feature"
+  note: item ids kept: 33 of 33
+  note: unanswered in the reference too: Warlock 12: Ability Score Improvement
+  note: unanswered in the reference too: Warlock 16: Ability Score Improvement
+  note: unanswered in the reference too: Warlock 19: Ability Score Improvement
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.Jv0zu4BtUi8bFCqJ.img: icons/skills/wounds/blood-cells-disease-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/darkonesblessing
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.2fyuw7MiCnocDeAU.img: icons/magic/acid/projectile-stream-bubbles.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/agonisingblast.w
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.9UZ2WjUF2k58CQug.img: icons/magic/defensive/armor-stone-skin.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/fiendishresilien
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.9UZ2WjUF2k58CQug.effects[0].img: icons/magic/defensive/armor-stone-skin.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/fiendishresilien
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.aCUmlnHlUPHS0rdu.img: icons/creatures/abilities/mouth-teeth-fire-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/hellcrawler.webp
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.Jv0zu4BtUi8bFCqJ.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/skills/wounds/blood-cells-disease-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.2fyuw7MiCnocDeAU.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/acid/projectile-stream-bubbles.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.9UZ2WjUF2k58CQug.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/defensive/armor-stone-skin.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.9UZ2WjUF2k58CQug.effects[0].flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/defensive/armor-stone-skin.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.aCUmlnHlUPHS0rdu.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/abilities/mouth-teeth-fire-orange.webp"}
+
+FAIL   SRD wizard/school-of-evocation at 20: built on the legacy package, updated to the installed one
+  note: legacy dnd5e 6.0.0
+  note: unanswered before the update: Wizard 12: Ability Score Improvement
+  note: unanswered before the update: Wizard 16: Ability Score Improvement
+  note: unanswered before the update: Wizard 19: Ability Score Improvement
+  note: scan: {"same":18,"refresh":1,"rebuild":0,"report":0}
+  note: no advancement changed: refresh only
+  note: decisions: {}
+  note: planned class: id mzKVRimZ3xdmJTAK, 18 adv, "As a wizard, you gain the following class features"
+  note: commit completed: false; class now: id mzKVRimZ3xdmJTAK, "As a wizard, you gain the following class features"
+  note: item ids kept: 19 of 19
+  note: unanswered in the reference too: Wizard 12: Ability Score Improvement
+  note: unanswered in the reference too: Wizard 16: Ability Score Improvement
+  note: unanswered in the reference too: Wizard 19: Ability Score Improvement
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.e0uTcFPpgxjIyUW9.img: icons/magic/earth/explosion-lava-stone-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/actions/arcanerecovery.webp
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.6VBXkjjBgjSpNElh.img: icons/creatures/slimes/slime-movement-dripping-pseudopods-green.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/sculptspells.web
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.evEWCpE5MYgr5RRW.img: icons/magic/earth/projectiles-fire-stone-salvo.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/potentcantrip.we
+  note: by design: source.items.Compendium.dnd5e.classfeatures.Item.7O85kj6uDEG5NzUE.img: icons/magic/fire/explosion-mushroom-nuke-orange.webp → modules/sogrom-baldurs-gate-3-5e/assets/spells/passive-features/empoweredevocati
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.e0uTcFPpgxjIyUW9.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/earth/explosion-lava-stone-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.6VBXkjjBgjSpNElh.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/creatures/slimes/slime-movement-dripping-pseudopods-green.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.evEWCpE5MYgr5RRW.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/earth/projectiles-fire-stone-salvo.webp"}
+  ! ≠ native: source.items.Compendium.dnd5e.classfeatures.Item.7O85kj6uDEG5NzUE.flags.sogrom-baldurs-gate-3-5e
+      before: <missing>
+      after : {"originalImg":"icons/magic/fire/explosion-mushroom-nuke-orange.webp"}
+
+FAIL   a content-update case

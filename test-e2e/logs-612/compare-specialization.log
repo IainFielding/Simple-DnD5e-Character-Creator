@@ -1,0 +1,47 @@
+now      sweep-results-612-specialization.jsonl
+         specialization axis, incremental, level 20 · 37 scenario(s) · 2026-11-27 14:56 · 14.371 / dnd5e 6.1.2 / module #{VERSION}# · Hotfix_ClassClickWarm@31f54b0+dirty
+baseline sweep-results-611-spec-l20-ritual.jsonl
+         specialization axis, incremental, level 20 · 37 scenario(s) · 2026-11-20 10:56 · 14.370 / dnd5e 6.1.1 / module #{VERSION}# · ContentUpdate_Window@00ad2b0+dirty
+
+!! these runs are not comparable — they differ in system (dnd5e 6.1.2 now, dnd5e 6.1.1 there), Foundry (14.371 now, 14.370 there).
+!! differences below are at least partly the run shape, not the module.
+
+  same   PASS  spec:barbarian/shaman/elemental
+  same   PASS  spec:barbarian/shaman/enhancement
+  same   PASS  spec:barbarian/shaman/restoration
+  same   PASS  spec:cleric/priest/discipline
+  same   PASS  spec:cleric/priest/holy
+  same   PASS  spec:cleric/priest/shadow
+  same   PASS  spec:druid/balance
+  same   PASS  spec:druid/feral
+  same   PASS  spec:druid/guardian
+  same   PASS  spec:druid/restoration
+  same   PASS  spec:fighter/warrior/arms
+  same   PASS  spec:fighter/warrior/fury
+  same   PASS  spec:fighter/warrior/protection
+  same   PASS  spec:monk/brewmaster
+  same   PASS  spec:monk/mistweaver
+  same   PASS  spec:monk/windwalker
+  same   PASS  spec:paladin/holy
+  same   PASS  spec:paladin/protection
+  same   PASS  spec:paladin/retribution
+  same   PASS  spec:paladin/death-knight/blood
+  same   PASS  spec:paladin/death-knight/frost
+  same   PASS  spec:paladin/death-knight/unholy
+  same   PASS  spec:rogue/assassination
+  same   PASS  spec:rogue/outlaw
+  same   PASS  spec:rogue/subtlety
+  same   PASS  spec:ranger/demon-hunter/devourer
+  same   PASS  spec:ranger/demon-hunter/havoc
+  same   PASS  spec:ranger/demon-hunter/vengeance
+  same   PASS  spec:ranger/hunter/beast-mastery
+  same   PASS  spec:ranger/hunter/marksmanship
+  same   PASS  spec:ranger/hunter/survival
+  same   PASS  spec:sorcerer/evoker/augmentation
+  same   PASS  spec:sorcerer/evoker/devastation
+  same   PASS  spec:sorcerer/evoker/preservation
+  same   PASS  spec:wizard/mage/arcane
+  same   PASS  spec:wizard/mage/fire
+  same   PASS  spec:wizard/mage/frost
+
+37 scenario(s) compared, 0 changed  (now: 37 pass, 0 fail, 0 error)

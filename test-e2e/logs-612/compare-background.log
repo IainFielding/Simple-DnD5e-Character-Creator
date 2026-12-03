@@ -1,0 +1,81 @@
+now      sweep-results-612-background.jsonl
+         background axis, incremental, level 20 · 71 scenario(s) · 2026-11-27 14:06 · 14.371 / dnd5e 6.1.2 / module #{VERSION}# · Hotfix_ClassClickWarm@31f54b0+dirty
+baseline sweep-results-611-wow-background.jsonl
+         background axis, incremental, level 20 · 71 scenario(s) · 2026-11-17 20:48 · 14.370 / dnd5e 6.1.1 / module #{VERSION}# · ContentUpdate_Window@2abb787+dirty
+
+!! these runs are not comparable — they differ in system (dnd5e 6.1.2 now, dnd5e 6.1.1 there), Foundry (14.371 now, 14.370 there).
+!! differences below are at least partly the run shape, not the module.
+
+  same   PASS  background:bejeweled-conclave-spy
+  same   PASS  background:cosmic-dawn-experiment
+  same   PASS  background:covenant-of-the-grave-recruit
+  same   PASS  background:crucible-storm-chaser
+  same   PASS  background:familiar-trainer
+  same   PASS  background:horizon-weaver-initiate
+  same   PASS  background:agent-of-ninth-quill
+  same   PASS  background:phantasmic-circus-trouper
+  same   PASS  background:seer-apprentice
+  same   PASS  background:ward-of-the-sheltering-hands
+  same   PASS  background:aberrant-heir
+  same   PASS  background:archaeologist
+  same   PASS  background:house-agent
+  same   PASS  background:house-cannith-heir
+  same   PASS  background:house-deneith-heir
+  same   PASS  background:house-ghallanda-heir
+  same   PASS  background:house-jorasco-heir
+  same   PASS  background:house-kundarak-heir
+  same   PASS  background:house-lyrandar-heir
+  same   PASS  background:house-medani-heir
+  same   PASS  background:house-orien-heir
+  same   PASS  background:house-phiarlan-heir
+  same   PASS  background:house-sivis-heir
+  same   PASS  background:house-tharashk-heir
+  same   PASS  background:house-thuranni-heir
+  same   PASS  background:house-vadalis-heir
+  same   PASS  background:inquisitive
+  same   PASS  background:acolyte
+  same   PASS  background:criminal
+  same   PASS  background:entertainer
+  same   PASS  background:farmer
+  same   PASS  background:guide
+  same   PASS  background:hermit
+  same   PASS  background:sage
+  same   PASS  background:soldier
+  same   PASS  background:chondathan-freebooter
+  same   PASS  background:dead-magic-dweller
+  same   PASS  background:dragon-cultist
+  same   PASS  background:emerald-enclave-caretaker
+  same   PASS  background:flaming-fist-mercenary
+  same   PASS  background:genie-touched
+  same   PASS  background:harper
+  same   PASS  background:ice-fisher
+  same   PASS  background:knight-of-the-gauntlet
+  same   PASS  background:lords-alliance-vassal
+  same   PASS  background:moonwell-pilgrim
+  same   PASS  background:mulhorandi-tomb-raider
+  same   PASS  background:mythalkeeper
+  same   PASS  background:purple-dragon-squire
+  same   PASS  background:rashemi-wanderer
+  same   PASS  background:shadowmasters-exile
+  same   PASS  background:spellfire-initiate
+  same   PASS  background:zhentarim-mercenary
+  same   PASS  background:artisan
+  same   PASS  background:charlatan
+  same   PASS  background:guard
+  same   PASS  background:merchant
+  same   PASS  background:noble
+  same   PASS  background:sailor
+  same   PASS  background:scribe
+  same   PASS  background:wayfarer
+  same   PASS  background:haunted-one
+  same   PASS  background:investigator
+  same   PASS  background:mist-wanderer
+  same   PASS  background:spirit-medium
+  same   PASS  background:giant-foundling
+  same   PASS  background:vampire-survivor
+  same   PASS  background:carouser
+  same   PASS  background:anthropologist
+  same   PASS  background:pact-seeker
+  same   PASS  background:vampire-devotee
+
+71 scenario(s) compared, 0 changed  (now: 71 pass, 0 fail, 0 error)

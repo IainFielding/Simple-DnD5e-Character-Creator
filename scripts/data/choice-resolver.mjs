@@ -6,7 +6,7 @@ import {
 import { matchesRules, packageTypeOf, readAsi } from "./source-index.mjs";
 import { rankPackage } from "./dedupe.mjs";
 import { packageOf } from "./ids.mjs";
-import { getEnabledPacks, isUsableItemPack, packIndex } from "./compendium-util.mjs";
+import { getEnabledPacks, isUsableItemPack, loadDocument, packIndex } from "./compendium-util.mjs";
 import { toolCategoryKey, toolChoices } from "./tool-source.mjs";
 import { phbWeaponIcon } from "./weapon-source.mjs";
 import { bg3TraitIcon } from "./bg3-icons.mjs";
@@ -85,7 +85,7 @@ export async function resolveChoices(state, source) {
     const uuid = state[field];
     // Read through the World of Warcraft transforms: a hero class swaps class features and both it
     // and Renown add choices the built character will raise. Untouched without the module.
-    const raw = uuid ? await fromUuid(uuid).catch(() => null) : null;
+    const raw = uuid ? await loadDocument(uuid) : null;
     const doc = await readableDoc(raw, { heroClass: (key === "class") ? (state.heroClass ?? null) : null });
     defs.push({ key, uuid, doc });
   }
@@ -248,7 +248,7 @@ async function levelOneOwners(item, sel = {}, seen = new Set(), ownerUuid = null
       seen.add(uuid);
       // A granted lineage feat can carry a World of Warcraft Renown choice, added when the item is
       // created — read it the way it will be created, so the choice is asked here.
-      const doc = await readableDoc(await fromUuid(uuid).catch(() => null));
+      const doc = await readableDoc(await loadDocument(uuid));
       if ( !doc ) continue;
       // Recurse into a feature that brings advancements of its own; record one that doesn't as a
       // leaf. A leaf contributes no requirements (there is nothing to walk) but does contribute
@@ -328,7 +328,7 @@ function collectOwnedIdentifiers(defs) {
  * @param {(uuid: string) => Promise<Item|null>} [resolve]   Injected for tests.
  * @returns {Promise<Set<string>>}
  */
-export async function collectGrantedFeatNames(defs, resolve = uuid => fromUuid(uuid)) {
+export async function collectGrantedFeatNames(defs, resolve = uuid => loadDocument(uuid)) {
   const names = new Set();
   for ( const d of defs ) {
     for ( const { item: owner } of d.owners ?? [] ) {
@@ -628,7 +628,7 @@ async function parseSpellAbilityChoice(adv, ctx, level) {
     const spellNames = [];
     for ( const ref of Array.from(adv.configuration?.items ?? []) ) {
       const uuid = typeof ref === "string" ? ref : ref?.uuid;
-      const spell = uuid ? await fromUuid(uuid).catch(() => null) : null;
+      const spell = uuid ? await loadDocument(uuid) : null;
       if ( spell ) spellNames.push(spell.name);
     }
     const title = spellNames.length
@@ -712,7 +712,7 @@ async function parseItemChoice(adv, ctx) {
   for ( const p of Array.from(cfg.pool ?? []) ) {
     const uuid = typeof p === "string" ? p : p?.uuid;
     if ( !uuid || seen.has(uuid) ) continue;
-    const doc = await fromUuid(uuid).catch(() => null);
+    const doc = await loadDocument(uuid);
     if ( !doc ) continue;
     if ( granted.has(nameKey(doc.name)) ) { dropped.add(uuid); dropped.add(doc.uuid); continue; }
     const g = gate(doc.system?.prerequisites);
@@ -776,7 +776,7 @@ async function optionalGrantReq(adv, { source, ownerUuid, sel, level }) {
   const items = grantItems(adv);
   const keep = new Set(optionalGrantKeep(adv, sel));
   const selKey = adv._id;
-  const docs = new Map(await Promise.all(items.map(async i => [i.uuid, await fromUuid(i.uuid).catch(() => null)])));
+  const docs = new Map(await Promise.all(items.map(async i => [i.uuid, await loadDocument(i.uuid)])));
   const option = (uuid, group = null) => {
     const doc = docs.get(uuid);
     return {
@@ -1229,7 +1229,7 @@ async function addFeatAbilities(entries) {
   await forEachLimit(entries, WARM_CONCURRENCY, async entry => {
     entry.abilities = [];
     try {
-      const asi = readAsi(await fromUuid(entry.uuid));
+      const asi = readAsi(await loadDocument(entry.uuid));
       if ( !asi ) return;
       const open = asi.points > 0 ? ABILITIES.filter(k => !asi.locked.includes(k)) : [];
       entry.abilities = ABILITIES.filter(k => (Number(asi.fixed?.[k] ?? 0) > 0) || open.includes(k));

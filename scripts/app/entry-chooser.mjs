@@ -2,7 +2,7 @@ import { t, log, recommendedPath, MODULE_ID } from "../config.mjs";
 import { resolveArtFor } from "../data/art-cache.mjs";
 import { postCreationSummary } from "../build/chat-summary.mjs";
 import {
-  DEFAULT_PREGEN_LEVEL, availablePremades, foundryPregens, importPregen, profileFor
+  DEFAULT_PREGEN_LEVEL, availablePremades, foundryPregens, hasFoundryPregens, importPregen, profileFor
 } from "../data/premades.mjs";
 import { applyQuickBuild } from "../data/quick-build.mjs";
 import { resolveChoices } from "../data/choice-resolver.mjs";
@@ -105,8 +105,9 @@ async function sceneArt() {
  */
 export async function chooserContext({ source }) {
   const art = await sceneArt();
-  const officialCount = (await foundryPregens()).reduce((n, g) => n + g.entries.length, 0);
-  const premadeCount = officialCount + availablePremades(source).length;
+  // Only whether there are any: the index answers that, so the first window never waits on the
+  // ready-made characters themselves being read (see hasFoundryPregens).
+  const premadeCount = (await hasFoundryPregens() ? 1 : 0) + availablePremades(source).length;
   // A world that recommends the ready-made path but has no ready-made characters would badge a
   // card that is not on screen, so the recommendation falls back to the default in that case.
   let lead = recommendedPath();

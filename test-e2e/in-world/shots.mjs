@@ -48,6 +48,31 @@ export async function openCreator() {
 }
 
 /**
+ * Open the creator as {@link openCreator} does, and time it: from constructing the window to the
+ * first frame its stage has content, checked every frame. For `perf-check.mjs`. The windows already
+ * open are closed *before* the clock starts — {@link closeAll} pauses 400ms for the screenshots'
+ * sake, and timing that made a 40ms open read as 1.5s.
+ * @returns {Promise<number>}  Milliseconds.
+ */
+export async function openCreatorTimed() {
+  await closeAll();
+  const started = performance.now();
+  shell = new CreatorShell(null, launchWindowOptions());
+  await shell.render(true);
+  const stageReady = () => {
+    const el = document.querySelector(".creator-stage");
+    return !!el && !el.querySelector(".creator-loading");
+  };
+  while ( !stageReady() ) {
+    if ( performance.now() - started > 120_000 ) throw new Error("openCreatorTimed: the stage never showed content");
+    await new Promise(r => requestAnimationFrame(r));
+  }
+  const ms = Math.round(performance.now() - started);
+  depersonalise();
+  return ms;
+}
+
+/**
  * Resolve once the stage has content rather than the loading spinner.
  *
  * The generous timeout is not padding: the first open indexes every pack in the world, and the

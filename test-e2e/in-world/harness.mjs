@@ -778,18 +778,23 @@ async function resolveByIdentifier(type, identifier, packs = null, extra = null)
  */
 async function findAlwaysPreparedOverlap(classDoc, subclassDoc, level) {
   const granted = [];
-  for ( const doc of [classDoc, subclassDoc].filter(Boolean) ) {
+  // Grants are followed into the features they grant, as dnd5e applies them: PHB 3.0.0 moved Divine
+  // Smite off the Paladin class onto its granted "Paladin's Smite" feature, which carries the spell's
+  // own always-prepared ItemGrant. Reading only the class's top-level advancement found nothing.
+  const walk = async (doc, depth) => {
     for ( const adv of Object.values(doc.advancement?.byId ?? {}) ) {
       if ( adv.type !== "ItemGrant" ) continue;
       if ( Number(adv.level ?? 0) > level ) continue;
-      if ( Number(adv.configuration?.spell?.prepared ?? 0) !== 2 ) continue;
+      const prepared = Number(adv.configuration?.spell?.prepared ?? 0) === 2;
       for ( const ref of Array.from(adv.configuration?.items ?? []) ) {
         const uuid = typeof ref === "string" ? ref : ref?.uuid;
         const item = uuid ? await fromUuid(uuid).catch(() => null) : null;
-        if ( item?.type === "spell" ) granted.push(uuid);
+        if ( (item?.type === "spell") && prepared ) granted.push(uuid);
+        else if ( item && (item.type !== "spell") && (depth < 3) ) await walk(item, depth + 1);
       }
     }
-  }
+  };
+  for ( const doc of [classDoc, subclassDoc].filter(Boolean) ) await walk(doc, 0);
   if ( !granted.length ) return { uuid: null, granted, offered: 0 };
 
   // Intersect with what the class itself offers, so the pick is one a player could really have made.

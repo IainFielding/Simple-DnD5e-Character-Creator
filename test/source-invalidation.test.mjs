@@ -117,7 +117,8 @@ describe("enabled-source invalidation", () => {
     const actors = {
       collection: "dnd-heroes-borderlands.actors", documentName: "Actor", metadata: { type: "Actor" },
       getIndex: async () => [{ _id: "hero", type: "character" }],
-      getDocument: async () => hero
+      getDocument: async () => hero,
+      getDocuments: async ({ _id__in: ids = [] } = {}) => (ids.includes("hero") ? [hero] : [])
     };
     // The reader looks packs up by id and the enabled-set helper iterates them: an array with a
     // `get` serves both, as Foundry's own collection does.

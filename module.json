@@ -25,7 +25,7 @@
         "compatibility": {
           "minimum": "6.1.0",
           "maximum": "6.99.99",
-          "verified": "6.1.1"
+          "verified": "6.1.2"
         }
       }
     ]

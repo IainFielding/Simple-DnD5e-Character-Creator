@@ -1,0 +1,26 @@
+(node:72588) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+PASS   Paladin 2 — Divine Smite granted always-prepared
+  spell under test: Divine Smite (Compendium.dnd-players-handbook.spells.Item.phbsplDivineSmit) — 1 cop(y|ies) on the character
+  prepared: 0 leveled, preparation.value = 0
+      Divine Smite prepared=2 source=feat:paladins-smite
+      Friends prepared=2 source=feat:arcane-infiltrator
+
+PASS   Cleric of Life 3 — a spell picked at 1 that the subclass later grants always-prepared
+  spell under test: Bless (Compendium.dnd-players-handbook.spells.Item.phbsplBless00000) — 1 cop(y|ies) on the character
+  prepared: 0 leveled, preparation.value = 0
+      Aid prepared=2 source=subclass:life
+      Bless prepared=2 source=subclass:life
+      Cure Wounds prepared=2 source=subclass:life
+      Friends prepared=2 source=feat:arcane-infiltrator
+      Lesser Restoration prepared=2 source=subclass:life
+
+PASS   Wizard 1 — a Magic Initiate spell also picked as a class spell stays separate
+  spell under test: Magic Missile (Compendium.dnd5e.spells24.Item.phbsplMagicMissi) — 2 cop(y|ies) on the character
+  prepared: 1 leveled, preparation.value = 1
+      Friends prepared=2 source=feat:arcane-infiltrator
+      Magic Missile prepared=1 source=class:wizard
+      Magic Missile prepared=2 source=feat:magic-initiate
+
+PASS   no granted spell is duplicated, and feat spells stay separate

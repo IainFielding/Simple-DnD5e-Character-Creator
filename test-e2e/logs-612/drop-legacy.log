@@ -1,0 +1,25 @@
+(node:7204) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+ "active": false,
+ "deleted": [
+  "world.legacy-dnd-players-handbook-classes",
+  "world.legacy-dnd-players-handbook-feats",
+  "world.legacy-dnd-players-handbook-origins",
+  "world.legacy-dnd-players-handbook-spells",
+  "world.legacy-dnd-players-handbook-equipment",
+  "world.legacy-dnd5e-classes24",
+  "world.legacy-dnd5e-origins24",
+  "world.legacy-dnd5e-feats24",
+  "world.legacy-dnd5e-spells24",
+  "world.legacy-dnd5e-equipment24",
+  "world.legacy-dnd5e-classes",
+  "world.legacy-dnd5e-subclasses",
+  "world.legacy-dnd5e-classfeatures",
+  "world.legacy-dnd5e-races",
+  "world.legacy-dnd5e-backgrounds",
+  "world.legacy-dnd5e-spells",
+  "world.legacy-dnd5e-items"
+ ],
+ "left": []
+}

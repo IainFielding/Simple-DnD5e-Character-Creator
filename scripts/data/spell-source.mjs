@@ -1,7 +1,7 @@
 import { DEFAULT_CANTRIPS, DEFAULT_LEVEL1_SPELLS, FALLBACK_CANTRIP_SCALES, log } from "../config.mjs";
 import { spellbookRule } from "./spellbook.mjs";
 import { advancementArray, advancementTitle} from "./advancement-util.mjs";
-import { getEnabledPacks, isUsableItemPack, packIndex, ITEM_INDEX_FIELDS } from "./compendium-util.mjs";
+import { getEnabledPacks, indexEntryFor, isUsableItemPack, loadDocument, packIndex, itemIndexFields } from "./compendium-util.mjs";
 import { forEachLimit, WARM_CONCURRENCY } from "./concurrency.mjs";
 
 /** The class spell lists a Magic Initiate-style feat can draw from — warmed up front so the
@@ -80,7 +80,7 @@ export async function spellAlternatives(uuid, level) {
       seen.set(candidate, list.label);
     }
   }
-  const docs = await Promise.all([...seen.keys()].map(u => fromUuid(u).catch(() => null)));
+  const docs = await Promise.all([...seen.keys()].map(u => loadDocument(u)));
   const out = [];
   [...seen.keys()].forEach((u, i) => {
     const doc = docs[i];
@@ -183,8 +183,8 @@ export class SpellSource {
   /** spell uuid -> enriched-description promise, memoised (loaded on focus). */
   #descriptions = new Map();   // uuid -> promise of { enriched, source }
 
-  /** maxSpellLevel -> promise of Map(uuid -> browser index entry), one browse shared by all classes. */
-  #spellFetches = new Map();
+  /** Promise of Map(uuid -> browser index entry) over every spell: one browse shared by all classes. */
+  #spellFetch = null;
 
   /**
    * Spell options for a class, or a non-caster marker. Memoised per class UUID.
@@ -207,35 +207,40 @@ export class SpellSource {
   }
 
   /**
-   * One Compendium Browser pass over every spell of level ≤ `maxLevel`, shared across classes:
-   * the warm-up resolves a dozen class lists against the same pool instead of each paying its own
-   * full-pack browse. Resolves null when the browser API is unavailable or the browse fails
+   * One Compendium Browser pass over **every** spell, of every level, shared by every class and
+   * every level cap: the warm-up resolves a dozen class lists against the same pool instead of each
+   * paying its own browse. Resolves null when the browser API is unavailable or the browse fails
    * (un-caching itself first), leaving callers to their direct-lookup fallback.
-   * @param {number} maxLevel
+   *
+   * Unfiltered on purpose. This used to browse `system.level ≤ maxLevel`, which made every
+   * higher-level spell on a class list absent from the pool — and {@link fetchSpellsByUuids} reads
+   * an absent UUID as "not browsable", loading the whole document with `fromUuid` just to learn its
+   * level and throw it away. Every class and subclass list did that for all its 2nd–9th level
+   * spells: hundreds of server round trips, and most of a 24s `ready` warm. With every spell in the
+   * pool, a level filter is a lookup, and only spells in packs the browser cannot see are loaded.
+   * Callers filter by level themselves ({@link fetchSpellsByUuids}, {@link forAnySpell}).
    * @returns {Promise<Map<string, object>|null>}
    */
-  #fetchSpellPool(maxLevel) {
-    if ( !this.#spellFetches.has(maxLevel) ) {
-      const promise = (async () => {
+  #fetchSpellPool() {
+    if ( !this.#spellFetch ) {
+      this.#spellFetch = (async () => {
         const browser = dnd5e.applications?.CompendiumBrowser;
         if ( !browser?.fetch ) return null;
         const all = await browser.fetch(Item, {
           types: new Set(["spell"]),
-          filters: [{ k: "system.level", o: "lte", v: maxLevel }],
           // A superset of SPELL_INDEX_FIELDS, shared with every other fetch — see ITEM_INDEX_FIELDS.
-          indexFields: new Set(ITEM_INDEX_FIELDS)
+          indexFields: new Set(itemIndexFields())
         });
         const map = new Map();
         for ( const e of all ) if ( e.uuid ) map.set(e.uuid, e);
         return map;
       })().catch(err => {
         log("Compendium Browser spell fetch failed, using direct lookups", err);
-        this.#spellFetches.delete(maxLevel);
+        this.#spellFetch = null;
         return null;
       });
-      this.#spellFetches.set(maxLevel, promise);
     }
-    return this.#spellFetches.get(maxLevel);
+    return this.#spellFetch;
   }
 
   /**
@@ -283,8 +288,8 @@ export class SpellSource {
   async forAnySpell(maxLevel = 1) {
     if ( !this.#anySpell.has(maxLevel) ) {
       const promise = (async () => {
-        const pool = await this.#fetchSpellPool(maxLevel);
-        const entries = pool ? [...pool.values()] : await scanAllSpells(maxLevel);
+        const pool = await this.#fetchSpellPool();
+        const entries = pool ? [...pool.values()].filter(e => withinLevel(e, maxLevel)) : await scanAllSpells(maxLevel);
         const all = deduplicateSpells(entries.map(e => (e?.uuid ? buildSpellFromEntry(e) : e)).filter(Boolean));
         const byName = (a, b) => a.name.localeCompare(b.name, game.i18n.lang);
         const byLevel = {};
@@ -326,7 +331,7 @@ export class SpellSource {
 
   async #resolveList(classId, maxLevel) {
     const all = deduplicateSpells(
-      await loadSpellsForClass(classId, maxLevel, "class", this.#fetchSpellPool(maxLevel)));
+      await loadSpellsForClass(classId, maxLevel, "class", this.#fetchSpellPool()));
     const byName = (a, b) => a.name.localeCompare(b.name, game.i18n.lang);
     const byLevel = {};
     for ( let l = 0; l <= maxLevel; l++ ) byLevel[l] = all.filter(s => s.level === l).sort(byName);
@@ -344,14 +349,14 @@ export class SpellSource {
    *   would come back empty.
    */
   async #resolveAtLevel(classUuid, maxSpellLevel, listType, staged = null, listOverride = "") {
-    const doc = staged ?? await fromUuid(classUuid);
+    const doc = staged ?? await loadDocument(classUuid);
     const progression = doc?.system?.spellcasting?.progression;
     if ( !doc || !progression || progression === "none" ) return { isSpellcaster: false };
 
     const classId = doc.system?.identifier ?? doc.name?.toLowerCase() ?? "";
     const list = spellListFor(doc, classId, listType, listOverride);
     const all = deduplicateSpells(
-      await loadSpellsForClass(list.id, maxSpellLevel, list.type, this.#fetchSpellPool(maxSpellLevel)));
+      await loadSpellsForClass(list.id, maxSpellLevel, list.type, this.#fetchSpellPool()));
     const byName = (a, b) => a.name.localeCompare(b.name, game.i18n.lang);
     const byLevel = {};
     for ( let l = 0; l <= maxSpellLevel; l++ ) byLevel[l] = all.filter(s => s.level === l).sort(byName);
@@ -405,7 +410,7 @@ export class SpellSource {
   }
 
   async #resolve(classUuid, listOverride = "") {
-    const doc = await fromUuid(classUuid);
+    const doc = await loadDocument(classUuid);
     const progression = doc?.system?.spellcasting?.progression;
     if ( !doc || !progression || progression === "none" ) return { isSpellcaster: false };
 
@@ -415,7 +420,7 @@ export class SpellSource {
 
     const list = spellListFor(doc, classId, "class", listOverride);
     const all = deduplicateSpells(
-      await loadSpellsForClass(list.id, 1, list.type, this.#fetchSpellPool(1)));
+      await loadSpellsForClass(list.id, 1, list.type, this.#fetchSpellPool()));
     const byName = (a, b) => a.name.localeCompare(b.name, game.i18n.lang);
     const cantrips = all.filter(s => s.level === 0).sort(byName);
     const level1 = all.filter(s => s.level === 1).sort(byName);
@@ -465,7 +470,7 @@ export class SpellSource {
     if ( !uuid ) return Promise.resolve({ enriched: "", source: "" });
     if ( !this.#descriptions.has(uuid) ) {
       const promise = (async () => {
-        const doc = await fromUuid(uuid);
+        const doc = await loadDocument(uuid);
         const raw = doc?.system?.description?.value ?? "";
         const enriched = raw
           ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(raw, { relativeTo: doc, secrets: false })
@@ -712,29 +717,58 @@ async function loadSpellsForClass(classId, maxLevel = 1, listType = "class", poo
 }
 
 /**
+ * Whether a browser index entry is a spell of level ≤ `maxLevel`. An entry whose index carries no
+ * numeric level answers `null` — unknown, not "no" — so the caller loads the document to find out.
+ * @param {object} entry
+ * @param {number} maxLevel
+ * @returns {boolean|null}
+ */
+function withinLevel(entry, maxLevel) {
+  const level = Number(entry?.system?.level);
+  if ( (entry?.system?.level == null) || !Number.isFinite(level) ) return null;
+  return level <= maxLevel;
+}
+
+/**
  * Resolve the class's spell UUIDs into level-≤`maxLevel` spell cards. The shared browser pool
- * (one bulk query per max level, reused by every class) supplies reliable `system.level` for
- * every browsable pack; any UUID it doesn't cover (pack not browsable, index not loaded, no
- * browser API) is reconciled with a direct `fromUuid` so the list is complete rather than
- * all-or-nothing.
+ * (one bulk query over every spell, reused by every class and level cap) supplies reliable
+ * `system.level` for every browsable pack, so a spell it holds is settled either way — kept, or
+ * above the cap and dropped — without loading it. Only a UUID it doesn't cover (pack not browsable,
+ * index not loaded, no browser API, no level in the index) is reconciled with a direct `fromUuid`,
+ * so the list is complete rather than all-or-nothing.
  * @param {Set<string>} uuids
  * @param {number} [maxLevel=1]
  * @param {Promise<Map<string, object>|null>} [poolPromise]
  */
 async function fetchSpellsByUuids(uuids, maxLevel = 1, poolPromise = null) {
   const found = new Map();
+  const settled = new Set();
   const pool = poolPromise ? await poolPromise : null;
   if ( pool ) {
     for ( const uuid of uuids ) {
       const entry = pool.get(uuid);
-      if ( entry ) found.set(uuid, buildSpellFromEntry(entry));
+      const within = entry ? withinLevel(entry, maxLevel) : null;
+      if ( within === null ) continue;
+      settled.add(uuid);
+      if ( within ) found.set(uuid, buildSpellFromEntry(entry));
     }
   }
   // Reconcile the misses concurrently (capped) — sequential fromUuid awaits made this loop the
   // slowest part of a cold list load. Order doesn't matter: every caller sorts the result.
-  const misses = [...uuids].filter(uuid => !found.has(uuid));
+  // A miss is a spell in a pack the browser does not search (a legacy pack, a module's own spells),
+  // or a list entry naming a spell that no longer exists. Its pack's index answers both — one
+  // request per pack rather than one per spell, and nothing for a dangling reference, which
+  // `fromUuid` would ask the server about again for every list that names it.
+  const misses = [...uuids].filter(uuid => !settled.has(uuid));
   await forEachLimit(misses, WARM_CONCURRENCY, async uuid => {
-    const doc = await fromUuid(uuid).catch(() => null);
+    const entry = await indexEntryFor(uuid, { fields: [...SPELL_INDEX_FIELDS] });
+    if ( entry === null ) return;
+    const within = entry ? withinLevel(entry, maxLevel) : null;
+    if ( within !== null ) {
+      if ( within && (entry.type === "spell") ) found.set(uuid, buildSpellFromEntry(entry));
+      return;
+    }
+    const doc = await loadDocument(uuid);
     if ( doc?.type === "spell" && (doc.system?.level ?? 99) <= maxLevel ) found.set(uuid, buildSpellFromEntry(doc));
   });
   return [...found.values()];

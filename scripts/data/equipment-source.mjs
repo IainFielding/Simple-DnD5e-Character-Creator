@@ -1,5 +1,5 @@
 import { t, log } from "../config.mjs";
-import { getEnabledPacks, packIndex } from "./compendium-util.mjs";
+import { getEnabledPacks, indexEntryFor, loadDocument, packIndex } from "./compendium-util.mjs";
 import { createItemData } from "./item-factory.mjs";
 import { TOOL_IMG, toolCategoryKey, toolChoices } from "./tool-source.mjs";
 import { forEachLimit, WARM_CONCURRENCY } from "./concurrency.mjs";
@@ -108,7 +108,7 @@ export class EquipmentSource {
    */
   async #buildFor(uuid, key, source, staged = null) {
     if ( this.#cache.has(uuid) ) return this.#cache.get(uuid);
-    const doc = staged ?? await fromUuid(uuid).catch(() => null);
+    const doc = staged ?? await loadDocument(uuid);
     if ( !doc ) return null;
 
     const entries = doc.system?.startingEquipment ?? [];
@@ -150,7 +150,9 @@ export class EquipmentSource {
   /** Resolve linked-item names/images and tool category choices throughout a tree. */
   async #resolveNodes(node) {
     if ( node.type === "linked" && node.key ) {
-      const doc = await fromUuid(node.key).catch(() => null);
+      // Name, image and identifier are all in the index; only an item it can't answer for is loaded.
+      const entry = await indexEntryFor(node.key);
+      const doc = (entry !== undefined) ? entry : await loadDocument(node.key);
       if ( doc ) { node.name = doc.name; node.img = doc.img; node.identifier = doc.system?.identifier ?? null; }
       else log(`equipment item did not resolve: ${node.key}`);
     }

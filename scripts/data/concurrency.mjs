@@ -26,4 +26,4 @@ export async function forEachLimit(items, limit, fn) {
 }
 
 /** Default in-flight cap for the builder's compendium warm-up loops. */
-export const WARM_CONCURRENCY = 8;
+export const WARM_CONCURRENCY = 24;

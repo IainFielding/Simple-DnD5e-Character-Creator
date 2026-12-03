@@ -1,0 +1,29 @@
+
+=== Provisioning "Playwright-Ember" (playwright-ember) ===
+  manifest already present; database exists
+(node:14212) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  joined as Gamemaster
+  module configuration already correct
+  debug logging enabled (harness diagnostics)
+    [ok           ] sogrom-dnd5e-character-creator
+    [ok           ] dice-so-nice
+    [ok           ] dnd-dungeon-masters-guide
+    [ok           ] dnd-forge-artificer
+    [ok           ] dnd-heroes-faerun
+    [ok           ] dnd-monster-manual
+    [ok           ] dnd-players-handbook
+    [ok           ] dnd-ravenloft-horrors-within
+    [ok           ] dnd-tashas-cauldron
+    [ok           ] dnd-arcana-unleashed
+    [ok           ] dnd-deadfall
+    [ok           ] dnd-world-warcraft
+    [ok           ] dnd-heroes-borderlands
+    [ok           ] sogrom-dms-toolkit
+    [ok           ] ember
+    adventure "Ember Early Access" already imported — skipped
+    adventure "Ember Setting" already imported — skipped
+      "Ember Early Access": imported
+      "Ember Setting": imported
+      world now holds 335 actors, 508 items, 104 scenes, 82 journals
+  "Playwright-Ember" ready

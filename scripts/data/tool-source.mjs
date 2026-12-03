@@ -1,5 +1,5 @@
 import { log } from "../config.mjs";
-import { ITEM_INDEX_FIELDS } from "./compendium-util.mjs";
+import { itemIndexFields } from "./compendium-util.mjs";
 
 /**
  * Shared resolution of D&D tool *categories* into the concrete tools a player can pick —
@@ -32,9 +32,36 @@ export const TOOL_IMG = {
  */
 const toolCache = new Map();
 
+/**
+ * Every tool in the enabled packs, as index entries: one Compendium Browser pass shared by every
+ * category. Each category used to browse for itself, and the equipment warm asks for several at
+ * once before any finished — five full passes over every item pack where one serves them all.
+ * @type {Promise<object[]>|null}
+ */
+let allTools = null;
+
 /** Drop the tool memo. Called from `invalidateSources()` when the enabled-source set changes. */
 export function resetToolCache() {
   toolCache.clear();
+  allTools = null;
+}
+
+/** The one shared browse behind {@link toolChoices}; empty when the browser API is unavailable. */
+function fetchAllTools() {
+  allTools ??= (async () => {
+    const browser = dnd5e.applications?.CompendiumBrowser;
+    if ( !browser?.fetch ) return [];
+    return browser.fetch(Item, {
+      types: new Set(["tool"]),
+      // Reads `system.type.value` and `.baseItem`; asks for the shared set (itemIndexFields).
+      indexFields: new Set(itemIndexFields())
+    });
+  })().catch(err => {
+    log("tool choice fetch failed", err);
+    allTools = null;
+    return [];
+  });
+  return allTools;
 }
 
 /**
@@ -56,27 +83,15 @@ export function toolCategoryKey(key) {
  * @param {string} category   e.g. "music"
  * @returns {Promise<Array<{uuid:string, name:string, img:string, baseItem:string|null}>>}
  */
-export async function toolChoices(category) {
-  if ( toolCache.has(category) ) return toolCache.get(category);
-  let entries = [];
-  const browser = dnd5e.applications?.CompendiumBrowser;
-  if ( browser?.fetch ) {
-    try {
-      const all = await browser.fetch(Item, {
-        types: new Set(["tool"]),
-        // Reads `system.type.value` and `.baseItem`; asks for the shared set (ITEM_INDEX_FIELDS).
-        indexFields: new Set(ITEM_INDEX_FIELDS)
-      });
-      entries = all.filter(e => (e.system?.type?.value ?? "") === category);
-    } catch ( err ) {
-      log(`tool choice fetch failed for "${category}"`, err);
-    }
-  }
-  const choices = dedupeToolsByPriority(entries)
-    .map(e => ({ uuid: e.uuid, name: e.name, img: e.img, baseItem: e.system?.type?.baseItem ?? null }))
-    .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
-  toolCache.set(category, choices);
-  return choices;
+export function toolChoices(category) {
+  // The promise is memoised, not the result, so concurrent first asks share one build.
+  if ( !toolCache.has(category) ) toolCache.set(category, fetchAllTools().then(all => {
+    const entries = all.filter(e => (e.system?.type?.value ?? "") === category);
+    return dedupeToolsByPriority(entries)
+      .map(e => ({ uuid: e.uuid, name: e.name, img: e.img, baseItem: e.system?.type?.baseItem ?? null }))
+      .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
+  }));
+  return toolCache.get(category);
 }
 
 /** Dedupe tool index entries by base item, preferring PHB then 2024 then legacy packs. */
