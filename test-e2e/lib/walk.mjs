@@ -90,6 +90,13 @@ export async function measureInWorld() {
   } finally {
     await shots.closeAll().catch(() => {});
     const actors = game.actors.filter(a => !actorsBefore.has(a.id)).map(a => a.id);
+    // In a world with a primary party (Ember's), the built character joins it, and a group keeps a
+    // deleted member's id: the next load warns "Actor … in group … does not exist". Leave first.
+    for ( const group of game.actors.filter(a => a.type === "group") ) {
+      const members = group._source.system?.members ?? [];
+      const kept = members.filter(m => !actors.includes(m.actor));
+      if ( kept.length !== members.length ) await group.update({ "system.members": kept });
+    }
     if ( actors.length ) await Actor.deleteDocuments(actors);
     const chat = game.messages.filter(m => !chatBefore.has(m.id)).map(m => m.id);
     if ( chat.length ) await ChatMessage.deleteDocuments(chat);
