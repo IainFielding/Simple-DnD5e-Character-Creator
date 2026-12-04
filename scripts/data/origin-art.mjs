@@ -133,6 +133,26 @@ const NAMED_ART = {
 export { slugify, packageOf };
 
 /**
+ * Whether a package id can own art under `modules/<id>/`: only a module can.
+ *
+ * {@link packageOf} reads the package from the uuid, and two kinds of pack name something that is
+ * not a module. A world compendium (`Compendium.world.<pack>`) answers "world", and the system's own
+ * packs (`Compendium.dnd5e.classes`) answer "dnd5e" — there is no `modules/world/` or
+ * `modules/dnd5e/`, so every candidate there is a guaranteed miss. For a user who may not browse, or
+ * when every listing comes back empty, each miss was an image probe and a 404 in the console, two
+ * per class (2026-12-04, found by the harness console gate).
+ *
+ * A compendium belongs to a module, the system or the world, so ruling out the last two leaves the
+ * modules. The system's id is read from `game.system`, falling back to dnd5e's own.
+ * @param {string} packageId
+ * @returns {boolean}
+ */
+function ownsModuleArt(packageId) {
+  if ( !packageId || (packageId === "world") ) return false;
+  return packageId !== (globalThis.game?.system?.id ?? "dnd5e");
+}
+
+/**
  * The directories a category's art could live in for one package, in search order. Empty for an
  * unknown category. Returned as Foundry-servable paths (`modules/<id>/assets/...`), which is both
  * what an `<img src>` wants and what `FilePicker.browse` expects.
@@ -142,10 +162,20 @@ export { slugify, packageOf };
  */
 export function artDirectories(category, packageId) {
   const spec = CATEGORY_ART[category];
-  if ( !spec || !packageId ) return [];
+  if ( !spec || !ownsModuleArt(packageId) ) return [];
   const named = NAMED_ART[packageId]?.[category]?.subdir;
   const subdirs = named && !spec.subdirs.includes(named) ? [named, ...spec.subdirs] : spec.subdirs;
   return subdirs.map(sub => `modules/${packageId}/${sub}`);
+}
+
+/**
+ * Every directory any category's art could live in for one package: what the GM's client lists for
+ * players who may not browse (art-cache.mjs `publishArtListings`). Deduplicated, in search order.
+ * @param {string} packageId
+ * @returns {string[]}
+ */
+export function allArtDirectories(packageId) {
+  return [...new Set(Object.keys(CATEGORY_ART).flatMap(category => artDirectories(category, packageId)))];
 }
 
 /**
@@ -176,7 +206,7 @@ export function artCandidates(category, identifier) {
  */
 export function artPlan(category, packageId, keys) {
   const spec = CATEGORY_ART[category];
-  if ( !spec || !packageId ) return [];
+  if ( !spec || !ownsModuleArt(packageId) ) return [];
   const plan = [];
 
   const named = NAMED_ART[packageId]?.[category];

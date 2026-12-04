@@ -54,6 +54,20 @@ export function uuidTail(uuid) {
   return String(uuid ?? "").split(".").filter(Boolean).at(-1) ?? "";
 }
 
+/**
+ * An advancement's name, from a live Advancement or its source data.
+ *
+ * dnd5e 6.1 renamed `title` to `name` and left `title` as a getter that logs a deprecation warning
+ * on every read; the content update read it hundreds of times a run. Source data saved before the
+ * rename can still carry `title` as its own field, so that is read only when it is one.
+ * @param {object} adv
+ * @returns {string}
+ */
+export function advName(adv) {
+  if ( adv?.name ) return adv.name;
+  return (adv && Object.hasOwn(adv, "title") && adv.title) || "";
+}
+
 /** Normalise a title for comparison. */
 export function normTitle(title) {
   return String(title ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -245,7 +259,7 @@ export function harvestDecisions(actorData) {
     const tree = treeKey(item, getItem);
     const grantLevel = grantedAtLevel(item, getItem);
     const base = adv => ({
-      advId: adv._id, type: baseTypeOf(adv), tree, title: normTitle(adv.title ?? adv.name),
+      advId: adv._id, type: baseTypeOf(adv), tree, title: normTitle(advName(adv)),
       hostName: item.name, sig: signature(adv)
     });
     const effLevel = lvl => (Number(lvl) || grantLevel || 0);

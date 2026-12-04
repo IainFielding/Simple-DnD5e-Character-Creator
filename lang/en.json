@@ -447,6 +447,7 @@
       "noPermission": "You do not have permission to create actors.",
       "indexFailed": "Could not read the compendiums. Check that the dnd5e content packs are enabled.",
       "buildFailed": "Character creation failed. See the console for details.",
+      "artAwaitsGM": "Book artwork will appear once the GM has loaded the world.",
       "draftPruned": "Some of your saved choices are no longer available in this world and have been cleared: {steps}.",
       "alreadyOpen": "The character creator is already open."
     },

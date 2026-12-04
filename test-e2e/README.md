@@ -822,7 +822,25 @@ node run.mjs --spellbook              # Wizard spellbook at creation and level-u
                                       # granted spells as locked cards, legacy books, Cleric multi-swaps
 node probe-class-click.mjs            # first class click after the ready warm renders in < 750ms
 node perf-check.mjs                   # every timed path against budgets and the accepted baseline
+node console-check.mjs                # fresh load + full creator/level-up walk, no console errors
+node console-check.mjs playwright-ember
 ```
+
+**Every one of those is also a console check.** The suites assert what a build contains, so an error
+that leaves the build intact used to pass them all: on 2026-12-04 a release candidate carried two,
+Tasha's Cauldron throwing on every world load (our content-update fixtures left switched on) and 24
+art 404s from a world compendium. Now every `run.mjs` suite, `perf-check.mjs` and `console-check.mjs`
+end with a gate (`lib/console-gate.mjs`) that fails the run on any `console.error`, uncaught
+exception, unhandled rejection, failed resource load or warning, and names it — a 404 with the file
+it asked for. The target is zero of each: a warning is either the next version's error announcing
+itself (a deprecation) or stale data saying so (a group listing a deleted actor). The sweep and the
+probes are not gated.
+
+An error that is known and not ours goes in the gate's `KNOWN` list, with a pattern, the suites it
+applies to and a written reason. That list is a decision, not a fix: if the reason would be "it
+always does that", fix the error instead. `console-check.mjs` is the check whose only job this is: a
+fresh page load runs the `ready` warm over every enabled compendium, then it walks the same path
+`perf-check.mjs` times (`lib/walk.mjs`) and writes the world's console to `console.log`.
 
 **`probe-class-click.mjs` is the timing check nothing else makes.** The suites above assert what a
 build contains, never how long a render waits, so a lookup the Class step awaits but the `ready`

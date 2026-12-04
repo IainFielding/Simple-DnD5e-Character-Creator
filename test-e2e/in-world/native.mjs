@@ -537,6 +537,18 @@ export async function driveManager(manager, book, consumed, { phase = "levelup" 
   manager._sogromLevelUp = true;
   if ( !manager.steps.length ) return;
 
+  // Count the manager's renders in flight. `#forward` starts one without awaiting it and our answers
+  // start more, and dnd5e's `_onRender` reads `this.step.flow` again after awaiting the flow's own
+  // render. Clicking Complete inside that await finishes the manager, `step` becomes null, and the
+  // render throws "Cannot read properties of null (reading 'flow')" as an unhandled rejection: two
+  // runs in three of `--repair`. A person never clicks that fast; the harness must not either.
+  let rendering = 0;
+  const onRender = manager._onRender;
+  manager._onRender = async function(...args) {
+    rendering++;
+    try { return await onRender.apply(this, args); } finally { rendering--; }
+  };
+
   await manager.render({ force: true });
   await until(() => !!manager.element, "the advancement manager to render");
 
@@ -561,6 +573,7 @@ export async function driveManager(manager, book, consumed, { phase = "levelup" 
     if ( manager.step !== step ) continue;
 
     await fillStep(step, book, consumed, manager, phase);
+    await until(() => rendering === 0, `the manager's render of "${step.flow?.advancement?.name ?? step.type}" to settle`);
 
     const button = manager.element.querySelector("[data-action=next], [data-action=complete]");
     if ( !button ) throw new Error(`no next/complete button on step "${step.flow?.advancement?.name}"`);

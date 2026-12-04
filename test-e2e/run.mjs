@@ -47,6 +47,7 @@ import { startFoundry } from "./lib/server.mjs";
 import { Session } from "./lib/session.mjs";
 import { ensureWorld } from "./lib/worlds.mjs";
 import { describeDrift, describeMeta, readMeta, sweepMeta } from "./lib/provenance.mjs";
+import { reportConsole } from "./lib/console-gate.mjs";
 
 const argv = process.argv.slice(2);
 const flag = name => argv.includes(`--${name}`);
@@ -58,6 +59,9 @@ const value = name => {
 const worldId = argv.find(a => !a.startsWith("--") && WORLDS[a]) ?? "playwright";
 const only = value("only")?.split(",").map(s => s.trim()).filter(Boolean) ?? null;
 const keep = flag("keep");
+/** The assertion suites, by flag; each is gated on the console under its own name (lib/console-gate.mjs). */
+const SUITE_MODES = ["hooks", "granted-spells", "sidekicks", "repair", "content-update", "quick-build",
+  "pregens", "blank-build", "features", "spellbook"];
 const SWEEP_RESULTS = new URL("./sweep-results.jsonl", import.meta.url);
 
 ensureWorld(worldId);
@@ -366,6 +370,20 @@ FAIL   ${r.failures.length} problem(s)`);
       const { writeFileSync } = await import("node:fs");
       writeFileSync(new URL("./console.log", import.meta.url), session.consoleLog.join("\n"), "utf8");
       console.log("full world console written to test-e2e/console.log");
+    }
+  }
+
+  // Every suite is also a console check: an error that leaves the build intact passes every
+  // assertion above, and that is how two reached a release candidate (see lib/console-gate.mjs).
+  // The sweep reports per scenario instead, and the probes and listings are diagnostics.
+  const gated = SUITE_MODES.find(m => flag(m)) ?? (argv.some(a => /^--(probe-|list$|ids$|compare-item$|subclasses$|sweep$)/.test(a)) ? null : "base");
+  if ( gated ) {
+    await new Promise(r => setTimeout(r, 2000));   // an un-awaited render or delete lands late
+    if ( !reportConsole(session.consoleLog, { mode: gated, world: worldId }) ) {
+      const { writeFileSync } = await import("node:fs");
+      writeFileSync(new URL("./console.log", import.meta.url), session.consoleLog.join("\n"), "utf8");
+      console.log("full world console written to test-e2e/console.log");
+      exitCode = 1;
     }
   }
 } catch ( err ) {

@@ -24,6 +24,7 @@ const { buildNative } = await import(`./native.mjs${BUST}`);
 const { AnswerBook } = await import(`./answers.mjs${BUST}`);
 const { sweepScenarios } = await import(`./sweep.mjs${BUST}`);
 const { snapshot, diff } = await import(`./normalize.mjs${BUST}`);
+const { resetSourceIndex } = await import(`./creator.mjs${BUST}`);
 
 const MODULE = "/modules/sogrom-dnd5e-character-creator/scripts";
 const { scanActor } = await import(`${MODULE}/content-update/scan.mjs`);
@@ -57,7 +58,40 @@ const settle = ms => new Promise(r => setTimeout(r, ms));
  * @param {number} [options.level]  The SRD gate's level (default 20: 6.1.0 recreated the level-19 Epic
  *                                  Boon on new items, so a lower level misses that change).
  */
-export async function checkContentUpdate({ only = null, srd = false, level = 20 } = {}) {
+export async function checkContentUpdate(options = {}) {
+  await setLegacyFixtures(true);
+  try {
+    return await runSuite(options);
+  } finally {
+    await setLegacyFixtures(false);
+  }
+}
+
+/**
+ * Switch the `world.legacy-*` fixture packs on or off as compendium sources.
+ *
+ * The fixtures are world-compendium copies of old packages, and only this suite wants them. Left on
+ * between runs they were read by every later session: the creator's ready warm loaded their 2014
+ * classes, and Tasha's Cauldron 4.1.1 throws "advancementList.values is not a function" on any 2014
+ * class saved in a world compendium (a saved copy stores `system.advancement` as an id-keyed object,
+ * which its `findContainingGrant` does not handle) — an error on every load of the world that was
+ * this suite's doing, not the creator's. So they are on for the run and off after it, whatever
+ * happens. A pack this run creates starts enabled (it carries no rulesVersion flag), and is switched
+ * off with the rest.
+ * @param {boolean} enabled
+ */
+async function setLegacyFixtures(enabled) {
+  const fixtures = game.packs.filter(p => p.collection.startsWith("world.legacy-"));
+  if ( !fixtures.length ) return;
+  const config = foundry.utils.deepClone(game.settings.get("dnd5e", "packSourceConfiguration") ?? {});
+  for ( const pack of fixtures ) config[pack.collection] = enabled;
+  await game.settings.set("dnd5e", "packSourceConfiguration", config);
+  const { invalidateSources } = await import(`${MODULE}/data/source-cache.mjs`);
+  invalidateSources();
+  resetSourceIndex();
+}
+
+async function runSuite({ only = null, srd = false, level = 20 } = {}) {
   const cases = [];
   const want = label => !only || label.toLowerCase().includes(String(only).toLowerCase());
   const byLevel = new Map();
@@ -290,12 +324,18 @@ async function ensureLegacyPacks(source) {
       type: "Item", label: def.label, name: def.name, package: "world", flags: def.flags ?? {}
     });
     const index = await pack.getIndex();
+    // Fixtures built from a world that had other modules installed carry their icons (the BG3
+    // module's spell art): 404s in the console every time a list shows them. Put back already.
+    const stale = index.filter(e => missingArt(e.img))
+      .map(e => ({ _id: e._id, img: Item.implementation.getDefaultArtwork({ type: e.type }).img }));
+    if ( stale.length ) await Item.implementation.updateDocuments(stale, { pack: pack.collection });
     if ( index.size >= items.length ) continue;
     const have = new Set(index.map(e => e._id));
     const todo = items.filter(d => !have.has(d._id)).map(d => {
       const data = structuredClone(d);
       delete data._key;
       data.folder = null;
+      if ( missingArt(data.img) ) data.img = Item.implementation.getDefaultArtwork({ type: data.type }).img;
       return data;
     });
     for ( let i = 0; i < todo.length; i += 100 ) {
@@ -304,6 +344,19 @@ async function ensureLegacyPacks(source) {
   }
   source.loaded = { version: fixture.version, packs: Object.keys(fixture.packs) };
   return source.loaded;
+}
+
+/**
+ * Whether an image path points into a module that is not active in this world. The fixtures carry
+ * the BG3 module's spell icons, from the world they were built in; that module is installed here but
+ * inactive, and its icons have since moved, so every one 404s. Paths into the system, core or an
+ * active module are left alone.
+ * @param {string} [img]
+ * @returns {boolean}
+ */
+function missingArt(img) {
+  const id = /^modules\/([^/]+)\//.exec(String(img ?? ""))?.[1];
+  return !!id && !game.modules.get(id)?.active;
 }
 
 /**

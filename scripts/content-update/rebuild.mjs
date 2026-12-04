@@ -450,7 +450,7 @@ export async function commitRehearsal(rehearsal) {
   const final = transform(actor.toObject());
   const updates = final.items.filter(i => {
     const now = actor.items.get(i._id);
-    return now && !foundry.utils.objectsEqual(now.toObject(), i);
+    return now && !foundry.utils.equals(now.toObject(), i);
   });
   if ( updates.length ) {
     await actor.updateEmbeddedDocuments("Item", updates, { diff: false, recursive: false });
