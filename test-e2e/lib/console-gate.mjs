@@ -15,16 +15,51 @@
  * so (a group listing a deleted actor), and either is worth seeing before a release, not after.
  *
  * **An allowed error needs a reason.** {@link KNOWN} is the whole list, each entry scoped to the
- * runs it belongs to (`modes`, matched against the run's mode name; omitted means everywhere), and
- * saying why the error is not a defect of this module. Adding an entry is a decision, not a fix: if
+ * runs it belongs to (`modes`, the run's mode name, and `worlds`, the world it ran in; omitted means
+ * any), and saying why it is not a defect of this module. A third-party entry's pattern names the
+ * package in the stack or message, so the same text raised by this module still fails. Adding an entry is a decision, not a fix: if
  * the reason would be "it's always done that", fix the error instead.
  */
 
 /**
- * Errors that are known and accepted.
- * @type {{pattern: RegExp, reason: string, modes?: string[]}[]}
+ * Errors and warnings that are known and accepted.
+ * @type {{pattern: RegExp, reason: string, modes?: string[], worlds?: string[]}[]}
  */
 export const KNOWN = [
+  {
+    pattern: /^\[warning\] WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost/,
+    reason: "Foundry's join page creates a throwaway WebGL context to test the GPU and discards it on "
+      + "purpose (loseContext), before the world or any module loads"
+  },
+  {
+    pattern: /^\[error\] Character creation failed\. See the console for details\./,
+    modes: ["blank-build"],
+    reason: "the blank-build suite fails a build part-way on purpose, to prove the sheet is put back "
+      + "as it was; this is the one notification that test expects"
+  },
+  {
+    pattern: /CONFIG\.DND5E\.senses has been changed to an object[\s\S]*modules\/ember\//,
+    worlds: ["playwright-ember"],
+    reason: "Ember's own creation sheet (#categorizeAdvancements) reads the dnd5e 6.0 senses config "
+      + "the old way; dnd5e removes the shim in 6.2, which Ember has to fix"
+  },
+  {
+    pattern: /^\[warning\] Ember \| (Event page "[^"]+" targets non-existent|Discarding non-numeric event coefficient)/,
+    worlds: ["playwright-ember"],
+    reason: "Ember's adventure content: event pages naming hexes and locations its map lacks"
+  },
+  {
+    pattern: /KTX2Parser could not find a supported compressed texture target|Failed to load \S*modules\/ember\/assets\/tokens\/maker\//,
+    worlds: ["playwright-ember"],
+    reason: "Ember's token maker loads KTX2 compressed textures, which headless Chromium's software "
+      + "WebGL cannot decode; a real browser can"
+  },
+  {
+    pattern: /Cannot read properties of null \(reading 'pages'\)[\s\S]*modules\/dnd-heroes-borderlands\//,
+    worlds: ["playwright-ember"],
+    reason: "Heroes of the Borderlands opens its changelog journal on ready without checking it "
+      + "exists; the Ember world never imported it"
+  },
   {
     // See in-world/content-update.mjs `setLegacyFixtures`.
     pattern: /advancementList\.values is not a function/,
@@ -42,17 +77,20 @@ const PROBLEM_LINE = /^\[(error|pageerror|warning)\]/;
  * @param {string[]} lines          `session.consoleLog`.
  * @param {object} [options]
  * @param {string} [options.mode]   The run's mode (`base`, `hooks`, `console-check`, …), for scoped entries.
+ * @param {string} [options.world]  The world the run was in, for scoped entries.
  * @param {number} [options.from]   Index to start reading from, to gate part of a session.
  * @returns {{unexpected: string[], allowed: {line: string, reason: string}[], warnings: number}}
  */
-export function classifyConsole(lines, { mode = null, from = 0 } = {}) {
+export function classifyConsole(lines, { mode = null, world = null, from = 0 } = {}) {
   const unexpected = [];
   const allowed = [];
   let warnings = 0;
   for ( const line of lines.slice(from) ) {
     if ( !PROBLEM_LINE.test(line) ) continue;
     if ( line.startsWith("[warning]") ) warnings++;
-    const known = KNOWN.find(k => k.pattern.test(line) && (!k.modes || (mode && k.modes.includes(mode))));
+    const known = KNOWN.find(k => k.pattern.test(line)
+      && (!k.modes || (mode && k.modes.includes(mode)))
+      && (!k.worlds || (world && k.worlds.includes(world))));
     if ( known ) allowed.push({ line, reason: known.reason });
     else unexpected.push(line);
   }

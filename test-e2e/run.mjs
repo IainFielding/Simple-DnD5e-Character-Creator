@@ -379,7 +379,7 @@ FAIL   ${r.failures.length} problem(s)`);
   const gated = SUITE_MODES.find(m => flag(m)) ?? (argv.some(a => /^--(probe-|list$|ids$|compare-item$|subclasses$|sweep$)/.test(a)) ? null : "base");
   if ( gated ) {
     await new Promise(r => setTimeout(r, 2000));   // an un-awaited render or delete lands late
-    if ( !reportConsole(session.consoleLog, { mode: gated }) ) {
+    if ( !reportConsole(session.consoleLog, { mode: gated, world: worldId }) ) {
       const { writeFileSync } = await import("node:fs");
       writeFileSync(new URL("./console.log", import.meta.url), session.consoleLog.join("\n"), "utf8");
       console.log("full world console written to test-e2e/console.log");

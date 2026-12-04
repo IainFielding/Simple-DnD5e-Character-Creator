@@ -6,6 +6,7 @@ import {
 import { refreshedItemData } from "../scripts/content-update/merge.mjs";
 import { isForeignEffect } from "../scripts/content-update/fingerprint.mjs";
 import {
+  advName,
   harvestDecisions, matchDecision, matchScore, treeKey, grantedAtLevel, signature, sameIdentity, uuidTail
 } from "../scripts/content-update/answers.mjs";
 import { pairItems, remapIds } from "../scripts/content-update/reconcile.mjs";
@@ -447,5 +448,21 @@ describe("pairItems / remapIds", () => {
     expect(JSON.stringify(out)).not.toContain("NEWcls");
     expect(out.items[1].flags.dnd5e.advancementOrigin).toBe("OLDcls0000000000.adv");
     expect(data.items[0]._id).toBe("NEWcls0000000000");
+  });
+});
+
+describe("advName", () => {
+  it("reads name, never the deprecated title getter of a live advancement", () => {
+    let reads = 0;
+    class Adv { constructor(name) { this.name = name; } get title() { reads++; return this.name; } }
+    expect(advName(new Adv("Ability Score Improvement"))).toBe("Ability Score Improvement");
+    expect(advName(new Adv(""))).toBe("");
+    expect(reads).toBe(0);
+  });
+
+  it("falls back to a title saved in source data from before the rename", () => {
+    expect(advName({ title: "Fighting Style" })).toBe("Fighting Style");
+    expect(advName({ name: "New", title: "Old" })).toBe("New");
+    expect(advName(null)).toBe("");
   });
 });

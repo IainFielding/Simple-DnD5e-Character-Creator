@@ -201,6 +201,7 @@ export const SETTINGS = {
   welcomeVersion: "welcomeVersion",
   contentUpdatePlayers: "contentUpdatePlayers",
   heroClassDisplay: "heroClassDisplay",
+  artListings: "artListings",
   debug: "debugLogging"
 };
 

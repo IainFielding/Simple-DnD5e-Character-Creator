@@ -9,7 +9,7 @@ import { resetWeaponIcons } from "./weapon-source.mjs";
 import { getEnabledPacks, primeItemIndexes, resetPackIndexes } from "./compendium-util.mjs";
 import { invalidateJournalIndex, warmSourcePages } from "./journal-source.mjs";
 import { invalidateRulesPages, warmRulesPages } from "./rules-source.mjs";
-import { invalidateArtCache, resolveArtFor } from "./art-cache.mjs";
+import { invalidateArtCache, publishArtListings, resolveArtFor } from "./art-cache.mjs";
 import { foundryPregens, hasFoundryPregens, invalidatePregenCache } from "./premades.mjs";
 import { resetWarcraftDocs } from "./warcraft.mjs";
 import { resetSpecializations, warmSpecializations } from "./specializations.mjs";
@@ -175,7 +175,10 @@ export function warmSources() {
       // after this warm was written and both awaited before a selected class renders.
       phase("bookPages", () => Promise.all([
         warmSourcePages(), warmRulesPages(), warmSpecializations(),
-        resolveArtFor(classes.map(card => ({ card, category: "class" })))
+        resolveArtFor(classes.map(card => ({ card, category: "class" }))),
+        // The GM's client saves the art directories' file lists for players, who may not browse
+        // them (see art-cache.mjs). A failure costs players their art, not the warm.
+        publishArtListings().catch(err => log("could not save art listings for players", err))
       ]), () => {}),
       // The entry chooser asks only whether there are ready-made characters, which the indexes
       // answer. Reading the characters themselves — some seventy large documents — was the warm's

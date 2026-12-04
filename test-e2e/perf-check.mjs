@@ -80,7 +80,7 @@ ${session.tail(60)}`);
   }
 } finally {
   // Every run walks the same paths a player does, so its console is gated as well as its clock.
-  if ( session && !reportConsole(session.consoleLog, { mode: "perf-check" }) ) {
+  if ( session && !reportConsole(session.consoleLog, { mode: "perf-check", world: "playwright" }) ) {
     writeFileSync(new URL("./console.log", import.meta.url), session.consoleLog.join("\n"), "utf8");
     process.exitCode = 1;
   }

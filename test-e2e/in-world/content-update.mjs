@@ -324,12 +324,18 @@ async function ensureLegacyPacks(source) {
       type: "Item", label: def.label, name: def.name, package: "world", flags: def.flags ?? {}
     });
     const index = await pack.getIndex();
+    // Fixtures built from a world that had other modules installed carry their icons (the BG3
+    // module's spell art): 404s in the console every time a list shows them. Put back already.
+    const stale = index.filter(e => missingArt(e.img))
+      .map(e => ({ _id: e._id, img: Item.implementation.getDefaultArtwork({ type: e.type }).img }));
+    if ( stale.length ) await Item.implementation.updateDocuments(stale, { pack: pack.collection });
     if ( index.size >= items.length ) continue;
     const have = new Set(index.map(e => e._id));
     const todo = items.filter(d => !have.has(d._id)).map(d => {
       const data = structuredClone(d);
       delete data._key;
       data.folder = null;
+      if ( missingArt(data.img) ) data.img = Item.implementation.getDefaultArtwork({ type: data.type }).img;
       return data;
     });
     for ( let i = 0; i < todo.length; i += 100 ) {
@@ -338,6 +344,19 @@ async function ensureLegacyPacks(source) {
   }
   source.loaded = { version: fixture.version, packs: Object.keys(fixture.packs) };
   return source.loaded;
+}
+
+/**
+ * Whether an image path points into a module that is not active in this world. The fixtures carry
+ * the BG3 module's spell icons, from the world they were built in; that module is installed here but
+ * inactive, and its icons have since moved, so every one 404s. Paths into the system, core or an
+ * active module are left alone.
+ * @param {string} [img]
+ * @returns {boolean}
+ */
+function missingArt(img) {
+  const id = /^modules\/([^/]+)\//.exec(String(img ?? ""))?.[1];
+  return !!id && !game.modules.get(id)?.active;
 }
 
 /**

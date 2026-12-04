@@ -1,5 +1,5 @@
-import { log } from "../config.mjs";
-import { artDirectoriesFor, artPathsFor, resolveOriginArt } from "./origin-art.mjs";
+import { log, MODULE_ID, SETTINGS, t } from "../config.mjs";
+import { allArtDirectories, artDirectoriesFor, artPathsFor, resolveOriginArt } from "./origin-art.mjs";
 
 /**
  * The Foundry half of the art lookup: browse each art directory once, remember what was in it, and
@@ -21,11 +21,18 @@ import { artDirectoriesFor, artPathsFor, resolveOriginArt } from "./origin-art.m
  *
  * `FilePicker.browse` needs the "Use File Browser" permission, which Foundry withholds from players
  * by default — so for most players every browse failed, read as "no art here", and every card fell
- * back to its icon. For a user without that permission each candidate file is checked on its own
- * instead: module assets are served to anyone, so no permission is involved. It costs a handful of
- * requests per card rather than one per directory, which is fine for the few cards that carry art
- * (the entry chooser's paths, the quick screen's three), and each answer is cached for the session
- * just as a listing is.
+ * back to its icon. So the GM's client lists every art directory of every active module during its
+ * `ready` warm and saves the file names to a hidden world setting ({@link publishArtListings}), and a
+ * player resolves against those saved lists exactly as the GM does against live ones.
+ *
+ * This replaced checking each candidate file directly, which found the art but logged a 404 in the
+ * player's console for every miss: a dozen for one Wizard and Acolyte card. A directory the GM has
+ * never listed (no GM has loaded the world since the module or a book was installed) is not guessed
+ * at either: its cards show their icons, and the player is told once per session that the artwork
+ * waits on the GM. Foundry sends the setting to connected clients when the GM saves it, so the art
+ * appears without a reload. Checking each file directly survives only for directories listed *empty*
+ * (see The Forge below): module assets are served to anyone, so no permission is involved, and each
+ * answer is cached for the session.
  *
  * ## Hosts that serve module files from somewhere else (The Forge)
  *
@@ -49,6 +56,9 @@ import { artDirectoriesFor, artPathsFor, resolveOriginArt } from "./origin-art.m
  * of installed modules can have changed under us, and is wired to the same signal that invalidates
  * the source cache.
  */
+
+/** Whether this session has told the player that the artwork waits on the GM. */
+let toldAwaitsGM = false;
 
 /** directory path -> Promise<Set<string>> of the filenames in it. */
 const listings = new Map();
@@ -87,22 +97,69 @@ function exists(path) {
 }
 
 /**
- * One card's art without a directory listing: every candidate checked at once, and the first in
- * the plan's preference order that exists is the answer — the same answer a listing gives.
+ * One card's art without a directory listing: the first candidate, in the plan's preference order,
+ * that exists — the same answer a listing gives.
  * @returns {Promise<object|null>}
  */
 async function probeArt(card, category) {
-  const candidates = artPathsFor(card, category);
-  const found = await Promise.all(candidates.map(c => exists(c.path)));
-  return candidates[found.indexOf(true)] ?? null;
+  // One at a time, in the plan's order, stopping at the first that loads: the same answer as
+  // checking them all at once, without loading the misses after it, each of which logs a 404 in the
+  // console. A book's art is usually its first or second candidate.
+  for ( const candidate of artPathsFor(card, category) ) {
+    if ( await exists(candidate.path) ) return candidate;
+  }
+  return null;
+}
+
+/**
+ * The file names the GM's client saved for a directory, for a user who may not browse it, in the
+ * same three answers {@link browse} gives plus one: a set (empty when the directory listed empty),
+ * null when it does not exist, or undefined when the GM's client has not listed it yet.
+ * @param {string} dir
+ * @returns {Set<string>|null|undefined}
+ */
+function savedListing(dir) {
+  let saved;
+  try { saved = game.settings.get(MODULE_ID, SETTINGS.artListings); } catch { return undefined; }
+  const dirs = saved?.dirs ?? {};
+  if ( !Object.hasOwn(dirs, dir) ) return undefined;
+  return Array.isArray(dirs[dir]) ? new Set(dirs[dir]) : null;
+}
+
+/**
+ * List every art directory of every active module and save the file names for players who may not
+ * browse ({@link savedListing}). GM only; run by the `ready` warm. Writes the setting only when the
+ * lists changed, so an ordinary load costs one browse per directory and no database write.
+ *
+ * Only `.webp` names are kept, the only kind the resolver asks for, which keeps the setting to a
+ * few kilobytes per book.
+ * @returns {Promise<boolean>}  Whether the saved lists changed.
+ */
+export async function publishArtListings() {
+  if ( !game.user?.isGM ) return false;
+  const dirs = [...game.modules].filter(m => m.active).flatMap(m => allArtDirectories(m.id));
+  const listed = {};
+  await Promise.all(dirs.map(async dir => {
+    const names = await browse(dir);
+    listed[dir] = names ? [...names].filter(name => name.endsWith(".webp")).sort() : null;
+  }));
+  const next = { dirs: Object.fromEntries(Object.entries(listed).sort(([a], [b]) => a.localeCompare(b))) };
+  const current = game.settings.get(MODULE_ID, SETTINGS.artListings) ?? {};
+  if ( JSON.stringify(current) === JSON.stringify(next) ) return false;
+  await game.settings.set(MODULE_ID, SETTINGS.artListings, next);
+  log(`saved art listings for ${dirs.length} directories`);
+  return true;
 }
 
 /**
  * Browse one directory and remember its contents. A directory that does not exist — a class module
- * with no `subjects/` — resolves to an empty set rather than rejecting, because "this package has
- * no species art" is an ordinary answer, not a failure.
+ * with no `subjects/` — resolves to null rather than rejecting, because "this package has no species
+ * art" is an ordinary answer, not a failure. It is kept apart from a directory that lists *empty*,
+ * which on The Forge says nothing about what is served: a missing directory is "no art here", and
+ * checking its candidate files one by one only logged a 404 for each (twelve for a Tortle from a
+ * module with no art at all).
  * @param {string} dir
- * @returns {Promise<Set<string>>}
+ * @returns {Promise<Set<string>|null>}
  */
 function browse(dir) {
   if ( listings.has(dir) ) return listings.get(dir);
@@ -117,7 +174,7 @@ function browse(dir) {
       // Almost always "directory does not exist", which is not worth a console warning on every
       // world that lacks a premium module. Logged at debug level only.
       log(`no art directory at ${dir}`);
-      return new Set();
+      return null;
     }
   })();
   listings.set(dir, promise);
@@ -141,26 +198,28 @@ export async function resolveArtFor(requests) {
   const wanted = (requests ?? []).filter(r => r?.card?.uuid);
   if ( !wanted.length ) return out;
 
-  if ( !canBrowse() ) {
-    await Promise.all(wanted.map(async ({ card, category }) => {
-      const art = await probeArt(card, category);
-      if ( art ) out.set(card.uuid, art);
-    }));
-    return out;
-  }
-
+  // Live listings for a user who may browse; the GM's saved ones for a user who may not.
   const dirs = artDirectoriesFor(wanted);
   const sets = new Map();
-  await Promise.all(dirs.map(async dir => sets.set(dir, await browse(dir))));
+  const browsing = canBrowse();
+  if ( browsing ) await Promise.all(dirs.map(async dir => sets.set(dir, await browse(dir))));
+  else for ( const dir of dirs ) sets.set(dir, savedListing(dir));
+  if ( !browsing && dirs.some(dir => sets.get(dir) === undefined) && !toldAwaitsGM ) {
+    toldAwaitsGM = true;
+    globalThis.ui?.notifications?.info(t("notify.artAwaitsGM"));
+  }
 
   const unlisted = [];
   for ( const { card, category } of wanted ) {
     const art = resolveOriginArt(card, category, dir => sets.get(dir) ?? null);
     if ( art ) { out.set(card.uuid, art); continue; }
     // Every directory this card could draw on listed empty: on a host that serves packages from
-    // elsewhere that says nothing about whether the files exist, so ask about each one directly.
+    // elsewhere that says nothing about whether the files exist, so ask about each one directly. A
+    // directory that does not exist, or that no GM has listed for a player yet, is not guessed at.
     const cardDirs = [...new Set(artPathsFor(card, category).map(c => c.dir))];
-    if ( cardDirs.length && cardDirs.every(dir => !sets.get(dir)?.size) ) unlisted.push({ card, category });
+    if ( cardDirs.length && cardDirs.every(dir => sets.get(dir) && !sets.get(dir).size) ) {
+      unlisted.push({ card, category });
+    }
   }
   await Promise.all(unlisted.map(async ({ card, category }) => {
     const art = await probeArt(card, category);
@@ -191,4 +250,5 @@ export function creditFor(art) {
 export function invalidateArtCache() {
   listings.clear();
   probes.clear();
+  toldAwaitsGM = false;
 }

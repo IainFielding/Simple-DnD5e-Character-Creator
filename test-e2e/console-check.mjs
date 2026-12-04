@@ -36,7 +36,7 @@ try {
   // An error raised by an un-awaited render or delete lands after the walk's last await.
   await sleep(2000);
   console.log(`world "${worldId}": walked the creator and level-up`);
-  ok = reportConsole(session.consoleLog, { mode: "console-check" });
+  ok = reportConsole(session.consoleLog, { mode: "console-check", world: worldId });
 } catch ( err ) {
   console.log(`\nFAIL   the walk itself failed: ${err.message}`);
   if ( session ) console.log(`--- console tail ---\n${session.tail(40)}`);

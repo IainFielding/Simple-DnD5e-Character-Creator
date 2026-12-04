@@ -29,6 +29,16 @@ describe("console gate", () => {
     expect(classifyConsole([TASHA]).unexpected).toEqual([TASHA]);
   });
 
+  it("allows a third-party error only in its world, and only when its stack names that package", () => {
+    const ember = "[warning] Error: The value of CONFIG.DND5E.senses has been changed to an object.\n"
+      + "    at #categorizeAdvancements (https://x/modules/ember/scripts/ember2.mjs:1:1)";
+    const ours = "[warning] Error: The value of CONFIG.DND5E.senses has been changed to an object.\n"
+      + "    at sensesText (https://x/modules/sogrom-dnd5e-character-creator/scripts/app/compare.mjs:1:1)";
+    expect(classifyConsole([ember], { world: "playwright-ember" }).unexpected).toEqual([]);
+    expect(classifyConsole([ember], { world: "playwright" }).unexpected).toEqual([ember]);
+    expect(classifyConsole([ours], { world: "playwright-ember" }).unexpected).toEqual([ours]);
+  });
+
   it("reads from an offset, to gate part of a session", () => {
     expect(classifyConsole([ART_404, "[log] fine"], { from: 1 }).unexpected).toEqual([]);
   });

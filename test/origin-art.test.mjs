@@ -114,6 +114,12 @@ describe("artDirectories", () => {
     expect(artDirectories("class", "world")).toEqual([]);
     expect(artPlan("class", "world", ["barbarian"])).toEqual([]);
   });
+
+  it("looks only in modules: not the system's own packs (Compendium.dnd5e.classes)", () => {
+    expect(artDirectories("class", "dnd5e")).toEqual([]);
+    expect(artPlan("class", "dnd5e", ["wizard"])).toEqual([]);
+    expect(artDirectories("class", "dnd-players-handbook")).not.toEqual([]);
+  });
 });
 
 describe("artCandidates", () => {

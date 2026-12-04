@@ -214,7 +214,12 @@ export function fitCardArt(root) {
     // The blurred ground, from the element's own resolved src rather than from the template: an
     // HTML-escaped attribute would turn an apostrophe in the path into `&#x27;` and break the
     // url(). Quotes and backslashes are escaped for the same reason, one layer down.
-    const src = img.getAttribute("src") ?? "";
+    //
+    // The *resolved* URL (`img.src`), not the attribute: Foundry paths are relative
+    // (`modules/<id>/…`), and a relative url() inside a custom property resolves against the
+    // stylesheet that reads the variable, so the blur asked for `styles/creator/modules/…` and
+    // 404'd for every icon card (found by the harness console gate, 2026-12-04).
+    const src = img.getAttribute("src") ? img.src : "";
     if ( src ) plate.style.setProperty("--cc-art", `url("${src.replace(/["\\]/g, "\\$&")}")`);
     const decide = () => {
       // A plate with no width yet (a hidden or not-yet-laid-out card) tells us nothing; leaving it

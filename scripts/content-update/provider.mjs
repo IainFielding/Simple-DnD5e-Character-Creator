@@ -4,7 +4,7 @@ import { findByIdentity } from "./scan.mjs";
 import { LevelUpDriver } from "../levelup/manager-driver.mjs";
 import { withItemSegment } from "../data/advancement-util.mjs";
 import {
-  grantedAtLevel, itemIdentity, matchDecision, normTitle, sameIdentity, signature, treeKey, uuidTail
+  advName, grantedAtLevel, itemIdentity, matchDecision, normTitle, sameIdentity, signature, treeKey, uuidTail
 } from "./answers.mjs";
 
 /** Trait modes whose options depend on proficiencies the character already has (see the driver). */
@@ -128,7 +128,7 @@ export class UpdateAnswerProvider {
       const level = Number(rec.level) || grantedAtLevel(itemData, getItem) || 0;
       const wanted = {
         advId: adv.id, type, tree: treeKey(itemData, getItem), level,
-        title: normTitle(adv.title ?? adv.name), sig: signature({ type, configuration: adv.configuration })
+        title: normTitle(advName(adv)), sig: signature({ type, configuration: adv.configuration })
       };
       fresh.push({ kind, rec, adv, item, type, level, wanted, slot: `${wanted.tree}|${adv.id}|${level}` });
     }
@@ -153,7 +153,7 @@ export class UpdateAnswerProvider {
     share();
 
     for ( const { kind, rec, adv, item, type, level, wanted, slot, decision } of fresh ) {
-      const line = { kind, title: adv.title || adv.name || type, level, host: item.name, status: "ask", detail: "" };
+      const line = { kind, title: advName(adv) || type, level, host: item.name, status: "ask", detail: "" };
       // A record the driver made afresh for a decision already seen (a feature re-granted between
       // passes, or a grant's ability picker beside its own choice) replaces the earlier line.
       for ( const [other, l] of this.#report ) {

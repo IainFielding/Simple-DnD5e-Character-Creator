@@ -175,6 +175,11 @@ function registerSettings() {
   game.settings.register(MODULE_ID, SETTINGS.contextMenu, {
     scope: "world", config: false, type: Boolean, default: true
   });
+  // The art directories' file lists, browsed by the GM's client and read by players, who may not
+  // browse themselves. Written only by data/art-cache.mjs `publishArtListings`; never shown.
+  game.settings.register(MODULE_ID, SETTINGS.artListings, {
+    scope: "world", config: false, type: Object, default: {}
+  });
   // Both dead under Ember: they are read only by the creator's Abilities step, and Ember decides
   // ability scores in its own builder before the hand-off ever reaches us. The hand-off's rail has
   // no Abilities step to spend a budget or roll a formula on (see levelup/registry.mjs).
