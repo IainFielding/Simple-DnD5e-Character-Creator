@@ -66,7 +66,13 @@ export class Session {
     const page = await context.newPage();
     const session = new Session(browser, page);
 
-    page.on("console", msg => session.consoleLog.push(`[${msg.type()}] ${msg.text()}`));
+    page.on("console", msg => {
+      let text = msg.text();
+      // Chromium reports a failed load as "Failed to load resource: … 404 (Not Found)" and keeps the
+      // address in the message's location, so without it a 404 can't be traced to what asked for it.
+      if ( text.startsWith("Failed to load resource") ) text += ` — ${msg.location()?.url ?? "?"}`;
+      session.consoleLog.push(`[${msg.type()}] ${text}`);
+    });
     // Keep the stack: a bare message rarely identifies which package threw.
     page.on("pageerror", err => session.consoleLog.push(`[pageerror] ${err.message}\n${err.stack ?? ""}`));
 

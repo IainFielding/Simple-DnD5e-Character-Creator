@@ -24,6 +24,7 @@ const { buildNative } = await import(`./native.mjs${BUST}`);
 const { AnswerBook } = await import(`./answers.mjs${BUST}`);
 const { sweepScenarios } = await import(`./sweep.mjs${BUST}`);
 const { snapshot, diff } = await import(`./normalize.mjs${BUST}`);
+const { resetSourceIndex } = await import(`./creator.mjs${BUST}`);
 
 const MODULE = "/modules/sogrom-dnd5e-character-creator/scripts";
 const { scanActor } = await import(`${MODULE}/content-update/scan.mjs`);
@@ -57,7 +58,40 @@ const settle = ms => new Promise(r => setTimeout(r, ms));
  * @param {number} [options.level]  The SRD gate's level (default 20: 6.1.0 recreated the level-19 Epic
  *                                  Boon on new items, so a lower level misses that change).
  */
-export async function checkContentUpdate({ only = null, srd = false, level = 20 } = {}) {
+export async function checkContentUpdate(options = {}) {
+  await setLegacyFixtures(true);
+  try {
+    return await runSuite(options);
+  } finally {
+    await setLegacyFixtures(false);
+  }
+}
+
+/**
+ * Switch the `world.legacy-*` fixture packs on or off as compendium sources.
+ *
+ * The fixtures are world-compendium copies of old packages, and only this suite wants them. Left on
+ * between runs they were read by every later session: the creator's ready warm loaded their 2014
+ * classes, and Tasha's Cauldron 4.1.1 throws "advancementList.values is not a function" on any 2014
+ * class saved in a world compendium (a saved copy stores `system.advancement` as an id-keyed object,
+ * which its `findContainingGrant` does not handle) — an error on every load of the world that was
+ * this suite's doing, not the creator's. So they are on for the run and off after it, whatever
+ * happens. A pack this run creates starts enabled (it carries no rulesVersion flag), and is switched
+ * off with the rest.
+ * @param {boolean} enabled
+ */
+async function setLegacyFixtures(enabled) {
+  const fixtures = game.packs.filter(p => p.collection.startsWith("world.legacy-"));
+  if ( !fixtures.length ) return;
+  const config = foundry.utils.deepClone(game.settings.get("dnd5e", "packSourceConfiguration") ?? {});
+  for ( const pack of fixtures ) config[pack.collection] = enabled;
+  await game.settings.set("dnd5e", "packSourceConfiguration", config);
+  const { invalidateSources } = await import(`${MODULE}/data/source-cache.mjs`);
+  invalidateSources();
+  resetSourceIndex();
+}
+
+async function runSuite({ only = null, srd = false, level = 20 } = {}) {
   const cases = [];
   const want = label => !only || label.toLowerCase().includes(String(only).toLowerCase());
   const byLevel = new Map();

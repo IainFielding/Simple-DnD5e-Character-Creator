@@ -24,6 +24,9 @@ All notable changes to the Simple D&D Character Creator.
 - **No more freeze after the world loads.** Reading the ready-made characters could lock up
   Foundry for two or three seconds just after the world loaded. They are now read a few at a time.
 
+### Fixed
+- No more missing-image errors for classes from a world compendium. The creator looked for their art in a folder that doesn't exist, which logged two errors per class in the browser console. Their cards now show the item's own icon.
+
 ## 3.5.0 — dnd5e 6.1
 
 ### Added
