@@ -831,8 +831,10 @@ that leaves the build intact used to pass them all: on 2026-12-04 a release cand
 Tasha's Cauldron throwing on every world load (our content-update fixtures left switched on) and 24
 art 404s from a world compendium. Now every `run.mjs` suite, `perf-check.mjs` and `console-check.mjs`
 end with a gate (`lib/console-gate.mjs`) that fails the run on any `console.error`, uncaught
-exception, unhandled rejection or failed resource load, and names it — a 404 with the file it asked
-for. Warnings are counted, not gated. The sweep and the probes are not gated.
+exception, unhandled rejection, failed resource load or warning, and names it — a 404 with the file
+it asked for. The target is zero of each: a warning is either the next version's error announcing
+itself (a deprecation) or stale data saying so (a group listing a deleted actor). The sweep and the
+probes are not gated.
 
 An error that is known and not ours goes in the gate's `KNOWN` list, with a pattern, the suites it
 applies to and a written reason. That list is a decision, not a fix: if the reason would be "it

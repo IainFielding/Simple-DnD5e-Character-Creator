@@ -7,7 +7,7 @@ const ART_404 = "[error] Failed to load resource: the server responded with a st
   + " — https://127.0.0.1:30099/modules/world/assets/art/barbarian.webp";
 
 describe("console gate", () => {
-  it("fails on errors, uncaught exceptions and failed loads, and not on chatter or warnings", () => {
+  it("fails on errors, uncaught exceptions, failed loads and warnings, and not on chatter", () => {
     const { unexpected, warnings } = classifyConsole([
       "[log] Foundry VTT | Constructed index of dnd5e.rules Compendium containing 20 entries",
       "[warning] You are accessing a deprecated property",
@@ -15,8 +15,9 @@ describe("console gate", () => {
       "[pageerror] boom\nError: boom",
       "[error] [unhandledrejection] Item \"x\" does not exist!"
     ], { mode: "console-check" });
-    expect(unexpected).toHaveLength(3);
-    expect(unexpected[0]).toContain("modules/world/assets/art/barbarian.webp");
+    expect(unexpected).toHaveLength(4);
+    expect(unexpected[0]).toMatch(/^\[warning\]/);
+    expect(unexpected[1]).toContain("modules/world/assets/art/barbarian.webp");
     expect(warnings).toBe(1);
   });
 

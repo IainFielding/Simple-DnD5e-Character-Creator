@@ -9,9 +9,10 @@
  *
  * What counts as an error: `console.error` output (`[error]`, which includes Foundry's
  * "Error thrown in hooked function", `ui.notifications.error`, failed resource loads, and the
- * `[unhandledrejection]` lines the session routes there) and uncaught exceptions (`[pageerror]`).
- * Warnings are counted and reported, never failed: dnd5e's deprecation warnings belong to whichever
- * package triggered them and are not ours to clear before a release.
+ * `[unhandledrejection]` lines the session routes there), uncaught exceptions (`[pageerror]`) and
+ * warnings (`[warning]`). The target is a console with nothing in it: a warning is how a problem
+ * that will be an error next version announces itself (dnd5e deprecations), or how stale data says
+ * so (a group listing a deleted actor), and either is worth seeing before a release, not after.
  *
  * **An allowed error needs a reason.** {@link KNOWN} is the whole list, each entry scoped to the
  * runs it belongs to (`modes`, matched against the run's mode name; omitted means everywhere), and
@@ -33,9 +34,8 @@ export const KNOWN = [
   }
 ];
 
-/** A console entry that is an error, as {@link Session} records them. */
-const ERROR_LINE = /^\[(error|pageerror)\]/;
-const WARNING_LINE = /^\[warning\]/;
+/** A console entry that fails a run unless it is known: an error, an exception or a warning. */
+const PROBLEM_LINE = /^\[(error|pageerror|warning)\]/;
 
 /**
  * Sort a run's console into what fails it, what was allowed and why, and the warning count.
@@ -50,8 +50,8 @@ export function classifyConsole(lines, { mode = null, from = 0 } = {}) {
   const allowed = [];
   let warnings = 0;
   for ( const line of lines.slice(from) ) {
-    if ( WARNING_LINE.test(line) ) warnings++;
-    if ( !ERROR_LINE.test(line) ) continue;
+    if ( !PROBLEM_LINE.test(line) ) continue;
+    if ( line.startsWith("[warning]") ) warnings++;
     const known = KNOWN.find(k => k.pattern.test(line) && (!k.modes || (mode && k.modes.includes(mode))));
     if ( known ) allowed.push({ line, reason: known.reason });
     else unexpected.push(line);
@@ -74,10 +74,10 @@ export function reportConsole(lines, options = {}) {
     for ( const [reason, n] of reasons ) console.log(`  console: ${n} allowed error(s): ${reason}`);
   }
   if ( !unexpected.length ) {
-    console.log(`PASS   console: no unexpected errors (${warnings} warning(s), not gated)`);
+    console.log(`PASS   console: no unexpected errors or warnings${allowed.length ? ` (${allowed.length} allowed)` : ""}`);
     return true;
   }
-  console.log(`\nFAIL   console: ${unexpected.length} unexpected error(s)`);
+  console.log(`\nFAIL   console: ${unexpected.length} unexpected error(s) or warning(s) (${warnings} warning(s) in all)`);
   for ( const line of unexpected.slice(0, 20) ) console.log(`  ! ${short(line)}`);
   if ( unexpected.length > 20 ) console.log(`  … and ${unexpected.length - 20} more (see test-e2e/console.log)`);
   return false;
