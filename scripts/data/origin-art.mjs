@@ -133,6 +133,18 @@ const NAMED_ART = {
 export { slugify, packageOf };
 
 /**
+ * Whether a package id can own art under `modules/<id>/`. A world compendium's uuid reads
+ * `Compendium.world.<pack>`, so {@link packageOf} answers "world", and there is no `modules/world/`:
+ * every candidate there is a guaranteed miss. For a user who may not browse, or when every listing
+ * comes back empty, each miss was an image probe and a 404 in the console, two per class.
+ * @param {string} packageId
+ * @returns {boolean}
+ */
+function ownsModuleArt(packageId) {
+  return !!packageId && (packageId !== "world");
+}
+
+/**
  * The directories a category's art could live in for one package, in search order. Empty for an
  * unknown category. Returned as Foundry-servable paths (`modules/<id>/assets/...`), which is both
  * what an `<img src>` wants and what `FilePicker.browse` expects.
@@ -142,7 +154,7 @@ export { slugify, packageOf };
  */
 export function artDirectories(category, packageId) {
   const spec = CATEGORY_ART[category];
-  if ( !spec || !packageId ) return [];
+  if ( !spec || !ownsModuleArt(packageId) ) return [];
   const named = NAMED_ART[packageId]?.[category]?.subdir;
   const subdirs = named && !spec.subdirs.includes(named) ? [named, ...spec.subdirs] : spec.subdirs;
   return subdirs.map(sub => `modules/${packageId}/${sub}`);
@@ -176,7 +188,7 @@ export function artCandidates(category, identifier) {
  */
 export function artPlan(category, packageId, keys) {
   const spec = CATEGORY_ART[category];
-  if ( !spec || !packageId ) return [];
+  if ( !spec || !ownsModuleArt(packageId) ) return [];
   const plan = [];
 
   const named = NAMED_ART[packageId]?.[category];

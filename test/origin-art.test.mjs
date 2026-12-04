@@ -110,6 +110,9 @@ describe("artDirectories", () => {
   it("is empty for a category it does not know", () => {
     expect(artDirectories("subclass", "dnd-players-handbook")).toEqual([]);
     expect(artDirectories("class", "")).toEqual([]);
+    // A world compendium (`Compendium.world.<pack>`) has no `modules/world/` to look in.
+    expect(artDirectories("class", "world")).toEqual([]);
+    expect(artPlan("class", "world", ["barbarian"])).toEqual([]);
   });
 });
 
