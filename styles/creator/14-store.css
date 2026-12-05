@@ -380,3 +380,21 @@
 .sogrom-store-inv-empty p { margin: 0; }
 .sogrom-store-inv-drophint { margin: 0; }
 
+
+/* The Diagnostics window (settings menu). Plain Foundry chrome like the two settings windows above.
+   The report box takes every pixel the window has left, so resizing the window resizes the report. */
+.sogrom-diagnostics .window-content { display: flex; flex-direction: column; min-height: 0; }
+.sogrom-diagnostics-body { display: flex; flex-direction: column; gap: 0.5rem; flex: 1 1 auto; min-height: 0; }
+.sogrom-diagnostics-intro,
+.sogrom-diagnostics-privacy { margin: 0; font-size: 0.9rem; }
+.sogrom-diagnostics-privacy { opacity: 0.8; }
+.sogrom-diagnostics-report {
+  flex: 1 1 auto;
+  min-height: 12rem;
+  resize: none;
+  font-family: var(--font-monospace, monospace);
+  font-size: 0.8rem;
+  white-space: pre;
+}
+.sogrom-diagnostics-actions { display: flex; gap: 0.5rem; justify-content: flex-end; flex: 0 0 auto; }
+.sogrom-diagnostics-actions button { flex: 0 0 auto; width: auto; }

@@ -94,6 +94,8 @@ export const backgroundStep = {
       // rather than offered as a button that opens nothing.
       rulesTopic: (await hasRulesPage("background", source.rulesOf(state.classUuid))) ? "background" : null,
       rulesEdition: source.rulesOf(state.classUuid) ?? null,
+      editionNote: source.originFallback?.("background", source.rulesOf(state.classUuid))
+        ? t("step.background.editionFallback", { edition: source.rulesOf(state.classUuid) }) : null,
       abilityOptions: ABILITIES.map(key => ({ value: key, label: abilityLabel(key) })),
       // Null when the chosen background grants no increase (every 2014 one) — the work surface
       // simply renders nothing in that case.

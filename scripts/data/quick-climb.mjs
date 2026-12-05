@@ -374,6 +374,11 @@ export class QuickClimbProvider {
       if ( already.has(uuid) ) continue;
       const doc = await fromUuid(uuid).catch(() => null);
       if ( !doc?.name ) continue;
+      // The pool is authored, not gated: a 2014 Artificer's infusions list Arcane Propulsion Armor
+      // (level 14) from level 2. `ItemChoiceAdvancement#apply` checks every pick against the
+      // advancement's level and takes back, with a warning, any the character does not qualify for,
+      // so a pick it would refuse is never made. The check is the native flow's, at the same level.
+      if ( (doc.system?.assertPrerequisites?.(driver.clone, { level: rec.level || undefined }) ?? true) !== true ) continue;
       named.set(uuid, doc.name.toLowerCase());
       identifiers.set(uuid, doc.system?.identifier ?? null);
     }

@@ -19,6 +19,8 @@ import { MagicShopConfigApp } from "./app/magic-shop-config.mjs";
 import { magicShopSource } from "./data/magic-shop-source.mjs";
 import { HouseRulesApp } from "./app/house-rules.mjs";
 import { LevelUpOptionsApp } from "./app/levelup-options.mjs";
+import { DiagnosticsApp } from "./app/diagnostics.mjs";
+import { installErrorCapture } from "./data/diagnostics.mjs";
 import { watchForeignWindows } from "./app/takeover.mjs";
 import { registerApi, launchCreator } from "./api.mjs";
 import { addDirectoryButton } from "./app/directory-button.mjs";
@@ -33,6 +35,10 @@ import { addDirectoryButton } from "./app/directory-button.mjs";
  * We also listen for directory events to inject our "launch" button and the sidebar's
  * right-click "Level Up" entry.
  */
+
+// Keep the console's recent errors for the Diagnostics report (settings menu). Installed as this
+// file is imported, before `init`, so an error during start-up is in the report too.
+installErrorCapture();
 
 /* -------------------------------------------- */
 /*  Init: settings + templates                  */
@@ -199,6 +205,9 @@ function registerSettings() {
   game.settings.register(MODULE_ID, SETTINGS.manualAbilities, {
     scope: "world", config: false, type: Boolean, default: DEFAULTS.manualAbilities
   });
+  game.settings.register(MODULE_ID, SETTINGS.legacySubclasses, {
+    scope: "world", config: false, type: Boolean, default: DEFAULTS.legacySubclasses
+  });
   game.settings.register(MODULE_ID, SETTINGS.bannedAlignments, {
     scope: "world", config: false, type: Array, default: DEFAULTS.bannedAlignments
   });
@@ -322,6 +331,17 @@ function registerSettings() {
     name: t("settings.debugLogging.name"),
     hint: t("settings.debugLogging.hint"),
     scope: "client", config: true, type: Boolean, default: DEFAULTS.debug
+  });
+  // The report a bug report asks for: versions, rules setting, compendium sources and what the
+  // creator can offer from them, and recent console errors. GM-only, like the other menus: a
+  // player sees fewer packs, and the GM is who files the report.
+  game.settings.registerMenu(MODULE_ID, "diagnosticsMenu", {
+    name: t("settings.diagnosticsMenu.name"),
+    label: t("settings.diagnosticsMenu.label"),
+    hint: t("settings.diagnosticsMenu.hint"),
+    icon: "fa-solid fa-stethoscope",
+    type: DiagnosticsApp,
+    restricted: true
   });
 }
 

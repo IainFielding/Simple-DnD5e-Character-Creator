@@ -192,6 +192,7 @@ export const SETTINGS = {
   levelUpReadyNotice: "levelUpReadyNotice",
   multiclass: "allowMulticlass",
   manualAbilities: "allowManualAbilities",
+  legacySubclasses: "allowLegacySubclasses",
   bannedAlignments: "bannedAlignments",
   storeEnabled: "storeEnabled",
   storeConfig: "storeConfig",
@@ -227,6 +228,8 @@ export const DEFAULTS = {
   // Off by default: typing six numbers straight in bypasses every ability-score economy the other
   // three methods enforce, so a table gets it only by asking for it.
   manualAbilities: false,
+  // Off by default: the subclass lists match the class's own edition unless the GM says otherwise.
+  legacySubclasses: false,
   bannedAlignments: [],
   storeEnabled: true,
   welcomeCards: true,
@@ -360,6 +363,24 @@ export const MULTICLASS_MODES = ["off", "prereq", "free"];
 export function multiclassMode() {
   const raw = game.settings.get(MODULE_ID, SETTINGS.multiclass);
   return MULTICLASS_MODES.includes(raw) ? raw : DEFAULTS.multiclass;
+}
+
+/**
+ * Whether a 2024 class is offered the 2014 subclasses too (Tasha's Circle of Stars on a 2024 Druid).
+ *
+ * A home rule, off unless the GM turns it on. The 2024 rules say the older subclasses work with the
+ * new classes, and dnd5e's own subclass picker doesn't check edition at all, but the creator matches
+ * editions by default (see `SourceIndex#subclasses`). It works one way only: a 2014 class is never
+ * offered a 2024 subclass, which assumes the 2024 class's level-3 schedule.
+ * @returns {boolean}
+ */
+export function legacySubclassesEnabled() {
+  try {
+    return !!game.settings.get(MODULE_ID, SETTINGS.legacySubclasses);
+  } catch {
+    // Reachable only before the setting is registered; "off" is the right answer either way.
+    return false;
+  }
 }
 
 /**

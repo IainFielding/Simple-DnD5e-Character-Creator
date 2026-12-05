@@ -113,6 +113,8 @@ const each = (prefix, words, suffix = "") => words.map(w => `${prefix}.${w}${suf
  * When a builder gains or loses a word, update its list here.
  */
 const RUNTIME = [
+  { file: "scripts/steps/origin-step.mjs", builds: "step.${id}.editionFallback",
+    keys: ["step.species.editionFallback"] },
   { file: "scripts/data/class-guide.mjs", builds: "classGuide.role.${identifier}",
     keys: each("classGuide.role", ["artificer", "barbarian", "bard", "cleric", "druid", "fighter", "monk",
       "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"]) },

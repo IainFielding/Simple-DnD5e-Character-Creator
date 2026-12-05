@@ -473,9 +473,15 @@ function hasMeaningfulPicks(state) {
 function dropOffEditionOrigins(state, source) {
   const want = source.rulesOf(state.classUuid);
   if ( !want ) return;                     // no class, or one that declares no edition
-  for ( const [field, key] of [["speciesUuid", "species"], ["backgroundUuid", "background"]] ) {
+  for ( const [field, key, offered] of [
+    ["speciesUuid", "species", () => source.species({ rules: want })],
+    ["backgroundUuid", "background", () => source.backgrounds({ rules: want })]
+  ] ) {
     const uuid = state[field];
-    if ( !uuid || matchesRules(source.rulesOf(uuid), want) ) continue;
+    // Judged against what the grid would actually offer, not the edition alone: when the class's
+    // edition has no origins enabled the grid falls back to every edition, and an origin the
+    // player picked from it must not be dropped (`SourceIndex#species`).
+    if ( !uuid || offered().some(c => c.uuid === uuid) ) continue;
     log(`dropping ${key} ${uuid}: not ${want} content`);
     state[field] = null;
     state.resetSourceChoices(key);

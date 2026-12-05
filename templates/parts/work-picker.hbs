@@ -89,6 +89,12 @@
     {{/if}}
   </div>
 
+  {{!-- Species and Background only: the class's edition has none enabled, so every edition is
+        listed (SourceIndex#species), and this says why and how a GM changes it. --}}
+  {{#if editionNote}}
+  <p class="creator-drawer-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{editionNote}}</p>
+  {{/if}}
+
   <ul class="creator-picklist creator-drawer-grid">
     {{#each cards}}
     {{!-- `hidden` is the edition filter's opening pass; the shell toggles the same class as the

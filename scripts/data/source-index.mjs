@@ -1,4 +1,4 @@
-import { log } from "../config.mjs";
+import { legacySubclassesEnabled, log } from "../config.mjs";
 import { loadDocument, packIndex, itemIndexFields } from "./compendium-util.mjs";
 import { advancementArray, appliesToClass } from "./advancement-util.mjs";
 import { forEachLimit, WARM_CONCURRENCY } from "./concurrency.mjs";
@@ -50,6 +50,49 @@ const SIDEKICK_IDENTIFIERS = new Set(["expert", "warrior", "healer", "mage", "pr
 export function matchesRules(cardRules, want) {
   if ( !want || !cardRules ) return true;
   return String(cardRules) === String(want);
+}
+
+/**
+ * The cards that match the class's edition, or every card when none of them do.
+ *
+ * dnd5e 6.1 hides a world's other-edition system packs unless the GM turns them on, but a module
+ * pack that declares no edition stays visible. So a 2024 world with Tasha's Cauldron enabled offers
+ * Tasha's 2014 Artificer, while the 2014 species and backgrounds it would match are all hidden.
+ * Matching strictly then gave empty lists, and the player could not get past Background
+ * (reported against 3.6.0). Offering what the world does have is better than a dead end.
+ * {@link SourceIndex#originFallback} reports when this happened, so the step can say why.
+ * @param {object[]} cards
+ * @param {string|number|null} rules
+ * @returns {object[]}
+ */
+export function scopeOrAll(cards, rules) {
+  const scoped = cards.filter(c => matchesRules(c.rules, rules));
+  return scoped.length ? scoped : cards;
+}
+
+/**
+ * Drop a 2014 subclass the house rule let in when the class's own edition already has one of that
+ * name, so a 2024 Druid is offered Circle of the Land once, not the 2014 and 2024 copies side by side.
+ * @param {object[]} cards
+ * @param {string|number|null} want
+ * @returns {object[]}
+ */
+export function withoutOlderCopies(cards, want) {
+  const key = c => c.name.trim().toLowerCase();
+  const own = new Set(cards.filter(c => matchesRules(c.rules, want)).map(key));
+  return cards.filter(c => matchesRules(c.rules, want) || !own.has(key(c)));
+}
+
+/**
+ * Whether a subclass may be offered to a class of the `want` edition: a matching edition, or a 2014
+ * subclass for a 2024 class when the GM's house rule allows it (see `SourceIndex#subclasses`).
+ * @param {string|number|null} cardRules
+ * @param {string|number|null} want
+ * @returns {boolean}
+ */
+export function subclassMatches(cardRules, want) {
+  if ( matchesRules(cardRules, want) ) return true;
+  return (String(want) === "2024") && (String(cardRules) === "2014") && legacySubclassesEnabled();
 }
 
 /**
@@ -170,11 +213,22 @@ export class SourceIndex {
    * @param {string|number|null} [options.rules]   Edition to scope to; unset returns everything.
    */
   species({ rules = null } = {}) {
-    return this.#cards.race.filter(c => matchesRules(c.rules, rules));
+    return scopeOrAll(this.#cards.race, rules);
   }
 
   backgrounds({ rules = null } = {}) {
-    return this.#cards.background.filter(c => matchesRules(c.rules, rules));
+    return scopeOrAll(this.#cards.background, rules);
+  }
+
+  /**
+   * Whether {@link species} or {@link backgrounds} fell back to every edition for this class, because
+   * none of the class's own edition is enabled. The step shows a note when it did.
+   * @param {"species"|"background"} kind
+   * @param {string|number|null} rules
+   */
+  originFallback(kind, rules) {
+    const list = this.#cards[kind === "species" ? "race" : kind] ?? [];
+    return !!rules && (list.length > 0) && !list.some(c => matchesRules(c.rules, rules));
   }
 
   /** The rules edition of a card, by uuid — how a step learns the chosen class's edition. */
@@ -195,6 +249,11 @@ export class SourceIndex {
    *
    * Content that declares no edition is offered to both, which is the right default for homebrew and
    * for third-party packs that never set `source.rules`.
+   *
+   * One exception, and only when the GM turns it on ({@link legacySubclassesEnabled}): a 2024 class is
+   * offered the 2014 subclasses as well. The 2024 rules allow it, and the class's own subclass
+   * advancement grants the older subclass at the 2024 level. The rule is read on every call, not
+   * cached, so changing it takes effect the next time a list is shown.
    * @param {string} classIdentifier
    * @param {object} [options]
    * @param {string|number|null} [options.rules]   The class's `system.source.rules`; unset offers all.
@@ -205,9 +264,10 @@ export class SourceIndex {
       this.#subclasses = this.#fetchSubclasses()
         .catch(err => { this.#subclasses = null; throw err; });
     }
-    return (await this.#subclasses)
+    const offered = (await this.#subclasses)
       .filter(c => c.classIdentifier === classIdentifier)
-      .filter(c => matchesRules(c.rules, rules))
+      .filter(c => subclassMatches(c.rules, rules));
+    return withoutOlderCopies(offered, rules)
       .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   }
 

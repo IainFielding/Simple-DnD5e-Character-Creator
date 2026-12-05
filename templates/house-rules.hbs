@@ -62,6 +62,18 @@
 </fieldset>
 
 <fieldset>
+  <legend>{{localize "sogrom-dnd5e-character-creator.houseRules.subclasses"}}</legend>
+
+  <div class="form-group">
+    <label for="sogrom-hr-legacy-subclasses">{{localize "sogrom-dnd5e-character-creator.settings.allowLegacySubclasses.name"}}</label>
+    <div class="form-fields">
+      <input id="sogrom-hr-legacy-subclasses" type="checkbox" name="legacySubclasses" {{#if legacySubclasses}}checked{{/if}}>
+    </div>
+    <p class="hint">{{localize "sogrom-dnd5e-character-creator.settings.allowLegacySubclasses.hint"}}</p>
+  </div>
+</fieldset>
+
+<fieldset>
   <legend>{{localize "sogrom-dnd5e-character-creator.houseRules.alignments"}}</legend>
   <p class="hint">{{localize "sogrom-dnd5e-character-creator.houseRules.alignmentsHint"}}</p>
 

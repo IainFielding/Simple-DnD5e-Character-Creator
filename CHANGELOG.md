@@ -2,6 +2,38 @@
 
 All notable changes to the Simple D&D Character Creator.
 
+## 3.6.1
+
+### Added
+
+- **House rule: offer 2014 subclasses to 2024 classes.** A new setting in **House Rules** lets a
+  2024 class take a subclass written for the 2014 rules, such as Circle of Stars from Tasha's
+  Cauldron of Everything for a 2024 Druid. The 2024 rules allow this, and the subclass is taken at
+  the 2024 class's subclass level. It is off by default, so each class is offered only subclasses
+  from its own edition, as before. A 2014 class is never offered 2024 subclasses, and a 2014
+  subclass is not listed when the 2024 class already has one of the same name.
+  ([#94](https://github.com/IainFielding/Simple-DnD5e-Character-Creator/issues/94))
+- **Diagnostics report for bug reports.** A new **Diagnostics** button in the module settings
+  (GM only) opens a report to copy or download: your Foundry, system and module versions, the
+  rules version setting, which compendium packs dnd5e is hiding and why, what the creator can offer
+  each class from what is left, and the console's recent errors and warnings. The bug report form
+  now asks for it. The report leaves out your world's name and your users' names.
+
+### Fixed
+
+- **A 2014 class can be built in a 2024 world.** dnd5e 6.1 hides the 2014 species and backgrounds
+  in a 2024 world unless the GM turns them on, but a 2014 class from a module, such as the
+  Artificer from Tasha's Cauldron of Everything, is still listed. Choosing one left the Background
+  and Species pages with nothing to pick, so the character could not be finished. When none of a
+  class's own edition is available, those pages now list every edition, with a note saying why and
+  how a GM can turn the class's edition on in dnd5e's **Compendium Browser Sources** settings.
+  Feats and other options chosen for that species or background come from the species or
+  background's own edition.
+  ([#94](https://github.com/IainFielding/Simple-DnD5e-Character-Creator/issues/94))
+- **Quick Build no longer picks a feature the character is too low a level for.** Building a
+  2014 Artificer at level 3 or 5, it chose the Arcane Propulsion Armor infusion, which needs
+  level 14, and dnd5e took it back with a warning.
+
 ## 3.6.0
 
 ### Changed

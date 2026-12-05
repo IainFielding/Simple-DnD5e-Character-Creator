@@ -300,3 +300,85 @@ describe("duplicate content collapses to the best-ranked copy", () => {
     expect(pkg(out[0].uuid)).toBe("some-homebrew");
   });
 });
+
+/**
+ * Reported against 3.6.0: in a 2024 world, dnd5e 6.1 hides the 2014 system packs, but Tasha's
+ * Cauldron's pack declares no edition, so its 2014 Artificer is still offered. Matching origins
+ * strictly then left Background and Species empty, and the player could not continue. An origin list
+ * that matches nothing now offers every edition instead.
+ */
+describe("origin grids fall back to every edition when the class's has none", async () => {
+  const { scopeOrAll } = await import("../scripts/data/source-index.mjs");
+  const only2024 = [{ name: "Acolyte", rules: "2024" }, { name: "Sage", rules: "2024" }];
+
+  it("offers every background to a 2014 class when no 2014 background is enabled", () => {
+    expect(scopeOrAll(only2024, "2014").map(c => c.name)).toEqual(["Acolyte", "Sage"]);
+  });
+
+  it("still scopes when the class's edition has anything to offer", () => {
+    const both = [...only2024, { name: "Acolyte (2014)", rules: "2014" }];
+    expect(scopeOrAll(both, "2014").map(c => c.name)).toEqual(["Acolyte (2014)"]);
+  });
+
+  // Content declaring no edition matches every class, so it alone keeps the list scoped.
+  it("counts undeclared content as a match, so no fallback", () => {
+    const withHomebrew = [...only2024, { name: "Homebrew", rules: null }];
+    expect(scopeOrAll(withHomebrew, "2014").map(c => c.name)).toEqual(["Homebrew"]);
+  });
+
+  it("returns an empty list unchanged", () => {
+    expect(scopeOrAll([], "2014")).toEqual([]);
+  });
+});
+
+/**
+ * The GM's "Offer 2014 Subclasses to 2024 Classes" house rule. Off by default; one way only.
+ */
+describe("2014 subclasses for 2024 classes (house rule)", async () => {
+  const { installFoundryShims } = await import("./helpers/foundry-shims.mjs");
+  const { subclassMatches } = await import("../scripts/data/source-index.mjs");
+  const { SETTINGS } = await import("../scripts/config.mjs");
+  beforeEach(() => installFoundryShims());
+  const rule = on => { game.settings._values[SETTINGS.legacySubclasses] = on; };
+
+  it("keeps the strict match while the rule is off", () => {
+    rule(false);
+    expect(subclassMatches("2014", "2024")).toBe(false);
+    expect(subclassMatches("2024", "2024")).toBe(true);
+  });
+
+  it("offers a 2024 class the 2014 subclasses when the rule is on", () => {
+    rule(true);
+    expect(subclassMatches("2014", "2024")).toBe(true);
+    expect(subclassMatches(2014, 2024)).toBe(true);
+  });
+
+  it("never offers a 2014 class the 2024 subclasses", () => {
+    rule(true);
+    expect(subclassMatches("2024", "2014")).toBe(false);
+  });
+
+  it("still offers undeclared subclasses either way", () => {
+    rule(false);
+    expect(subclassMatches(null, "2024")).toBe(true);
+    expect(subclassMatches(null, "2014")).toBe(true);
+  });
+});
+
+describe("the house rule never lists a subclass twice", async () => {
+  const { withoutOlderCopies } = await import("../scripts/data/source-index.mjs");
+
+  it("drops the 2014 copy when the 2024 class has its own of that name", () => {
+    const cards = [
+      { name: "Circle of the Land", rules: "2024" },
+      { name: "Circle of the Land", rules: "2014" },
+      { name: "Circle of Stars", rules: "2014" }
+    ];
+    expect(withoutOlderCopies(cards, "2024")).toEqual([cards[0], cards[2]]);
+  });
+
+  it("leaves a list from one edition alone", () => {
+    const cards = [{ name: "Circle of Spores", rules: "2014" }, { name: "Circle of the Land", rules: "2014" }];
+    expect(withoutOlderCopies(cards, "2014")).toEqual(cards);
+  });
+});

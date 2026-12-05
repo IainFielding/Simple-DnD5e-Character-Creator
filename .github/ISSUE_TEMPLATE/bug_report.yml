@@ -71,6 +71,33 @@ body:
     validations:
       required: true
 
+  - type: dropdown
+    id: rules-version
+    attributes:
+      label: D&D 5e rules version
+      description: >-
+        In Game Settings → Configure Settings → D&D Fifth Edition, the "Rules Version" setting.
+        It decides which edition's classes, species and backgrounds the world shows.
+      options:
+        - Modern Rules (2024)
+        - Legacy Rules (2014)
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: compendium-sources
+    attributes:
+      label: Have you changed the Compendium Browser Sources?
+      description: >-
+        In Game Settings → Configure Settings → D&D Fifth Edition → Compendium Browser Sources.
+        dnd5e uses this setting to hide compendiums, including the other rules edition's, and the
+        creator follows it, so it changes which options appear.
+      options:
+        - "No, left as default"
+        - "Yes"
+        - Not sure
+
   - type: input
     id: module-version
     attributes:
@@ -81,12 +108,25 @@ body:
       required: true
 
   - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics report
+      description: >-
+        From version 3.6.1, as the GM: Game Settings → Configure Settings → Simple D&D Character
+        Creator → **Open Diagnostics**. Reproduce the problem first, click **Refresh**, then
+        **Copy** and paste the report here. It lists your versions, rules setting, compendium
+        sources, what the creator can offer each class, and recent console errors, which is usually
+        everything needed to find the cause. Read it before posting: a console message can quote a
+        character's name.
+      placeholder: "### Simple D&D Character Creator diagnostics ..."
+
+  - type: textarea
     id: console
     attributes:
       label: Console errors
       description: >-
-        Press F12 to open the developer tools, switch to the Console tab, reproduce the
-        problem, then paste any red error text here. This is automatically formatted as
+        Only needed if you can't use the Diagnostics report above. Press F12 to open the developer
+        tools, switch to the Console tab, reproduce the problem, then paste any red error text here. This is automatically formatted as
         code, so no backticks needed.
       render: text
 
