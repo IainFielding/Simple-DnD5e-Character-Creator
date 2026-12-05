@@ -255,6 +255,8 @@ export function originStep({ id, icon, labelKey, instructionKey, field, cards, h
         // rather than offered as a button that opens nothing.
         rulesTopic: (rulesTopic && await hasRulesPage(rulesTopic, edition)) ? rulesTopic : null,
         rulesEdition: edition,
+        // Set when no origin of the class's edition is enabled and the grid lists every edition.
+        editionNote: source.originFallback?.(id, edition) ? t(`step.${id}.editionFallback`, { edition }) : null,
         // Which step action a drawer card fires, so parts/work-picker.hbs stays step-agnostic.
         pickAction: "pick-origin",
         selectedName: heldCard?.name ?? detail?.name ?? "",

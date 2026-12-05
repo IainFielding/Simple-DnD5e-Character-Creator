@@ -55,6 +55,7 @@ export class HouseRulesApp extends HandlebarsApplicationMixin(ApplicationV2) {
       pointBuyBudget: game.settings.get(MODULE_ID, SETTINGS.pointBuyBudget),
       rollFormula: game.settings.get(MODULE_ID, SETTINGS.rollFormula),
       manualAbilities: game.settings.get(MODULE_ID, SETTINGS.manualAbilities),
+      legacySubclasses: game.settings.get(MODULE_ID, SETTINGS.legacySubclasses),
       // `selected` is computed here rather than compared in the template, matching how every other
       // <select> in this module is built (see parts/abilities-panel.hbs and store-config.hbs).
       multiclassOptions: MULTICLASS_MODES.map(value => ({
@@ -74,7 +75,7 @@ export class HouseRulesApp extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * Write the five settings.
+   * Write the six settings.
    *
    * Each value is guarded rather than trusted: these are number and string inputs a GM can empty or
    * mistype, and a blank point-buy budget or roll formula reaching the Abilities step would break
@@ -106,6 +107,8 @@ export class HouseRulesApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
     await game.settings.set(MODULE_ID, SETTINGS.multiclass,
       MULTICLASS_MODES.includes(data.multiclass) ? data.multiclass : DEFAULTS.multiclass);
+
+    await game.settings.set(MODULE_ID, SETTINGS.legacySubclasses, !!data.legacySubclasses);
 
     await game.settings.set(MODULE_ID, SETTINGS.bannedAlignments,
       Object.entries(data.banned ?? {}).filter(([, on]) => on).map(([key]) => key));

@@ -598,6 +598,15 @@
    which is most of the head. */
 .creator-drawer-head .creator-rules-filter { flex: 0 0 auto; width: min(11rem, 100%); }
 .creator-drawer-close { margin-left: auto; padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+/* Species/Background: why every edition is listed (see work-picker.hbs). */
+.creator-drawer-note {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.5rem 1.6rem;
+  font-size: 0.85rem;
+  color: var(--cc-muted);
+  border-bottom: 1px solid var(--cc-line);
+}
 
 /* The grid gets the full width now, so options can sit several to a row instead of
    stacking one-per-row down a 340px column. */

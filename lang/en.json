@@ -592,6 +592,7 @@
       "species": {
         "label": "Species",
         "hint": "Choose a species to continue.",
+        "editionFallback": "No {edition} species are enabled in this world, so species from every edition are listed. To offer {edition} species, a GM can turn them on in the D&D 5e system's Compendium Browser Sources settings.",
         "hintPoints": "Assign your {count} remaining ability point(s).",
         "traits": "Traits",
         "features": "Features",
@@ -607,6 +608,7 @@
       "background": {
         "label": "Background",
         "hint": "Choose a background to continue.",
+        "editionFallback": "No {edition} backgrounds are enabled in this world, so backgrounds from every edition are listed. To offer {edition} backgrounds, a GM can turn them on in the D&D 5e system's Compendium Browser Sources settings.",
         "hintPoints": "Assign your {count} remaining ability point(s).",
         "traits": "Proficiencies",
         "features": "Features",
@@ -1037,6 +1039,11 @@
         "name": "Debug logging",
         "hint": "Print this module's diagnostics to your browser console. Off by default; turn it on if you've been asked for details about a problem. Affects only you."
       },
+      "diagnosticsMenu": {
+        "name": "Diagnostics",
+        "label": "Open Diagnostics",
+        "hint": "A report of your versions, rules setting, compendium sources, what the creator can offer and recent console errors. Copy it into a bug report."
+      },
       "houseRulesMenu": {
         "name": "House Rules",
         "label": "Configure House Rules",
@@ -1058,6 +1065,10 @@
       "allowManualAbilities": {
         "name": "Allow Manual Ability Scores",
         "hint": "Adds a fourth method to the Ability Scores panel where players type the six numbers in themselves. Off by default: manual entry ignores the point-buy budget, the standard array and the roll formula, so turn it on only where the scores are decided away from this window."
+      },
+      "allowLegacySubclasses": {
+        "name": "Offer 2014 Subclasses to 2024 Classes",
+        "hint": "Lets a 2024 class take a subclass written for the 2014 rules, such as Circle of Stars from Tasha's Cauldron of Everything for a 2024 Druid. The 2014 subclass is taken at the 2024 class's subclass level, as the 2024 rules describe. Off by default, so each class is offered only subclasses from its own edition. A 2014 class is never offered 2024 subclasses."
       },
       "recommendedPath": {
         "name": "Recommended way to build",
@@ -1147,11 +1158,23 @@
       },
       "save": "Save Changes"
     },
+    "diagnostics": {
+      "title": "Character Creator Diagnostics",
+      "intro": "Reporting a bug? Reproduce the problem, click Refresh, then Copy and paste the report into the bug report's Diagnostics field.",
+      "privacy": "The report leaves out your world's name and your users' names, but a console message can quote a character's name. Read it before you post it.",
+      "refresh": "Refresh",
+      "download": "Download",
+      "copy": "Copy",
+      "refreshed": "Diagnostics report refreshed.",
+      "copied": "Diagnostics report copied to the clipboard.",
+      "copyFailed": "Your browser blocked the clipboard. The report is selected: press Ctrl+C (Cmd+C on a Mac) to copy it."
+    },
     "houseRules": {
       "title": "House Rules",
       "intro": "These settings limit what players may build. Everything else about the module — how it looks, which buttons appear, what it announces in chat — stays in the main settings list.",
       "abilities": "Ability Scores",
       "multiclassing": "Multiclassing",
+      "subclasses": "Subclasses",
       "alignments": "Alignments",
       "alignmentsHint": "Tick an alignment to remove it from the Details step. Characters already using it keep it.",
       "save": "Save Changes"

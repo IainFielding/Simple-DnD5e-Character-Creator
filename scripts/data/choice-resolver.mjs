@@ -725,7 +725,11 @@ async function parseItemChoice(adv, ctx) {
     options.push({ key: uuid, uuid, label: doc.name, identifier: doc.system?.identifier ?? "", img: doc.img, recommended: g.recommended });
   }
   if ( cfg.allowDrops && cfg.restriction?.subtype ) {
-    for ( const opt of await findRestrictedItems(cfg, maxPrereqLevel, ctx.rules) ) {
+    // Scoped to the edition of the item that asks, and to the class's only when that item declares
+    // none. They differ only when the origin grids fell back to the other edition
+    // (`SourceIndex#species`): a 2024 species on a 2014 class must still be offered its 2024 feats.
+    const poolRules = ctx.ownerItem?.system?.source?.rules || ctx.rules;
+    for ( const opt of await findRestrictedItems(cfg, maxPrereqLevel, poolRules) ) {
       if ( seen.has(opt.key) || seenNames.has(nameKey(opt.label)) ) continue;
       if ( granted.has(nameKey(opt.label)) ) { dropped.add(opt.key); dropped.add(opt.uuid); continue; }
       // A lineage from the scan must name its species. Every lineage scan sees every species'

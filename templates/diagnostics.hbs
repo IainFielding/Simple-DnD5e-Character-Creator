@@ -1,0 +1,21 @@
+{{!--
+  The Diagnostics window (opened from the module settings menu): the report from
+  scripts/data/diagnostics.mjs in a read-only text box, and the three actions on it. Data and
+  actions live in scripts/app/diagnostics.mjs. One root element, as every ApplicationV2 part needs.
+--}}
+<div class="sogrom-diagnostics-body">
+  <p class="sogrom-diagnostics-intro">{{localize "sogrom-dnd5e-character-creator.diagnostics.intro"}}</p>
+  <p class="sogrom-diagnostics-privacy">{{localize "sogrom-dnd5e-character-creator.diagnostics.privacy"}}</p>
+  <textarea class="sogrom-diagnostics-report" readonly spellcheck="false">{{report}}</textarea>
+  <div class="sogrom-diagnostics-actions">
+    <button type="button" data-action="refresh">
+      <i class="fa-solid fa-rotate" inert></i> {{localize "sogrom-dnd5e-character-creator.diagnostics.refresh"}}
+    </button>
+    <button type="button" data-action="download">
+      <i class="fa-solid fa-download" inert></i> {{localize "sogrom-dnd5e-character-creator.diagnostics.download"}}
+    </button>
+    <button type="button" data-action="copy">
+      <i class="fa-solid fa-copy" inert></i> {{localize "sogrom-dnd5e-character-creator.diagnostics.copy"}}
+    </button>
+  </div>
+</div>
