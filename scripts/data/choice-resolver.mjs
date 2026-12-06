@@ -10,6 +10,7 @@ import { getEnabledPacks, isUsableItemPack, loadDocument, packIndex } from "./co
 import { toolCategoryKey, toolChoices } from "./tool-source.mjs";
 import { phbWeaponIcon } from "./weapon-source.mjs";
 import { bg3TraitIcon } from "./bg3-icons.mjs";
+import { withTraitTips, strongAbilities, abilityLegend } from "./trait-tips.mjs";
 import { forEachLimit, WARM_CONCURRENCY } from "./concurrency.mjs";
 import { readableDoc } from "./warcraft.mjs";
 
@@ -135,7 +136,10 @@ export async function resolveChoices(state, source) {
     // The index itself, for the one requirement whose options are documents rather than keys: a
     // level-1 Subclass choice needs the subclass cards, and `SourceIndex.subclasses()` memoises
     // that scan for the whole session.
-    index: source
+    index: source,
+    // The character's best abilities, for the ability tag on skill/tool/save options. From the
+    // scores as built (method plus origin increases); empty until they differ.
+    strong: strongAbilities(typeof state.finalScores === "function" ? state.finalScores() : null)
   };
 
   const sources = [];
@@ -400,14 +404,14 @@ function collectTakenTraitKeys(defs) {
  */
 async function prepareRequirements(def, shared) {
   const { key: source, sel, owners } = def;
-  const { crossTaken, spellAbilityHint, ownedIds, grantedFeats, expertiseSkillPool, index, rules } = shared;
+  const { crossTaken, spellAbilityHint, ownedIds, grantedFeats, expertiseSkillPool, index, rules, strong } = shared;
   const reqs = [];
 
   for ( const { item: owner, ownerUuid } of owners ) {
     for ( const adv of advancementArray(owner) ) {
       await parseAdvancementChoice(adv, {
         source, ownerUuid, sel, reqs, expertiseSkillPool, crossTaken, spellAbilityHint, owned: ownedIds,
-        grantedFeats, index, ownerItem: owner, rules
+        grantedFeats, index, ownerItem: owner, rules, strong
       });
     }
   }
@@ -552,8 +556,16 @@ async function parseSizeChoice(adv, ctx, level) {
  * independent "choose N from this pool" groups, so each `choices` entry becomes its own row.
  */
 async function parseTraitChoice(adv, ctx, level) {
-  const { source, ownerUuid, sel, reqs, crossTaken, expertiseSkillPool } = ctx;
+  const { source, ownerUuid, sel, reqs, crossTaken, expertiseSkillPool, strong } = ctx;
   const mode = adv.configuration?.mode || "default";
+  // dnd5e's rules page or item behind each option on hover, and its governing ability as a tag.
+  const tipped = req => {
+    withTraitTips(req.options, strong);
+    req.abilityLegend = abilityLegend(req.options, strong ?? new Set(), t);
+    // Always row-shaped cards (small icon, name, tag), never the tall feature card.
+    req.rowCards = true;
+    return req;
+  };
   const isExpertise = mode === "expertise";
   const choices = Array.from(adv.configuration?.choices ?? []);
   const grants = new Set(adv.configuration?.grants ?? []);
@@ -586,7 +598,7 @@ async function parseTraitChoice(adv, ctx, level) {
       });
       req.isExpertise = true;
       if ( !options.length ) req.emptyNote = t("choice.emptyNoteSkills");
-      reqs.push(req);
+      reqs.push(tipped(req));
       continue;
     }
 
@@ -598,12 +610,12 @@ async function parseTraitChoice(adv, ctx, level) {
     if ( allGrants?.size && sel[selKey]?.some(k => allGrants.has(`${mode}|${k}`)) ) {
       sel[selKey] = sel[selKey].filter(k => !allGrants.has(`${mode}|${k}`));
     }
-    reqs.push(buildChoiceReq({
+    reqs.push(tipped(buildChoiceReq({
       advId: adv._id, choiceIndex: ci, source, ownerUuid, type: "Trait", level,
       title: advancementTitle(adv) || traitChoiceTitle(pool), hint: adv.hint,
       count, options, sel, crossDedupe: true, dedupeGroup: mode, crossTaken,
       mode, poolType: (pool[0] ?? "").split(":")[0]
-    }));
+    })));
   }
 }
 
@@ -1195,8 +1207,16 @@ function preferredCopy(byName, key, uuid) {
  * edition packs into one option. Each result also carries its `prereqItems` (the item prerequisites)
  * so a caller can gate on or recommend them against a specific build — a check too build-dependent to
  * bake into this memo.
+ *
+ * `rules` scopes the scan to one edition. When that edition has nothing of this kind at all — a 2014
+ * feature asking in a 2024 world whose 2014 packs dnd5e hides — the scan offers every edition
+ * instead, as the origin grids do (`SourceIndex#originFallback`): an empty pool is never shown, so
+ * the pick would be silently lost, at creation and at level-up alike. Only an edition with *no*
+ * matching item falls back; one whose items all sit above `maxLevel` stays empty, so a low-level
+ * character is never handed the other edition's options for want of its own.
  * @param {object} cfg              The ItemChoice advancement configuration.
  * @param {number|null} [maxLevel]  Highest prerequisite level to include; null disables the gate.
+ * @param {string|null} [rules]     Edition to scope to ("2014"/"2024"); null scans every edition.
  */
 export async function findRestrictedItems(cfg, maxLevel = null, rules = null) {
   const docType = cfg.type;
@@ -1206,6 +1226,7 @@ export async function findRestrictedItems(cfg, maxLevel = null, rules = null) {
 
   const enabled = getEnabledPacks();
   const byName = new Map();
+  let editionHasAny = false;
   const nameKey = n => (n ?? "").trim().toLowerCase();
   for ( const pack of game.packs ) {
     // `visible` is this scan's own extra bar: an `allowDrops` pool must never offer the player
@@ -1225,6 +1246,7 @@ export async function findRestrictedItems(cfg, maxLevel = null, rules = null) {
         // offered every fighting style in the world, 2024 ones included — the pool is scanned from
         // the packs rather than authored on the advancement, so nothing else narrows it.
         if ( !matchesRules(e.system?.source?.rules, rules) ) continue;
+        editionHasAny = true;
         if ( (maxLevel != null) && (Number(e.system?.prerequisites?.level ?? 0) > maxLevel) ) continue;
         // Same feature shared across edition packs — keep the copy whose prerequisites can be
         // trusted, not simply the first one found. See {@link preferredCopy}.
@@ -1240,7 +1262,7 @@ export async function findRestrictedItems(cfg, maxLevel = null, rules = null) {
       log(`restricted-item scan failed for ${pack.collection}`, err);
     }
   }
-  const results = [...byName.values()];
+  const results = (rules && !editionHasAny) ? await findRestrictedItems(cfg, maxLevel, null) : [...byName.values()];
   restrictedCache.set(sig, results);
   return results;
 }

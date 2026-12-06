@@ -170,7 +170,12 @@ async function buildOptions(record, st, spells) {
   // `fromUuid` load.
   const meta = new Map();
   if ( cfg.allowDrops && (cfg.restriction?.subtype || cfg.restriction?.type) ) {
-    for ( const opt of await findRestrictedItems(cfg, featureLevel) ) {
+    // Scoped to the edition of the item that asks, as creation's scan is (`parseItemChoice`). Without
+    // it a 2024 Artificer's Magic Item Plans — `artificerInfusion` features, the subtype Tasha's 2014
+    // infusions share — offered Tasha's "Infuse Item", the one 2014 infusion no 2024 plan shares a
+    // name with. An item declaring no edition still scans every edition, as before.
+    const rules = record.advancement.item?.system?.source?.rules || null;
+    for ( const opt of await findRestrictedItems(cfg, featureLevel, rules) ) {
       meta.set(opt.uuid, { name: opt.label, img: opt.img, prereqItems: opt.prereqItems });
     }
   }

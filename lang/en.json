@@ -885,6 +885,7 @@
       "chosenFor": "Already chosen for {source}",
       "allHeld": "You already have all of these from elsewhere, so there is nothing to choose here.",
       "allHeldStatus": "Already have",
+      "abilityLegend": "Abilities shown in gold are {abilities}, your character's highest scores.",
       "emptyNoteSkills": "Pick skill proficiencies first to choose Expertise.",
       "simpleWeapons": "Simple Weapons",
       "martialWeapons": "Martial Weapons",

@@ -2,6 +2,34 @@
 
 All notable changes to the Simple D&D Character Creator.
 
+## 3.7.0
+
+### Added
+
+- **Hover a skill, tool or saving throw to see what it does.** On the Choices page and the
+  level-up trait screen, hovering a skill or saving throw shows its rules entry, and hovering a tool
+  or weapon shows its item. The text is dnd5e's own, so it follows your world's rules version and
+  language. Languages and armor types have no entry, so they show only their name, as before.
+- **See which choices suit your character.** Skill, tool and saving throw options now show the
+  ability they use, such as **INT** on Arcana. The ability is highlighted in gold when it is one of
+  your character's two highest scores, and a line above the options says which those are.
+
+### Changed
+
+- **Choice cards are easier to read.** On the Choices page and the level-up screen, proficiency
+  choices always use the compact cards with a small icon, and cards are as wide as the spell cards,
+  so long names such as "Great Weapon Fighting" are no longer cut short beside their badge.
+
+### Fixed
+
+- **Level-up no longer offers the other rules edition's options in a choice that lists them from
+  the compendiums.** A 2024 Artificer's **Magic Item Plans** offered Tasha's 2014 **Infuse Item**,
+  because both editions file their infusions the same way. Character creation already kept such
+  choices to the edition of the class, species or background asking; level-up now does too. If
+  that edition has nothing of the kind at all, for example a 2014 class in a 2024 world where dnd5e
+  hides the 2014 compendiums, both now offer every edition instead of an empty choice that was
+  silently skipped.
+
 ## 3.6.2
 
 ### Fixed

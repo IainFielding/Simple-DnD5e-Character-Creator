@@ -422,11 +422,13 @@
    ability-score steppers — while the feat picker *inside* it is a 50+ option chooser that needs
    its own tier. So these are keyed off the attribute alone rather than off `.levelup-block`,
    and the nearest declaring ancestor wins. */
-/* Large option lists (a long feature / spell / weapon-mastery pool, 9+ options): a fixed five-wide
-   grid of small horizontal chips — icon then name — so a 10-40 option pick stays scannable in a few
-   tidy rows instead of sprawling into tall cards. Columns step down as the window narrows. */
+/* Large option lists (a long feature / spell / weapon-mastery pool, and every iconned trait pick):
+   small horizontal chips — icon then name — so a 10-40 option pick stays scannable in a few tidy
+   rows instead of sprawling into tall cards. Each is at least the spell list's 224px, so a name keeps
+   room beside a "Current"/"Known" badge or an ability tag; it was five fixed columns, which cut
+   "Great Weapon Fighting" to "Great Weapon…" beside its Current badge. */
 [data-density="compact"] .creator-choice-grid {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));
   gap: 0.5rem;
 }
 [data-density="compact"] .creator-choice-card {
@@ -447,15 +449,9 @@
 /* The tick overlay is tuned for tall cards; pull it into the shorter chip's corner. */
 [data-density="compact"] .creator-choice-card-check { top: 0.3rem; right: 0.35rem; }
 
-@media (max-width: 1000px) {
-  [data-density="compact"] .creator-choice-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (max-width: 760px) {
-  [data-density="compact"] .creator-choice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 
 [data-density="chip"] .creator-choice-grid {
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));
   gap: 0.5rem;
 }
 [data-density="chip"] .creator-choice-card {
@@ -596,6 +592,45 @@
   color: var(--cc-gold-bright);
   border: 1px solid var(--cc-select);
 }
+
+/* The ability a trait option runs on ("INT" on Arcana), shared by creation's Choices page and the
+   level-up trait screen; gold when it is one of the character's best (see data/trait-tips.mjs). On
+   the tall card it sits under the name; on the row-shaped chip it takes the row's end, and a Known
+   badge then follows it rather than splitting the free space with it. */
+.creator-choice-card-ability {
+  flex: 0 0 auto;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.05rem 0.35rem;
+  border-radius: var(--cc-radius-pill);
+  border: 1px solid var(--cc-line);
+  color: var(--cc-muted);
+}
+.creator-choice-card-ability.is-strong {
+  color: var(--cc-gold-bright);
+  border-color: var(--cc-gold);
+  background: var(--cc-select-soft);
+}
+.creator-choices .creator-choice-card-ability,
+[data-density="compact"] .creator-choice-card-ability,
+[data-density="chip"] .creator-choice-card-ability {
+  order: 2;
+  margin-left: auto;
+  align-self: center;
+}
+.creator-choices .creator-choice-grid:not(.creator-choice-grid--rows):has(.creator-choice-card-img):not(:has(> li:nth-child(10))) .creator-choice-card-ability {
+  margin-left: 0;
+}
+.creator-choice-card:has(.creator-choice-card-ability) .creator-choice-card-badge { margin-left: 0.35rem; }
+/* Keep the row-end tag clear of the tick pinned at the card's top-right. */
+.creator-choices .creator-choice-card.is-selected .creator-choice-card-ability,
+[data-density="compact"] .creator-choice-card.is-selected .creator-choice-card-ability,
+[data-density="chip"] .creator-choice-card.is-selected .creator-choice-card-ability { margin-right: 1rem; }
+.creator-choices .creator-choice-grid:not(.creator-choice-grid--rows):has(.creator-choice-card-img):not(:has(> li:nth-child(10))) .creator-choice-card.is-selected .creator-choice-card-ability {
+  margin-right: 0;
+}
+.creator-choice-legend { margin: 0 0 0.6rem; color: var(--cc-muted); font-size: 0.8rem; }
 
 /* An owned pick that's been unticked (marked for replacement) reads as struck-out and faded. */
 .creator-choice-card--owned:not(.is-selected) {
