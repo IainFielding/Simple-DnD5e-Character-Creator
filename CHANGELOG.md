@@ -59,7 +59,9 @@ All notable changes to the Simple D&D Character Creator.
   choices to the edition of the class, species or background asking; level-up now does too. If
   that edition has nothing of the kind at all, for example a 2014 class in a 2024 world where dnd5e
   hides the 2014 compendiums, both now offer every edition instead of an empty choice that was
-  silently skipped.
+  silently skipped. A note above the choice says so and tells the GM where to turn that edition's
+  options on, as the Species and Background pages already do. It appears on the Choices page, in
+  the Species page's lineage panel and on the level-up screen.
 
 ## 3.6.2
 

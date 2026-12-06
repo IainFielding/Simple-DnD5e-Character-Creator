@@ -72,6 +72,25 @@ describe("level-up restricted scan follows the asking item's edition", () => {
     expect(await names("2014")).toEqual(["Alchemy Jug"]);
   });
 
+  const note = async rules => {
+    const { state, driver } = plans(rules);
+    const blocks = await choicesStep.sectionsAt({ state, driver, spells: null }, 2);
+    return blocks[0].sections[0].editionNote;
+  };
+
+  it("says so when it falls back, naming the edition and the choice", async () => {
+    game.packs = [pack("dnd-forge-artificer.options", [entry("dnd-forge-artificer.options", "Alchemy Jug", "2024")])];
+    const text = await note("2014");
+    expect(text).toContain("choice.editionFallback");
+    expect(text).toContain("2014");
+    expect(text).toContain("Magic Item Plans");
+  });
+
+  it("shows no note when the edition has its own options, or none was asked", async () => {
+    expect(await note("2024")).toBeNull();
+    expect(await note(undefined)).toBeNull();
+  });
+
   it("does not fall back when the edition's items merely sit above the character's level", async () => {
     const high = entry("dnd-tashas-cauldron.tcoe-character-options", "Arcane Propulsion Armor", "2014");
     high.system.prerequisites.level = 14;

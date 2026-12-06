@@ -892,6 +892,7 @@
       "chosenFor": "Already chosen for {source}",
       "allHeld": "You already have all of these from elsewhere, so there is nothing to choose here.",
       "allHeldStatus": "Already have",
+      "editionFallback": "No {edition} options for {choice} are enabled in this world, so options from every edition are listed. To offer {edition} options, a GM can turn them on in the D&D 5e system's Compendium Browser Sources settings.",
       "abilityLegend": "Abilities shown in gold are {abilities}, your character's highest scores.",
       "emptyNoteSkills": "Pick skill proficiencies first to choose Expertise.",
       "simpleWeapons": "Simple Weapons",

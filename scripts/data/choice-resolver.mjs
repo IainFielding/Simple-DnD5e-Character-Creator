@@ -778,6 +778,7 @@ async function parseItemChoice(adv, ctx) {
   const granted = ctx.grantedFeats ?? new Set();
   const dropped = new Set();
   const poolKeys = new Set();
+  let fellBackFrom = null;
   for ( const p of Array.from(cfg.pool ?? []) ) {
     const uuid = typeof p === "string" ? p : p?.uuid;
     if ( !uuid || seen.has(uuid) ) continue;
@@ -798,7 +799,9 @@ async function parseItemChoice(adv, ctx) {
     // none. They differ only when the origin grids fell back to the other edition
     // (`SourceIndex#species`): a 2024 species on a 2014 class must still be offered its 2024 feats.
     const poolRules = ctx.ownerItem?.system?.source?.rules || ctx.rules;
-    for ( const opt of await findRestrictedItems(cfg, maxPrereqLevel, poolRules) ) {
+    const scanned = await findRestrictedItems(cfg, maxPrereqLevel, poolRules);
+    fellBackFrom = scanned.editionFallback;
+    for ( const opt of scanned ) {
       if ( seen.has(opt.key) || seenNames.has(nameKey(opt.label)) ) continue;
       if ( granted.has(nameKey(opt.label)) ) { dropped.add(opt.key); dropped.add(opt.uuid); continue; }
       // A lineage from the scan must name its species. Every lineage scan sees every species'
@@ -828,6 +831,7 @@ async function parseItemChoice(adv, ctx) {
   // Split into a "Recommended" + "Other" panel when the build unlocked any option (an item
   // prerequisite it satisfies); otherwise leaves the single ungrouped grid untouched.
   req.groups = groupRecommended(req.options) ?? req.groups;
+  req.editionNote = editionFallbackNote(fellBackFrom, req.title);
   // A choice among species features — a lineage (Elf, Gnome), an ancestry (Dragonborn, Goliath),
   // a legacy (Tiefling). The species step asks it beside the species page; see `lineageContext`.
   req.lineage = cfg.restriction?.type === "race";
@@ -901,6 +905,17 @@ async function optionalGrantReq(adv, { source, ownerUuid, sel, level }) {
  * Exported so the level-up trait/choices screens fall back to the same sentence.
  * @param {{type:string, mode?:string, poolType?:string, count:number}} descriptor
  */
+/**
+ * The note shown above a choice whose compendium scan fell back to every edition: why the other
+ * edition's options are there, and where a GM turns the asked edition's on. Null when it didn't.
+ * @param {string|undefined} edition   The edition the scan fell back from (`editionFallback`).
+ * @param {string} choice              The choice's title, as the screen shows it.
+ * @returns {string|null}
+ */
+export function editionFallbackNote(edition, choice) {
+  return edition ? t("choice.editionFallback", { edition, choice }) : null;
+}
+
 export function choiceBlurb({ type, mode = "default", poolType = null, count = 1 }) {
   // Blocks that are inherently a single pick read as complete sentences on their own.
   if ( type === "Size" ) return t("choice.blurb.size");
@@ -1306,7 +1321,13 @@ export async function findRestrictedItems(cfg, maxLevel = null, rules = null) {
       log(`restricted-item scan failed for ${pack.collection}`, err);
     }
   }
-  const results = (rules && !editionHasAny) ? await findRestrictedItems(cfg, maxLevel, null) : [...byName.values()];
+  // The asked edition has nothing of this kind at all (a 2014 class in a 2024 world, where dnd5e
+  // hides the 2014 packs): every edition rather than an empty choice. The copy carries the edition
+  // it fell back from, so the screen can tell the player why and the GM how to fix it; the
+  // every-edition list itself stays cached unmarked for the choices that asked for it.
+  const results = (rules && !editionHasAny)
+    ? Object.assign([...await findRestrictedItems(cfg, maxLevel, null)], { editionFallback: rules })
+    : [...byName.values()];
   restrictedCache.set(sig, results);
   return results;
 }

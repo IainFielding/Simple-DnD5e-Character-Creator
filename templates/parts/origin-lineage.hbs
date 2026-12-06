@@ -16,6 +16,7 @@
   <p class="creator-lineage-hint">
     {{#if complete}}{{../changeHint}}{{else}}{{../prompt}}{{/if}}
   </p>
+  {{#if editionNote}}<p class="creator-choice-edition-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{editionNote}}</p>{{/if}}
   <ul class="creator-lineage-list">
     {{#each options}}
     <li>

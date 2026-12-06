@@ -99,6 +99,10 @@
 .creator-choice-count.is-complete { color: var(--cc-good); }
 .creator-choice-hint { color: var(--cc-muted); font-size: 0.85rem; margin: 0.4rem 0; }
 .creator-choice-empty { color: var(--cc-muted); font-style: italic; font-size: 0.85rem; }
+/* A choice listing every edition because the asked one has nothing of its kind (see
+   `editionFallbackNote`): the same muted info line the species and background drawers show. */
+.creator-choice-edition-note { margin: 0 0 0.5rem; font-size: 0.85rem; line-height: 1.4; color: var(--cc-muted); }
+.creator-choice-edition-note i { color: var(--cc-gold); margin-right: 0.25rem; }
 .creator-choice-group { margin-top: 0.5rem; }
 .creator-choice-group-label { font-size: 0.75rem; text-transform: uppercase; color: var(--cc-muted); }
 /* Options are rendered as the same image-forward cards as the level-up selections page
