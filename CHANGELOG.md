@@ -25,6 +25,12 @@ All notable changes to the Simple D&D Character Creator.
   first level with something to choose, or at Review if there isn't one. Skipped levels stay in
   the list on the left, so a player can still open one to roll or change its hit points, and
   Review still lists everything they grant.
+- **The Diagnostics report checks your classes, species and backgrounds.** A new **Content
+  checks** section lists choices that a player can't finish as written, such as a feature that
+  asks for two languages but lists only one, and grants or choice lists that point at an item that
+  no longer exists. It covers everything the creator offers and the features those items grant.
+  Imported and homebrew content is where these usually turn up, and the line names the item, its
+  compendium and the level, so you know what to fix.
 
 ### Changed
 
