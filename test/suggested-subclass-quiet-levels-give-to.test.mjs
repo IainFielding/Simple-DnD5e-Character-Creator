@@ -3,7 +3,7 @@ import { installFoundryShims } from "./helpers/foundry-shims.mjs";
 import { LevelUpDriver } from "../scripts/levelup/manager-driver.mjs";
 import { levelStep } from "../scripts/levelup/steps/level-step.mjs";
 import { giveToContext, giveToPlayer } from "../scripts/build/give-to-player.mjs";
-import { reviewStep } from "../scripts/steps/review-step.mjs";
+import { readFileSync } from "node:fs";
 import { CreatorState } from "../scripts/state/creator-state.mjs";
 
 beforeEach(() => installFoundryShims());
@@ -165,11 +165,18 @@ describe("give a GM-built character to a player", () => {
     expect(ctx.options[0].selected).toBe(true);
   });
 
-  it("the Review list records the chosen player", () => {
-    world();
-    const s = new CreatorState();
-    reviewStep.handle("give-to", { value: "uAnn" }, { state: s });
-    expect(s.giveTo).toBe("uAnn");
+  it("starts a new build keeping the character", () => {
+    expect(new CreatorState().giveTo).toBe("");
+  });
+
+  // Create on the quick screen and on a Foundry ready-made character never reaches Review, so the
+  // list has to be on those screens too, and all three must be the same shared partial.
+  it("is offered on Review, the quick screen and the ready-made screen alike", () => {
+    const partial = "modules/sogrom-dnd5e-character-creator/templates/parts/give-to.hbs";
+    for ( const file of ["templates/steps/review.hbs", "templates/parts/threshold.hbs", "templates/parts/entry-chooser.hbs"] ) {
+      expect(readFileSync(file, "utf8"), file).toContain(partial);
+    }
+    expect(readFileSync("templates/parts/give-to.hbs", "utf8")).toContain("data-give-to");
   });
 
   it("makes the player owner and assigns the character when they have none", async () => {

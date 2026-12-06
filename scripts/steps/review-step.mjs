@@ -294,11 +294,10 @@ export const reviewStep = {
    * records is the answer; {@link module:app/creator-shell} acts on it once there is a finished
    * character to print.
    */
-  handle(action, el, { state }) {
+  handle(action, _el, { state }) {
     if ( action === "toggle-pdf" ) state.exportPdf = !state.exportPdf;
     // Same shape as the PDF switch: an answer recorded now, acted on at Create.
     else if ( action === "toggle-party" ) state.joinParty = !state.joinParty;
-    else if ( action === "give-to" ) state.giveTo = String(el?.value ?? "");
   },
 
   async context({ state, source, equipment }) {

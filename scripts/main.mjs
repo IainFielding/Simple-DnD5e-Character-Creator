@@ -89,6 +89,8 @@ Hooks.once("init", () => {
     // The sheet-PDF switch, included by both review screens so the two can't offer the export on
     // different terms.
     tpl("parts/pdf-export.hbs"),
+    // The GM's "Give to" list: Review, the quick screen and the ready-made screen.
+    tpl("parts/give-to.hbs"),
     // The chat cards themselves are rendered on demand rather than loaded as PARTS, but the
     // partial they include still has to be registered up front — a partial is resolved at render
     // time from the registry, not fetched.

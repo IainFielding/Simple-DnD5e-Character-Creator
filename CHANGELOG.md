@@ -13,11 +13,12 @@ All notable changes to the Simple D&D Character Creator.
 - **See which choices suit your character.** Skill, tool and saving throw options now show the
   ability they use, such as **INT** on Arcana. The ability is highlighted in gold when it is one of
   your character's two highest scores, and a line above the options says which those are.
-- **Give a character you built to a player.** When a GM builds a new character, the Review page
-  has a **Give to** list of the world's players. At Create, the player you choose becomes the
-  character's owner, and it becomes their character if they don't have one yet. **Keep it myself**
-  leaves it with you, as before. The list isn't shown when you build into a blank sheet you
-  prepared for a player, because that sheet already belongs to them.
+- **Give a character you built to a player.** When a GM makes a new character, a **Give to** list
+  of the world's players appears on the Review page, on the Quick Build screen and on the
+  Ready-made screen. At Create, the player you choose becomes the character's owner, and it becomes
+  their character if they don't have one yet. **Keep it myself** leaves it with you, as before. The
+  list isn't shown when you build into a blank sheet you prepared for a player, because that sheet
+  already belongs to them.
 - **Skip levels with nothing to choose.** A new option in **Level-Up Options**, off by default.
   When it's on, Next and Back pass over any level whose only decision is hit points, and those
   levels keep the hit points they start with. A level-up that opens on such a level starts at the

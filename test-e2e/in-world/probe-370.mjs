@@ -3,6 +3,8 @@
  *
  *   1. **Give to a player.** A GM's Review page lists the players; choosing one through a real change
  *      event and pressing Create makes them the owner and assigns the character when they have none.
+ *      The same list on the quick screen and on a Foundry ready-made character, neither of which
+ *      reaches Review.
  *   2. **Skip levels with nothing to choose.** A Fighter going 1→2 (no decision at level 2) opens on
  *      the level-2 screen with the option off, and straight on Review with it on; the level stays in
  *      the rail, Back still reaches it, and the option is put back afterwards.
@@ -128,6 +130,80 @@ async function giveTo(r, made) {
   }
 }
 
+/** Choose a player in whichever "Give to" list is on screen, through a real change event. */
+async function chooseGiveTo(r, shell, userId, where) {
+  const select = shell.element.querySelector("select[data-give-to]");
+  if ( !select ) { r.failures.push(`no Give to list on the ${where}`); return false; }
+  select.value = userId;
+  select.dispatchEvent(new Event("change"));
+  if ( !(await until(() => shell.state.giveTo === userId, 5000)) ) { r.failures.push(`${where}: choice did not reach the state`); return false; }
+  return true;
+}
+
+/** A fresh creator window on one of the entry screens, with no draft behind it. */
+async function openEntry(path) {
+  await closeAll();
+  await game.user?.unsetFlag(MODULE_ID, "creatorDraft").catch(() => {});
+  const shell = new CreatorShell(null, launchWindowOptions());
+  await shell.render(true);
+  await waitForStage(shell);
+  await shell._entryPath(path);
+  await waitForStage(shell);
+  await pause(800);
+  return shell;
+}
+
+async function giveToEntryScreens(r, made) {
+  const player = await foundry.documents.User.implementation.create({ name: `${PREFIX}Entry Player`, role: CONST.USER_ROLES.PLAYER });
+  made.users.push(player.id);
+  const OWNER = CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER;
+
+  // Quick screen: Create goes straight to the build, never through Review.
+  let shell = await openEntry("quick");
+  if ( await chooseGiveTo(r, shell, player.id, "quick screen") ) {
+    const name = `${PREFIX}Quick given`;
+    shell.state.details.name = name;
+    shell.state.targetLevel = 1;
+    const before = new Set(game.actors.map(a => a.id));
+    const create = shell.element.querySelector('[data-action="thresholdCreate"]');
+    if ( !create ) r.failures.push("no Create on the quick screen");
+    else create.click();
+    await until(() => game.actors.some(a => !before.has(a.id)), 120_000);
+    await pause(2000);
+    const actor = game.actors.find(a => !before.has(a.id));
+    if ( !actor ) r.failures.push("quick Create made no actor");
+    else {
+      made.actors.push(actor.id);
+      if ( actor.ownership?.[player.id] !== OWNER ) r.failures.push("quick: player is not owner");
+      else r.notes.push("quick screen: player made owner");
+      if ( game.users.get(player.id)?.character?.id !== actor.id ) r.failures.push("quick: not assigned to the player");
+    }
+  }
+
+  // A Foundry ready-made character: imported whole, never through Review.
+  await game.users.get(player.id)?.update({ character: null });
+  shell = await openEntry("premade");
+  const { foundryPregens } = await import(`${MODULE}/data/premades.mjs`);
+  const official = new Set((await foundryPregens()).flatMap(g => g.entries).map(e => e.id));
+  const card = [...shell.element.querySelectorAll('[data-action="entryPremade"]')].find(c => official.has(c.dataset.id));
+  if ( !card ) { r.notes.push("no Foundry ready-made characters in this world; that half skipped"); return; }
+  card.click();
+  await waitForStage(shell);
+  await pause(800);
+  if ( !(await chooseGiveTo(r, shell, player.id, "ready-made screen")) ) return;
+  const before = new Set(game.actors.map(a => a.id));
+  await shell._premadeConfirm(null);
+  await until(() => game.actors.some(a => !before.has(a.id)), 60_000);
+  await pause(1500);
+  await closeAll();
+  const actor = game.actors.find(a => !before.has(a.id));
+  if ( !actor ) return r.failures.push("ready-made Create made no actor");
+  made.actors.push(actor.id);
+  if ( actor.ownership?.[player.id] !== OWNER ) r.failures.push("ready-made: player is not owner");
+  else r.notes.push(`ready-made "${actor.name}": player made owner`);
+  if ( game.users.get(player.id)?.character?.id !== actor.id ) r.failures.push("ready-made: not assigned to the player");
+}
+
 async function skipQuiet(r, made) {
   const actor = await buildCharacter(`${PREFIX}Quiet levels`);
   if ( !actor ) return r.failures.push("no level-1 Fighter to level");
@@ -217,7 +293,7 @@ async function suggestedSubclass(r, made) {
 export async function run() {
   const made = { actors: [], users: [] };
   const cases = [];
-  for ( const [label, fn] of [["Give to a player", giveTo], ["Skip quiet levels", skipQuiet], ["Suggested subclass", suggestedSubclass]] ) {
+  for ( const [label, fn] of [["Give to a player", giveTo], ["Give to from the quick and ready-made screens", giveToEntryScreens], ["Skip quiet levels", skipQuiet], ["Suggested subclass", suggestedSubclass]] ) {
     const r = { label, failures: [], notes: [] };
     try { await fn(r, made); } catch ( err ) { r.failures.push(`threw: ${err.message}`); }
     r.ok = !r.failures.length;

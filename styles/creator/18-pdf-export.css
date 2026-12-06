@@ -41,7 +41,9 @@
 .creator-pdf-toggle.is-active { border-color: var(--cc-select); color: var(--cc-text); }
 .creator-pdf-note { margin: 0; color: var(--cc-muted); font-size: 0.9rem; }
 /* The "Give to" list: its label sits where the other blocks' toggle button does. */
-.creator-give-to { gap: 0.4rem; }
+.creator-give-to { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+.creator-threshold-fields .creator-give-to { margin-top: 0.75rem; }
+.creator-premade-give-to { margin-top: 1.25rem; }
 .creator-give-to-label { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--cc-text); }
 .creator-give-to select { min-width: 14rem; }
 

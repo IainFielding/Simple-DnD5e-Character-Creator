@@ -1,6 +1,7 @@
 import { t, log, recommendedPath, MODULE_ID } from "../config.mjs";
 import { resolveArtFor } from "../data/art-cache.mjs";
 import { postCreationSummary } from "../build/chat-summary.mjs";
+import { giveToPlayer } from "../build/give-to-player.mjs";
 import {
   DEFAULT_PREGEN_LEVEL, availablePremades, foundryPregens, hasFoundryPregens, importPregen, profileFor
 } from "../data/premades.mjs";
@@ -257,8 +258,11 @@ export async function takePregen({ app }, uuid, el) {
   if ( el ) { el.disabled = true; el.classList.add("is-busy"); }
   try {
     // A blank sheet the GM prepared is filled rather than a new actor created beside it.
-    const actor = await importPregen(uuid, { into: app.state?.actor ?? null });
+    const into = app.state?.actor ?? null;
+    const actor = await importPregen(uuid, { into });
     if ( !actor ) throw new Error(`could not read ${uuid}`);
+    // A GM handing the new character to a player. A blank sheet already has its owner.
+    if ( !into && app.state?.giveTo ) await giveToPlayer(actor, app.state.giveTo);
     // Announced like any other character this module makes. Taking a ready-made one is still
     // making one, and a table that watches the creation cards should not have a player quietly
     // appear with a finished character and no card. Obeys the same summary setting as the rest.

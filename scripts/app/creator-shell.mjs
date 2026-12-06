@@ -14,7 +14,7 @@ import { assembleActor } from "../build/actor-assembler.mjs";
 import { postCreationSummary } from "../build/chat-summary.mjs";
 import { exportCharacterPdf } from "../build/pdf-export.mjs";
 import { addToParty, editableParty } from "../build/party.mjs";
-import { giveToPlayer } from "../build/give-to-player.mjs";
+import { giveToContext, giveToPlayer } from "../build/give-to-player.mjs";
 import { launchLevelUpTo } from "../levelup/intercept.mjs";
 import { chooserContext, premadeContext, applyPremade, takePregen } from "./entry-chooser.mjs";
 import { isQuickLevel, quickClimb } from "../data/quick-climb.mjs";
@@ -312,6 +312,10 @@ export class CreatorShell extends CreatorShellBase {
     const threshold = this.#entry === "threshold"
     ? await timed("threshold", () => thresholdContext(this._ctx(), this.#thresholdRules ?? systemRulesEdition()))
     : null;
+    // The GM's "Give to" list rides on both entry screens that create a character, as it does on
+    // Review: Create on the quick screen and on a Foundry ready-made character never reaches Review.
+    if ( threshold ) threshold.giveTo = giveToContext(this.state);
+    if ( entry?.premades?.confirm ) entry.premades.giveTo = giveToContext(this.state);
 
     const flags = this._completeFlags();
     // Both derived from `flags`, rather than re-running every step's isComplete() twice more.
@@ -424,6 +428,11 @@ export class CreatorShell extends CreatorShellBase {
     // name never reached the state unless they clicked the box again afterwards.
     root.querySelector("#threshold-name")
       ?.addEventListener("input", ev => this._thresholdName(ev.currentTarget.value));
+    // The GM's "Give to" list, wherever it is showing. Written straight to the state without a
+    // re-render, like the name: nothing on screen depends on it until Create.
+    for ( const select of root.querySelectorAll("select[data-give-to]") ) {
+      select.addEventListener("change", ev => { this.state.giveTo = ev.currentTarget.value; this.#dirty = true; });
+    }
     // Above the guard below, and deliberately: a pending focus request has to be *consumed* on the
     // very next render whatever kind it is, or a rail-only render would carry it forward and move
     // focus during some later, unrelated one.
