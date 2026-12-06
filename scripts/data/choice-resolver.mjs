@@ -525,12 +525,26 @@ async function parseSubclassChoice(adv, ctx, level) {
   // Scoped to the class's own edition — a 2014 Cleric must not be offered the 2024 domains, which
   // grant their features on the 2024 progression. See `SourceIndex#subclasses`.
   const rules = ctx.ownerItem?.system?.source?.rules ?? null;
-  const cards = identifier ? await ctx.index?.subclasses(identifier, { rules }) ?? [] : [];
+  let cards = identifier ? await ctx.index?.subclasses(identifier, { rules }) ?? [] : [];
+  // The class's own suggestion, as dnd5e's manager starts the step on it. A fixed one is the only
+  // subclass the advancement accepts, so it is the only one offered.
+  const suggested = adv.configuration?.suggested;
+  const suggestedUuid = cards.some(c => c.uuid === suggested?.uuid) ? suggested.uuid : null;
+  if ( suggestedUuid && suggested.fixed ) cards = cards.filter(c => c.uuid === suggestedUuid);
   if ( !cards.length ) return;
+  // Seeded once, the first time the choice is seen: a player who clears it is left with an empty
+  // list, not undefined, so it is not seeded again behind their back.
+  if ( suggestedUuid && (sel[adv._id] === undefined) ) sel[adv._id] = [suggestedUuid];
+  const className = ctx.ownerItem?.name ?? "";
   reqs.push(buildChoiceReq({
     advId: adv._id, source, ownerUuid, type: "Subclass", level,
     title: advancementTitle(adv) || t("advancement.subclass"), hint: adv.hint, count: 1,
-    options: cards.map(c => ({ key: c.uuid, label: c.name, img: c.img })),
+    options: cards.map(c => ({
+      key: c.uuid, label: c.name, img: c.img,
+      ...((c.uuid === suggestedUuid)
+        ? { recommended: true, recommendTip: t("levelup.step.subclass.suggested", { class: className }) }
+        : {})
+    })),
     sel, crossTaken
   }));
 }
@@ -604,6 +618,11 @@ async function parseTraitChoice(adv, ctx, level) {
 
     let options = await expandTraitPool(pool);
     options = options.filter(o => !grants.has(o.key));
+    // A pool too small for its count, once what the character already holds is set aside: with
+    // `allowReplacements`, dnd5e offers every trait of the same type for the rest
+    // (`TraitAdvancement#availableChoices`), so do the same. An imported Thieves' Cant asks for two
+    // languages from a pool holding only Thieves' Cant; the rules mean "Thieves' Cant and one other".
+    if ( adv.configuration?.allowReplacements ) options = await widenForReplacements(options, pool, count, grants, mode, crossTaken);
     if ( !options.length ) continue;
     // Drop a pick another source now grants for free, reopening the slot.
     const allGrants = crossTaken?.grants;
@@ -617,6 +636,31 @@ async function parseTraitChoice(adv, ctx, level) {
       mode, poolType: (pool[0] ?? "").split(":")[0]
     })));
   }
+}
+
+/**
+ * Add every trait of the pool's one type to a Trait choice that cannot otherwise be filled, as
+ * dnd5e does for an advancement that allows replacements. Left as it was when the pool still has
+ * room for every pick, or when it mixes trait types (dnd5e widens only a single type too).
+ * dnd5e's "All Languages" pseudo-entry is not a language anyone can learn, so it is left out.
+ * @param {{key: string}[]} options   The pool's options, grants already removed.
+ * @param {string[]} pool             The choice's configured pool.
+ * @param {number} count              How many the choice asks for.
+ * @param {Set<string>} grants        The advancement's own grants.
+ * @param {string} mode               The Trait mode, which keys `crossTaken.grants`.
+ * @param {object} [crossTaken]       What other sources already give the build.
+ * @returns {Promise<{key: string}[]>}
+ */
+async function widenForReplacements(options, pool, count, grants, mode, crossTaken) {
+  const held = k => !!crossTaken?.grants?.has(`${mode}|${k}`);
+  if ( options.filter(o => !held(o.key)).length >= count ) return options;
+  const types = new Set(pool.map(k => String(k).split(":")[0]));
+  if ( types.size !== 1 ) return options;
+  const [type] = types;
+  const have = new Set(options.map(o => o.key));
+  const wider = (await expandTraitPool([`${type}:*`]))
+    .filter(o => !grants.has(o.key) && !have.has(o.key) && !o.key.endsWith(":ALL"));
+  return [...options, ...wider];
 }
 
 /**

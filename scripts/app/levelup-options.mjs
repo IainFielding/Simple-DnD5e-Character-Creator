@@ -74,6 +74,7 @@ export class LevelUpOptionsApp extends HandlebarsApplicationMixin(ApplicationV2)
       hpModes: this.#options(HP_MODES, SETTINGS.levelUpHpMode,
         v => t(`settings.levelUpHpMode.${hpLabel[v]}`)),
       levelUpHpRollToChat: get(SETTINGS.levelUpHpRollToChat),
+      levelUpSkipQuiet: get(SETTINGS.levelUpSkipQuiet),
       summaryModes: this.#options(SUMMARY_MODES, SETTINGS.levelUpSummary,
         v => t(`settings.levelUpSummary.${v}`)),
       readyModes: this.#options(SUMMARY_MODES, SETTINGS.levelUpReadyNotice,
@@ -84,7 +85,7 @@ export class LevelUpOptionsApp extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   /**
-   * Write the eight settings.
+   * Write the nine settings.
    *
    * The two select values are guarded against anything outside their known set — a hand-edited or
    * stale stored value reaching `levelUpHpMode()` or `levelUpSummaryMode()` would otherwise fall
@@ -102,6 +103,7 @@ export class LevelUpOptionsApp extends HandlebarsApplicationMixin(ApplicationV2)
     await set(SETTINGS.contextMenu, !!data.showContextMenu);
     await set(SETTINGS.levelUpHpMode, oneOf(HP_MODES, data.levelUpHpMode, DEFAULTS.levelUpHpMode));
     await set(SETTINGS.levelUpHpRollToChat, !!data.levelUpHpRollToChat);
+    await set(SETTINGS.levelUpSkipQuiet, !!data.levelUpSkipQuiet);
     await set(SETTINGS.levelUpSummary,
       oneOf(SUMMARY_MODES, data.levelUpSummary, DEFAULTS.levelUpSummary));
     await set(SETTINGS.levelUpReadyNotice,

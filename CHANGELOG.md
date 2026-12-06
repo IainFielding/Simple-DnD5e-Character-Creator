@@ -13,8 +13,25 @@ All notable changes to the Simple D&D Character Creator.
 - **See which choices suit your character.** Skill, tool and saving throw options now show the
   ability they use, such as **INT** on Arcana. The ability is highlighted in gold when it is one of
   your character's two highest scores, and a line above the options says which those are.
+- **Give a character you built to a player.** When a GM builds a new character, the Review page
+  has a **Give to** list of the world's players. At Create, the player you choose becomes the
+  character's owner, and it becomes their character if they don't have one yet. **Keep it myself**
+  leaves it with you, as before. The list isn't shown when you build into a blank sheet you
+  prepared for a player, because that sheet already belongs to them.
+- **Skip levels with nothing to choose.** A new option in **Level-Up Options**, off by default.
+  When it's on, Next and Back pass over any level whose only decision is hit points, and those
+  levels keep the hit points they start with. A level-up that opens on such a level starts at the
+  first level with something to choose, or at Review if there isn't one. Skipped levels stay in
+  the list on the left, so a player can still open one to roll or change its hit points, and
+  Review still lists everything they grant.
 
 ### Changed
+
+- **A class's suggested subclass is picked for you.** When a class names a suggested subclass,
+  as homebrew classes can, the subclass choice now starts on it, as dnd5e's own level-up does. It
+  is marked with a star that reads, for example, "Suggested for Cleric", and you can still pick
+  another. A class whose subclass is fixed still offers only that one. This applies on level-up
+  and on the Choices page for a class that takes its subclass at 1st level.
 
 - **Choice cards are easier to read.** On the Choices page and the level-up screen, proficiency
   choices always use the compact cards with a small icon, and cards are as wide as the spell cards,
@@ -22,6 +39,12 @@ All notable changes to the Simple D&D Character Creator.
 
 ### Fixed
 
+- **A choice that asks for more than it lists can be finished.** Some imported classes ask for more
+  picks than their list holds. A Rogue's Thieves' Cant, for example, asked for two languages but
+  listed only Thieves' Cant, so the Choices page could never be finished. When such a choice allows
+  replacements, it now also lists every other option of the same kind, as dnd5e's own level-up does.
+  For Thieves' Cant that is every language, so you can take Thieves' Cant and one more.
+  ([#94](https://github.com/IainFielding/Simple-DnD5e-Character-Creator/issues/94))
 - **Level-up no longer offers the other rules edition's options in a choice that lists them from
   the compendiums.** A 2024 Artificer's **Magic Item Plans** offered Tasha's 2014 **Infuse Item**,
   because both editions file their infusions the same way. Character creation already kept such

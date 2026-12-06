@@ -9,6 +9,7 @@ import { isPreparedPick } from "./spells-step.mjs";
 import { summarizeEquipment } from "../data/equipment-source.mjs";
 import { pdfExportContext } from "../build/pdf-export.mjs";
 import { partyJoinContext } from "../build/party.mjs";
+import { giveToContext } from "../build/give-to-player.mjs";
 import { chosenHeroClass, readableDoc } from "../data/warcraft.mjs";
 
 /*
@@ -293,10 +294,11 @@ export const reviewStep = {
    * records is the answer; {@link module:app/creator-shell} acts on it once there is a finished
    * character to print.
    */
-  handle(action, _el, { state }) {
+  handle(action, el, { state }) {
     if ( action === "toggle-pdf" ) state.exportPdf = !state.exportPdf;
     // Same shape as the PDF switch: an answer recorded now, acted on at Create.
     else if ( action === "toggle-party" ) state.joinParty = !state.joinParty;
+    else if ( action === "give-to" ) state.giveTo = String(el?.value ?? "");
   },
 
   async context({ state, source, equipment }) {
@@ -338,6 +340,8 @@ export const reviewStep = {
       pdf: pdfExportContext(state.exportPdf, "pdfExport.noteCreation"),
       // Null unless this user owns dnd5e's primary party, which hides the switch.
       party: partyJoinContext(state.joinParty),
+      // Null unless a GM is building a brand-new character, which hides the list.
+      giveTo: giveToContext(state),
       purchases: reviewPurchases(state),
       // Magic items, for a 1st-level character whose GM filled in that row of the wealth table.
       // One starting higher sees the same block on the climb's review instead — same view-model,

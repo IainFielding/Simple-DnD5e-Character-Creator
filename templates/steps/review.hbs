@@ -206,6 +206,20 @@
   </div>
   {{/if}}
 
+  {{!-- Give the character to a player at Create. Shown only to a GM building a brand-new character;
+        a blank sheet prepared for a player already belongs to them. --}}
+  {{#if giveTo}}
+  <div class="creator-review-block creator-pdf-export creator-give-to">
+    <label class="creator-give-to-label" for="creator-cc-give-to"><i class="fa-solid fa-user-plus"></i> {{giveTo.label}}</label>
+    <select id="creator-cc-give-to" data-step-change="give-to">
+      {{#each giveTo.options}}
+        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+      {{/each}}
+    </select>
+    <p class="creator-pdf-note">{{giveTo.note}}</p>
+  </div>
+  {{/if}}
+
   {{> "modules/sogrom-dnd5e-character-creator/templates/parts/pdf-export.hbs"}}
   </div>
 </section>

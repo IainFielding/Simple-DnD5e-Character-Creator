@@ -14,6 +14,7 @@ import { assembleActor } from "../build/actor-assembler.mjs";
 import { postCreationSummary } from "../build/chat-summary.mjs";
 import { exportCharacterPdf } from "../build/pdf-export.mjs";
 import { addToParty, editableParty } from "../build/party.mjs";
+import { giveToPlayer } from "../build/give-to-player.mjs";
 import { launchLevelUpTo } from "../levelup/intercept.mjs";
 import { chooserContext, premadeContext, applyPremade, takePregen } from "./entry-chooser.mjs";
 import { isQuickLevel, quickClimb } from "../data/quick-climb.mjs";
@@ -1406,6 +1407,8 @@ export class CreatorShell extends CreatorShellBase {
     // creation card (posted here or at the end of the climb) then already reads "In {party}".
     // Re-checked against ownership here, not only when Review rendered, since it can have changed.
     if ( this.state.joinParty && editableParty() ) await addToParty(actor);
+    // Only a character this build created: a sheet the build went into already has its owner.
+    if ( createdActor && this.state.giveTo ) await giveToPlayer(actor, this.state.giveTo);
     await this.close();
     actor?.sheet?.render(true);
     // The build above always produces a level-1 character. When the player asked for more on the

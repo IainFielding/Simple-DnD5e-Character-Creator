@@ -239,6 +239,9 @@ function registerSettings() {
   game.settings.register(MODULE_ID, SETTINGS.levelUpHpRollToChat, {
     scope: "world", config: false, type: Boolean, default: DEFAULTS.levelUpHpRollToChat
   });
+  game.settings.register(MODULE_ID, SETTINGS.levelUpSkipQuiet, {
+    scope: "world", config: false, type: Boolean, default: DEFAULTS.levelUpSkipQuiet
+  });
   // The two summary cards. Both share the same three modes, so they read the same to a GM
   // scanning the settings list; see SUMMARY_MODES in config.mjs.
   //

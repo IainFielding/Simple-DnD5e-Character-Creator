@@ -335,10 +335,30 @@ export class LevelUpDriver {
       if ( !step ) break;                // a listener pruned everything that was left
       await this.#processStep(step);
     }
+    await this.#preselectSuggestedSubclasses();
     // Now the walk is over, the increases nobody decides go on top — in level order, after any
     // allocation the player will make. See {@link deferredAsi}.
     await this.#applyDeferredAsi();
     return this.hpSteps;
+  }
+
+  /**
+   * Start each still-open subclass decision on the subclass its class suggests
+   * (`configuration.suggested.uuid`), as dnd5e's own manager does when it first shows the step
+   * (`SubclassAdvancement#apply` with `initial`). The player can still pick another unless the
+   * suggestion is fixed. A decision that already holds a subclass (restored from retained data) is
+   * left alone, and a suggestion that no longer resolves leaves the decision open, as before.
+   */
+  async #preselectSuggestedSubclasses() {
+    for ( const record of this.subclassSteps ) {
+      const uuid = record.advancement?.configuration?.suggested?.uuid;
+      if ( !uuid || record.advancement.value?.uuid ) continue;
+      try {
+        await this.resolveSubclass(record, uuid);
+      } catch ( err ) {
+        log("suggested subclass could not be applied", err);
+      }
+    }
   }
 
   /**
@@ -1988,7 +2008,12 @@ export class LevelUpDriver {
       await drain(this.hpSteps,       rec => this.applyHitPoints(rec, provider.hp(rec)));
       await drain(this.sizeSteps,     rec => { const k = provider.size(rec); return k ? this.applySize(rec, k) : null; });
       await drain(this.grantSteps,    rec => { const a = provider.grantAbility(rec); return a ? this.applyGrantAbility(rec, a) : null; });
-      await drain(this.subclassSteps, rec => { const u = provider.subclass(rec); return u ? this.selectSubclass(rec, u) : null; });
+      // `selectSubclass` toggles, so answering the subclass a decision already holds (the class's
+      // suggested one, preselected by `prepare()`) must not go through it, or it would clear it.
+      await drain(this.subclassSteps, rec => {
+        const u = provider.subclass(rec);
+        return (u && (u !== rec.advancement.value?.uuid)) ? this.selectSubclass(rec, u) : null;
+      });
       // An optional grant arrives seeded (every item taken). A provider that says nothing leaves it
       // that way — matching the native manager — so only an explicit answer changes anything, and
       // `null` and `[]` have to stay distinguishable: the first means "no opinion", the second
