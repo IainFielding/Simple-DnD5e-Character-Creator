@@ -21,7 +21,8 @@ const { applyQuickBuild } = await import(`${MODULE}/data/quick-build.mjs`);
 const { getSources } = await import(`${MODULE}/data/source-cache.mjs`);
 const { MODULE_ID, launchWindowOptions } = await import(`${MODULE}/config.mjs`);
 const { REQUIRED_STEPS } = await import(`${MODULE}/steps/registry.mjs`);
-const { triggerLevelUp } = await import(`${MODULE}/levelup/intercept.mjs`);
+const { launchLevelUpTo, triggerLevelUp } = await import(`${MODULE}/levelup/intercept.mjs`);
+const { specializationsOfClass } = await import(`${MODULE}/data/specializations.mjs`);
 
 const PREFIX = "[e2e] ";
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -52,18 +53,19 @@ async function waitForStage(shell, timeout = 420_000) {
   if ( !ok ) throw new Error("stage never finished loading");
 }
 
-function phbFighter() {
+function phbClass(name) {
   const classes = getSources().source.classes();
-  return classes.find(c => (c.name === "Fighter") && c.uuid.includes("dnd-players-handbook"))
-    ?? classes.find(c => c.name === "Fighter");
+  return classes.find(c => (c.name === name) && c.uuid.includes("dnd-players-handbook"))
+    ?? classes.find(c => c.name === name);
 }
+const phbFighter = () => phbClass("Fighter");
 
 /** Build a level-1 character through the real creator and Create, returning the new actor. */
-async function buildCharacter(name, beforeFinish = null) {
+async function buildCharacter(name, beforeFinish = null, classCard = phbFighter()) {
   await closeAll();
   await game.user?.unsetFlag(MODULE_ID, "creatorDraft").catch(() => {});
   const shell = new CreatorShell(null, launchWindowOptions());
-  shell.state.classUuid = phbFighter().uuid;
+  shell.state.classUuid = classCard.uuid;
   await shell.render(true);
   await waitForStage(shell);
   const { source, spells, equipment } = getSources();
@@ -96,7 +98,7 @@ async function giveTo(r, made) {
   made.users.push(player.id);
   let seenSelect = false;
   const actor = await buildCharacter(`${PREFIX}Given`, async shell => {
-    const select = shell.element.querySelector('select[data-step-change="give-to"]');
+    const select = shell.element.querySelector('select[data-give-to]');
     if ( !select ) return r.failures.push("no Give to list on the GM's Review page");
     seenSelect = true;
     const values = [...select.options].map(o => o.value);
@@ -117,7 +119,7 @@ async function giveTo(r, made) {
 
   // A player who already has a character keeps that assignment.
   const second = await buildCharacter(`${PREFIX}Given twice`, async shell => {
-    const select = shell.element.querySelector('select[data-step-change="give-to"]');
+    const select = shell.element.querySelector('select[data-give-to]');
     select.value = player.id;
     select.dispatchEvent(new Event("change"));
     await until(() => shell.state.giveTo === player.id, 5000);
@@ -204,41 +206,68 @@ async function giveToEntryScreens(r, made) {
   if ( game.users.get(player.id)?.character?.id !== actor.id ) r.failures.push("ready-made: not assigned to the player");
 }
 
+/**
+ * A 1 → 5 Rogue jump. Each level screen is asked whether it is quiet (nothing to decide but the hit
+ * points it starts on); with the option on, Next and Back pass over those, and off, they stop on
+ * every level. Not a Fighter: the 2024 Fighter may swap its Fighting Style at every level, so none
+ * of its levels is quiet. The jump's first level stays when the class has World of Warcraft
+ * specializations, whose advice shows there.
+ */
 async function skipQuiet(r, made) {
-  const actor = await buildCharacter(`${PREFIX}Quiet levels`);
-  if ( !actor ) return r.failures.push("no level-1 Fighter to level");
+  const card = phbClass("Rogue");
+  if ( !card ) return r.failures.push("no Rogue class to level");
+  const actor = await buildCharacter(`${PREFIX}Quiet levels`, null, card);
+  if ( !actor ) return r.failures.push("no level-1 Rogue to level");
   made.actors.push(actor.id);
+  const classItem = actor.items.find(i => i.type === "class");
+  const hasSpecs = (await specializationsOfClass(classItem)).length > 0;
   const key = "levelUpSkipQuiet";
   const was = game.settings.get(MODULE_ID, key);
-  const mc = game.settings.get(MODULE_ID, "allowMulticlass");
   try {
-    await game.settings.set(MODULE_ID, "allowMulticlass", "off");
     for ( const on of [false, true] ) {
+      const label = on ? "on" : "off";
       await game.settings.set(MODULE_ID, key, on);
       await closeAll();
-      await triggerLevelUp(actor);
-      if ( !(await until(() => levelUpShell()?.state?.driver, 120_000)) ) { r.failures.push(`option ${on}: no level-up window`); continue; }
+      if ( !(await launchLevelUpTo(actor, 5)) ) { r.failures.push(`option ${label}: the jump did not launch`); continue; }
+      if ( !(await until(() => levelUpShell()?.state?.driver, 120_000)) ) { r.failures.push(`option ${label}: no level-up window`); continue; }
       const shell = levelUpShell();
       await waitForStage(shell);
       await pause(500);
-      const active = shell._activeStep?.id;
-      const rail = [...shell.element.querySelectorAll("[data-index]")].length;
-      r.notes.push(`option ${on ? "on" : "off"}: opened on "${active}"`);
-      if ( !on && active !== "level-2" ) r.failures.push(`option off: opened on ${active}, not level-2`);
-      if ( on ) {
-        if ( active !== "review" ) r.failures.push(`option on: opened on ${active}, not review`);
-        if ( !shell.element.querySelector('[data-index="0"]') ) r.failures.push("option on: the level left the rail");
-        shell._navBack();
-        await waitForStage(shell);
-        if ( shell._activeStep?.id !== "level-2" ) r.failures.push(`Back from review went to ${shell._activeStep?.id}`);
-        else r.notes.push("Back still reaches the skipped level");
+      const opened = shell._activeStep?.id;
+      const at = shell._stepIndex;
+      const steps = [];
+      for ( let i = 0; i < shell._stepCount; i++ ) { shell._stepIndex = i; steps.push(shell._activeStep); }
+      shell._stepIndex = at;
+      const ids = steps.map(st => st?.id);
+      const first = ids.find(id => id?.startsWith("level-"));
+      const quiet = steps.filter(st => st?.isQuiet?.(shell.state) && !(hasSpecs && (st.id === first))).map(st => st.id);
+      r.notes.push(`option ${label}: opened on "${opened}"; quiet: ${quiet.join(", ") || "none"} (specializations: ${hasSpecs})`);
+      if ( !quiet.length ) { r.failures.push("no quiet level in a Rogue 1 → 5 jump to test with"); await closeAll(); continue; }
+      const expectOpen = on ? ids.find(id => !quiet.includes(id)) : ids[0];
+      if ( opened !== expectOpen ) r.failures.push(`option ${label}: opened on ${opened}, not ${expectOpen}`);
+      for ( const q of quiet ) {
+        const i = ids.indexOf(q);
+        if ( i > 0 ) {
+          shell._stepIndex = i - 1;
+          const next = ids[shell._nextIndex()];
+          if ( on ? (next === q) : (next !== q) ) r.failures.push(`option ${label}: Next from ${ids[i - 1]} went to ${next}`);
+        }
+        if ( i < ids.length - 1 ) {
+          shell._stepIndex = i + 1;
+          const back = ids[shell._prevIndex()];
+          // Back never strands: with everything before it quiet it still goes one step back.
+          const allQuietBefore = ids.slice(0, i + 1).every(id => quiet.includes(id));
+          if ( on && !allQuietBefore && (back === q) ) r.failures.push(`option on: Back from ${ids[i + 1]} stopped on quiet ${q}`);
+          if ( !on && (back !== q) ) r.failures.push(`option off: Back from ${ids[i + 1]} went to ${back}, not ${q}`);
+        }
+        if ( on && !shell.element.querySelector(`[data-index="${i}"]`) ) r.failures.push(`option on: ${q} left the rail`);
       }
-      void rail;
+      shell._stepIndex = at;
       await closeAll();
     }
+    if ( !r.failures.length ) r.notes.push("Next and Back pass over every quiet level with the option on, and stop on them off");
   } finally {
     await game.settings.set(MODULE_ID, key, was);
-    await game.settings.set(MODULE_ID, "allowMulticlass", mc);
   }
 }
 
