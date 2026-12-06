@@ -103,6 +103,52 @@ describe("unresolvedByLevel", () => {
     expect(unresolvedByLevel({ ...f, type: "subclass" }, 4)).toEqual([]);
   });
 
+  describe("a trait choice whose options the actor already holds", () => {
+    // The homebrew Artificer from the 3.6.2 report: it grants light armour, medium armour and shields
+    // on one advancement and asks for three of the same on another. dnd5e asks nothing there, so the
+    // choice's `value.chosen` stays empty — which read as unanswered, and offered a repair that could
+    // never answer it.
+    const ARMOR = ["armor:lgt", "armor:med", "armor:shl"];
+    const armorChoice = (pool = ARMOR, chosen = []) => adv("Trait", { _id: "advArmor", title: "Armor Training", level: 1,
+      configuration: { mode: "default", grants: [], choices: [{ count: 3, pool }] }, value: { chosen } });
+    const onActor = (a, armorProf = ARMOR.map(k => k.split(":")[1])) => ({
+      type: "class", advancement: { byId: { [a._id]: a } },
+      actor: { _source: { system: { traits: { armorProf: { value: armorProf } } } } }
+    });
+
+    beforeEach(() => {
+      vi.stubGlobal("dnd5e", { documents: { Trait: { actorKeyPath: t => `system.traits.${t === "armor" ? "armorProf" : t}` } } });
+      vi.stubGlobal("CONFIG", { ...globalThis.CONFIG, DND5E: { ...globalThis.CONFIG?.DND5E, traits: { armor: {}, skills: {} } } });
+      vi.stubGlobal("foundry", { ...globalThis.foundry, utils: { ...globalThis.foundry?.utils,
+        getProperty: (o, path) => path.split(".").reduce((v, k) => v?.[k], o) } });
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    it("owes nothing when every option is already held", () => {
+      expect(unresolvedByLevel(onActor(armorChoice()), 1)).toEqual([]);
+    });
+
+    it("owes only the options still open", () => {
+      // Heavy armour is the one option not held, so one pick is owed — and none was made.
+      const a = armorChoice([...ARMOR, "armor:hvy"]);
+      expect(unresolvedByLevel(onActor(a), 1).map(e => e.title)).toEqual(["Armor Training"]);
+      // Once it is picked, the choice is settled although `chosen` holds one key of three.
+      const picked = armorChoice([...ARMOR, "armor:hvy"], ["armor:hvy"]);
+      expect(unresolvedByLevel(onActor(picked, [...ARMOR.map(k => k.split(":")[1]), "hvy"]), 1)).toEqual([]);
+    });
+
+    it("still reports it when the actor lacks the options, or without an actor at all", () => {
+      expect(unresolvedByLevel(onActor(armorChoice(), []), 1)).toHaveLength(1);
+      expect(unresolvedByLevel({ type: "class", advancement: { byId: { advArmor: armorChoice() } } }, 1)).toHaveLength(1);
+    });
+
+    it("keeps a wildcard pool owed, which only dnd5e's async lists can expand", () => {
+      const a = adv("Trait", { _id: "advSkills2", title: "Skills", level: 1,
+        configuration: { mode: "default", grants: [], choices: [{ count: 1, pool: ["skills:*"] }] }, value: { chosen: [] } });
+      expect(unresolvedByLevel(onActor(a), 1)).toHaveLength(1);
+    });
+  });
+
   it("does not report a decision above the item's level", () => {
     expect(unresolvedByLevel(fighter({ level: 3, asi: false }), 3)).toEqual([]);
   });

@@ -170,9 +170,12 @@ export const choicesStep = {
       complete: d.complete,
       // An optional class feature is satisfied by its default, so it says so rather than showing a
       // bare tick the player might read as "nothing to see here".
+      // Likewise a choice the character already holds every option of: ticked, and saying why.
       statusLabel: d.req.optional
         ? t("choice.optionalGrant.status")
-        : d.complete
+        : d.req.allHeld
+          ? t("choice.allHeldStatus")
+          : d.complete
           ? null
           : (d.req.showProgress ? `${d.req.chosenCount}/${d.req.count}` : d.req.countLabel),
       ...d.req

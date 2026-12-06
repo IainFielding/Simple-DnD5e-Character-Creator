@@ -10,12 +10,15 @@
   {{#*inline "choiceOption"}}
   <li>
     <button type="button"
-            class="creator-choice-card {{#if isSelected}}is-selected{{/if}} {{#if recommended}}is-recommended{{/if}} {{#if disabled}}is-disabled{{/if}}"
+            class="creator-choice-card {{#if isSelected}}is-selected{{/if}} {{#if recommended}}is-recommended{{/if}} {{#if disabled}}is-disabled{{/if}} {{#if known}}creator-choice-card--taken{{/if}}"
             data-action="stepAction" data-step-action="{{#if stepAction}}{{stepAction}}{{else}}pick-choice{{/if}}"
             data-choice-source="{{source}}" data-sel-key="{{selKey}}" data-key="{{key}}" data-count="{{count}}"
             {{#if group}}data-group="{{group}}"{{/if}}
             {{#if disabled}}disabled data-tooltip="{{disabledReason}}"{{else}}{{#if uuid}}{{> itemTip uuid=uuid}}{{else}}{{#if recommendTip}} data-tooltip="{{recommendTip}}"{{/if}}{{/if}}{{/if}}>
       {{#if recommended}}<i class="creator-choice-card-star fa-solid fa-star" aria-hidden="true"></i>{{/if}}
+      {{!-- Already held from another source: the level-up trait screen's "Known" badge, so the
+            reason reads without hovering; the tooltip names the source. --}}
+      {{#if known}}<span class="creator-choice-card-badge">{{localize "sogrom-dnd5e-character-creator.levelup.step.traits.known"}}</span>{{/if}}
       {{#if img}}<img class="creator-choice-card-img" src="{{img}}" alt="">{{/if}}
       <span class="creator-choice-card-name">{{label}}</span>
       {{#if isSelected}}<span class="creator-choice-card-check"><i class="fa-solid fa-check"></i></span>{{/if}}
@@ -64,6 +67,7 @@
       <div class="creator-decision-body" {{#unless open}}hidden{{/unless}}>
         {{#if hint}}<div class="creator-choice-hint">{{{hint}}}</div>{{/if}}
         {{#if emptyNote}}<p class="creator-choice-empty">{{emptyNote}}</p>{{/if}}
+        {{#if heldNote}}<p class="creator-choice-empty">{{heldNote}}</p>{{/if}}
 
         {{#if groups}}
           {{#each groups}}

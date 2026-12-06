@@ -2,6 +2,26 @@
 
 All notable changes to the Simple D&D Character Creator.
 
+## 3.6.2
+
+### Fixed
+
+- **A choice you already have no longer blocks the Choices page.** When a class, species or
+  background asked you to choose proficiencies the character already had from somewhere else, such
+  as a homebrew Artificer that both grants light armor, medium armor and shields and asks you to
+  choose three of them, every option was greyed out as "Already gained elsewhere". The choice could
+  never be finished, so Next stayed blocked. Now, as in dnd5e's own level-up, the choice asks only
+  for what is left. If nothing is left, the choice is ticked off and marked **Already have**, with a
+  note saying why. A character built with such a choice, by the creator or by dnd5e's own advancement
+  flow, is also no longer offered **Repair this level** for it, which had nothing it could pick.
+
+### Changed
+
+- **Options you already have are marked.** On the Choices page, a proficiency or language the
+  character already has from another source now carries a **Known** badge, as on the level-up
+  page, instead of only being greyed out. Hovering it shows where it came from, such as "Already
+  granted by Artificer".
+
 ## 3.6.1
 
 ### Added

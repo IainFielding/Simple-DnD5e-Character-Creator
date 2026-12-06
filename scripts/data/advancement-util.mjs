@@ -184,6 +184,58 @@ export function unresolvedAdvancements(item, level = Infinity) {
 }
 
 /**
+ * Whether the actor already holds a trait key, read the way dnd5e's `Trait.actorValues` reads it:
+ * from the actor's source data at the trait's key path. Synchronous, because the repair check runs
+ * while a sheet's header controls are built. A wildcard key (`skills:*`) can only be expanded through
+ * dnd5e's async choice lists, so it never counts as held — in practice no actor holds a whole pool.
+ * @param {Actor5e} actor
+ * @param {string} key   A prefixed trait key such as `armor:lgt` or `skills:arc`.
+ * @returns {boolean}
+ */
+export function actorHoldsTrait(actor, key) {
+  if ( (typeof key !== "string") || key.endsWith("*") ) return false;
+  const Trait = globalThis.dnd5e?.documents?.Trait;
+  const [trait, ...rest] = key.split(":");
+  const leaf = rest.at(-1);
+  if ( !Trait?.actorKeyPath || !leaf || !CONFIG.DND5E?.traits?.[trait] ) return false;
+  const data = foundry.utils.getProperty(actor?._source ?? actor, Trait.actorKeyPath(trait));
+  if ( !data ) return false;
+  if ( (trait === "skills") || (trait === "tool") ) return (data[leaf]?.value ?? 0) >= 1;
+  if ( trait === "saves" ) return (data[leaf]?.proficient ?? 0) >= 1;
+  return Array.from(data.value ?? []).includes(leaf);
+}
+
+/**
+ * Whether a Trait advancement left short of its choice count still owes a pick, measured as dnd5e
+ * measures what to ask (`TraitAdvancement#availableChoices`): an option the actor already holds from
+ * somewhere else cannot be picked, so it is not owed. A homebrew class that both grants light armour,
+ * medium armour and shields and asks for three of them owes nothing, though its `value.chosen` is
+ * empty — natively built or ours, it used to be flagged for repair that could never answer it.
+ *
+ * Each choice owes the smaller of its count and the options still open to it (its own picks, plus
+ * anything the actor lacks). Without an actor (raw data, tests), or for expertise/mastery — whose
+ * "held" means something else — every slot stays owed, the check's earlier behaviour.
+ * @param {object} adv
+ * @param {Actor5e|null} actor
+ * @returns {boolean}
+ */
+function traitStillOwed(adv, actor) {
+  const cfg = adv.configuration ?? {};
+  if ( !actor || ((cfg.mode ?? "default") !== "default") ) return true;
+  const grants = new Set(Array.from(cfg.grants ?? []));
+  const picks = new Set(entryValues(adv.value?.chosen).filter(k => !grants.has(k)));
+  let owed = 0;
+  for ( const c of Array.from(cfg.choices ?? []) ) {
+    const pool = Array.from(c?.pool ?? []);
+    const open = pool.some(k => typeof k === "string" && k.endsWith("*"))
+      ? Infinity
+      : pool.filter(k => picks.has(k) || !actorHoldsTrait(actor, k)).length;
+    owed += Math.min(c?.count ?? 0, open);
+  }
+  return picks.size < owed;
+}
+
+/**
  * Every unanswered decision on an item, one entry per **level** it is owed at — the finer-grained
  * form of {@link unresolvedAdvancements} that a "repair this level" action needs.
  *
@@ -215,7 +267,8 @@ export function unresolvedByLevel(item, level = Infinity, { hitPoints = true } =
       case "Trait": {
         const required = (adv.configuration?.choices ?? [])
           .reduce((sum, c) => sum + (c?.count ?? 0), 0);
-        if ( required && (entryCount(adv.value?.chosen) < required) ) flag(adv, adv.level);
+        if ( required && (entryCount(adv.value?.chosen) < required)
+          && traitStillOwed(adv, item.actor ?? item.parent ?? null) ) flag(adv, adv.level);
         break;
       }
       case "ItemChoice": {

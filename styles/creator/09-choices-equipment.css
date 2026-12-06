@@ -177,6 +177,28 @@
 
 .creator-choices .creator-choice-card.is-disabled { opacity: 0.35; cursor: not-allowed; }
 
+/* An option the character already holds from another source: the level-up trait screen's dashed
+   "Known" card (`.creator-choice-card--taken`), lighter than a plain disabled card so the badge
+   stays legible. On the row-shaped chip the badge sits inline at the row's end, as the level-up
+   chip tier does; on the tall image card it keeps its top-left corner. */
+.creator-choices .creator-choice-card.is-disabled.creator-choice-card--taken { opacity: 0.6; }
+.creator-choices .creator-choice-card--taken .creator-choice-card-name { flex: 1 1 auto; min-width: 0; }
+.creator-choices .creator-choice-card-badge {
+  position: static;
+  order: 3;
+  margin-left: auto;
+  flex: 0 0 auto;
+  align-self: center;
+  font-size: 0.55rem;
+  padding: 0.06rem 0.32rem;
+}
+.creator-choices .creator-choice-grid:has(.creator-choice-card-img):not(:has(> li:nth-child(10))) .creator-choice-card-badge {
+  position: absolute;
+  margin-left: 0;
+  font-size: 0.62rem;
+  padding: 0.1rem 0.4rem;
+}
+
 /* A recommended option (e.g. the class's default spellcasting ability): a soft gold glow, a
    corner star, and a slow shine sweep so the suggested pick stands out tastefully. */
 .creator-choices .creator-choice-card.is-recommended,
