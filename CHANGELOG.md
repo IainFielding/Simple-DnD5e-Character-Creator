@@ -46,11 +46,12 @@ All notable changes to the Simple D&D Character Creator.
 
 ### Fixed
 
-- **A choice that asks for more than it lists can be finished.** Some imported classes ask for more
-  picks than their list holds. A Rogue's Thieves' Cant, for example, asked for two languages but
-  listed only Thieves' Cant, so the Choices page could never be finished. When such a choice allows
-  replacements, it now also lists every other option of the same kind, as dnd5e's own level-up does.
-  For Thieves' Cant that is every language, so you can take Thieves' Cant and one more.
+- **A choice that asks for more than it lists gives you every pick.** Some imported classes ask for
+  more picks than their list holds. A Rogue's Thieves' Cant, for example, asks for two languages but
+  lists only Thieves' Cant. Before 3.6.2 the Choices page could never be finished, and in 3.6.2 it
+  finished with Thieves' Cant alone, a language short. When such a choice allows replacements, it
+  now also lists every other option of the same kind, as dnd5e's own level-up does. For Thieves'
+  Cant that is every language, so you take Thieves' Cant and one more.
   ([#94](https://github.com/IainFielding/Simple-DnD5e-Character-Creator/issues/94))
 - **Level-up no longer offers the other rules edition's options in a choice that lists them from
   the compendiums.** A 2024 Artificer's **Magic Item Plans** offered Tasha's 2014 **Infuse Item**,

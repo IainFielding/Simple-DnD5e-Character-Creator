@@ -1,6 +1,7 @@
 import { MODULE_ID, SETTINGS, systemRulesEdition } from "../config.mjs";
 import { getSources, warmSources, warmStatus } from "./source-cache.mjs";
 import { forEachLimit } from "./concurrency.mjs";
+import { advancementTitle } from "./advancement-util.mjs";
 
 /**
  * The diagnostics report behind the settings menu's Diagnostics window (app/diagnostics.mjs).
@@ -337,7 +338,7 @@ export async function checkItem(doc, uuid, onGrant = null) {
   const out = [];
   const finding = (adv, problem) => out.push({
     item: doc.name, pack: packOf(uuid), level: Number.isFinite(adv.level) ? adv.level : null,
-    advancement: adv.title || adv.type, problem
+    advancement: advancementTitle(adv) || adv.type, problem
   });
   for ( const adv of advancementData(doc) ) {
     const cfg = adv.configuration ?? {};
