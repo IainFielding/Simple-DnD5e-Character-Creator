@@ -351,30 +351,43 @@ export async function collectGrantedFeatNames(defs, resolve = uuid => loadDocume
  * Gather every trait proficiency/language already acquired across all sources so a key
  * taken once can be greyed out elsewhere. Keys are namespaced `mode|key` so distinct
  * mechanics that reuse keys (weapon mastery vs proficiency) stay independent. Returns the
- * fixed grants and the player's picks keyed by `source:selKey`.
+ * fixed grants and the player's picks keyed by `source:selKey`. Each grant maps to the name of the
+ * origin (class, species or background) granting it, and `chosenFrom` names the origin behind each
+ * pick, so a greyed-out card can say
+ * where the character already got it.
  * @param {{key: string, sel?: object, owners?: {item: Item}[]}[]} defs
+ * @returns {{grants: Map<string, string>, chosenBySelKey: Map<string, Set<string>>, chosenFrom: Map<string, string>}}
  */
 function collectTakenTraitKeys(defs) {
-  const grants = new Set();
+  const grants = new Map();
   const chosenBySelKey = new Map();
+  const chosenFrom = new Map();
   for ( const d of defs ) {
     if ( !d.owners ) continue;
     const bucket = d.sel;
+    // Named for the origin (the row's source chip: "Rogue"), not the granting feature — a feature
+    // is often named for what it grants, and "Already granted by Thieves' Cant" says nothing.
+    const from = d.doc?.name ?? "";
     for ( const { item: owner } of d.owners ) {
       for ( const adv of advancementArray(owner) ) {
         if ( adv.type !== "Trait" || (adv.level ?? 0) > 1 ) continue;
         const mode = adv.configuration?.mode || "default";
-        for ( const g of Array.from(adv.configuration?.grants ?? []) ) grants.add(`${mode}|${g}`);
+        for ( const g of Array.from(adv.configuration?.grants ?? []) ) {
+          const nk = `${mode}|${g}`;
+          if ( !grants.has(nk) ) grants.set(nk, from);
+        }
         const choices = Array.from(adv.configuration?.choices ?? []);
         for ( let ci = 0; ci < choices.length; ci++ ) {
           const picks = bucket[`${adv._id}#${ci}`];
           if ( !picks?.length ) continue;
-          chosenBySelKey.set(`${d.key}:${adv._id}#${ci}`, new Set(picks.map(k => `${mode}|${k}`)));
+          const gsk = `${d.key}:${adv._id}#${ci}`;
+          chosenBySelKey.set(gsk, new Set(picks.map(k => `${mode}|${k}`)));
+          chosenFrom.set(gsk, from);
         }
       }
     }
   }
-  return { grants, chosenBySelKey };
+  return { grants, chosenBySelKey, chosenFrom };
 }
 
 /**
@@ -847,6 +860,8 @@ export function choiceBlurb({ type, mode = "default", poolType = null, count = 1
       armor: "armor", saves: "saves", ci: "resist", di: "resist", dr: "resist" }[poolType] ?? "trait";
     desc = t(`choice.blurb.${key}`);
   }
+  // Nothing left to pick (every option already held): describe the choice, ask for nothing.
+  if ( count < 1 ) return desc;
   const choose = count > 1 ? t("choice.chooseCount", { count }) : t("choice.chooseOne");
   return `${desc} ${choose}.`;
 }
@@ -863,21 +878,40 @@ function buildChoiceReq({
   // without reaching back up through nested `{{#each}}` scopes (flat vs grouped).
   const opts = options.map(o => ({ ...o, isSelected: chosen.includes(o.key), source, selKey, count }));
 
-  // Grey out options granted/chosen elsewhere (never the option's own current selection).
+  // Grey out options granted/chosen elsewhere (never the option's own current selection), badged
+  // "Known" as the level-up trait screen does, with the tooltip naming where it came from.
+  let allHeld = false;
   if ( crossDedupe && crossTaken ) {
-    const { grants, chosenBySelKey } = crossTaken;
+    const { grants, chosenBySelKey, chosenFrom } = crossTaken;
     const ownSelKey = `${source}:${selKey}`;
     for ( const o of opts ) {
       if ( o.isSelected ) continue;
       const nk = `${dedupeGroup}|${o.key}`;
-      let taken = grants.has(nk);
-      if ( !taken ) {
+      let reason = null;
+      if ( grants.has(nk) ) reason = grants.get(nk) ? t("choice.grantedBy", { source: grants.get(nk) }) : "";
+      else {
         for ( const [gsk, set] of chosenBySelKey ) {
-          if ( gsk !== ownSelKey && set.has(nk) ) { taken = true; break; }
+          if ( (gsk === ownSelKey) || !set.has(nk) ) continue;
+          reason = chosenFrom?.get(gsk) ? t("choice.chosenFor", { source: chosenFrom.get(gsk) }) : "";
+          break;
         }
       }
-      if ( taken ) { o.disabled = true; o.disabledReason = t("choice.alreadyGained"); }
+      if ( reason === null ) continue;
+      o.disabled = true;
+      o.known = true;
+      o.disabledReason = reason || t("choice.alreadyGained");
     }
+    // Ask only for what can still be picked, as dnd5e does: its Trait advancement drops traits the
+    // character already holds from the pool and stops asking once none remain
+    // (`TraitAdvancement#availableChoices`). Without this, a choice whose pool another source already
+    // grants — a homebrew Artificer pooling the armour its class grants — asked "Choose 3" over
+    // three greyed-out cards and blocked Next for good.
+    // When nothing at all is left, the row stays — ticked, with a note saying why — rather than
+    // vanishing: a checklist row that disappears reads as lost, not answered.
+    const free = opts.filter(o => !o.disabled).length;
+    allHeld = (count > 0) && (free === 0);
+    count = Math.min(count, free);
+    for ( const o of opts ) o.count = count;
   }
 
   return {
@@ -887,6 +921,8 @@ function buildChoiceReq({
     showProgress: count > 1,
     chosenCount: chosen.length,
     complete: chosen.length >= count,
+    allHeld,
+    heldNote: allHeld ? t("choice.allHeld") : null,
     options: opts,
     groups: groupOptions(opts)
   };
