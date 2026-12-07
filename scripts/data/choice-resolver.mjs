@@ -10,6 +10,7 @@ import { getEnabledPacks, isUsableItemPack, loadDocument, packIndex } from "./co
 import { toolCategoryKey, toolChoices } from "./tool-source.mjs";
 import { phbWeaponIcon } from "./weapon-source.mjs";
 import { bg3TraitIcon } from "./bg3-icons.mjs";
+import { withTraitTips, strongAbilities, abilityLegend } from "./trait-tips.mjs";
 import { forEachLimit, WARM_CONCURRENCY } from "./concurrency.mjs";
 import { readableDoc } from "./warcraft.mjs";
 
@@ -135,7 +136,10 @@ export async function resolveChoices(state, source) {
     // The index itself, for the one requirement whose options are documents rather than keys: a
     // level-1 Subclass choice needs the subclass cards, and `SourceIndex.subclasses()` memoises
     // that scan for the whole session.
-    index: source
+    index: source,
+    // The character's best abilities, for the ability tag on skill/tool/save options. From the
+    // scores as built (method plus origin increases); empty until they differ.
+    strong: strongAbilities(typeof state.finalScores === "function" ? state.finalScores() : null)
   };
 
   const sources = [];
@@ -400,14 +404,14 @@ function collectTakenTraitKeys(defs) {
  */
 async function prepareRequirements(def, shared) {
   const { key: source, sel, owners } = def;
-  const { crossTaken, spellAbilityHint, ownedIds, grantedFeats, expertiseSkillPool, index, rules } = shared;
+  const { crossTaken, spellAbilityHint, ownedIds, grantedFeats, expertiseSkillPool, index, rules, strong } = shared;
   const reqs = [];
 
   for ( const { item: owner, ownerUuid } of owners ) {
     for ( const adv of advancementArray(owner) ) {
       await parseAdvancementChoice(adv, {
         source, ownerUuid, sel, reqs, expertiseSkillPool, crossTaken, spellAbilityHint, owned: ownedIds,
-        grantedFeats, index, ownerItem: owner, rules
+        grantedFeats, index, ownerItem: owner, rules, strong
       });
     }
   }
@@ -521,12 +525,26 @@ async function parseSubclassChoice(adv, ctx, level) {
   // Scoped to the class's own edition — a 2014 Cleric must not be offered the 2024 domains, which
   // grant their features on the 2024 progression. See `SourceIndex#subclasses`.
   const rules = ctx.ownerItem?.system?.source?.rules ?? null;
-  const cards = identifier ? await ctx.index?.subclasses(identifier, { rules }) ?? [] : [];
+  let cards = identifier ? await ctx.index?.subclasses(identifier, { rules }) ?? [] : [];
+  // The class's own suggestion, as dnd5e's manager starts the step on it. A fixed one is the only
+  // subclass the advancement accepts, so it is the only one offered.
+  const suggested = adv.configuration?.suggested;
+  const suggestedUuid = cards.some(c => c.uuid === suggested?.uuid) ? suggested.uuid : null;
+  if ( suggestedUuid && suggested.fixed ) cards = cards.filter(c => c.uuid === suggestedUuid);
   if ( !cards.length ) return;
+  // Seeded once, the first time the choice is seen: a player who clears it is left with an empty
+  // list, not undefined, so it is not seeded again behind their back.
+  if ( suggestedUuid && (sel[adv._id] === undefined) ) sel[adv._id] = [suggestedUuid];
+  const className = ctx.ownerItem?.name ?? "";
   reqs.push(buildChoiceReq({
     advId: adv._id, source, ownerUuid, type: "Subclass", level,
     title: advancementTitle(adv) || t("advancement.subclass"), hint: adv.hint, count: 1,
-    options: cards.map(c => ({ key: c.uuid, label: c.name, img: c.img })),
+    options: cards.map(c => ({
+      key: c.uuid, label: c.name, img: c.img,
+      ...((c.uuid === suggestedUuid)
+        ? { recommended: true, recommendTip: t("levelup.step.subclass.suggested", { class: className }) }
+        : {})
+    })),
     sel, crossTaken
   }));
 }
@@ -552,8 +570,16 @@ async function parseSizeChoice(adv, ctx, level) {
  * independent "choose N from this pool" groups, so each `choices` entry becomes its own row.
  */
 async function parseTraitChoice(adv, ctx, level) {
-  const { source, ownerUuid, sel, reqs, crossTaken, expertiseSkillPool } = ctx;
+  const { source, ownerUuid, sel, reqs, crossTaken, expertiseSkillPool, strong } = ctx;
   const mode = adv.configuration?.mode || "default";
+  // dnd5e's rules page or item behind each option on hover, and its governing ability as a tag.
+  const tipped = req => {
+    withTraitTips(req.options, strong);
+    req.abilityLegend = abilityLegend(req.options, strong ?? new Set(), t);
+    // Always row-shaped cards (small icon, name, tag), never the tall feature card.
+    req.rowCards = true;
+    return req;
+  };
   const isExpertise = mode === "expertise";
   const choices = Array.from(adv.configuration?.choices ?? []);
   const grants = new Set(adv.configuration?.grants ?? []);
@@ -586,25 +612,55 @@ async function parseTraitChoice(adv, ctx, level) {
       });
       req.isExpertise = true;
       if ( !options.length ) req.emptyNote = t("choice.emptyNoteSkills");
-      reqs.push(req);
+      reqs.push(tipped(req));
       continue;
     }
 
     let options = await expandTraitPool(pool);
     options = options.filter(o => !grants.has(o.key));
+    // A pool too small for its count, once what the character already holds is set aside: with
+    // `allowReplacements`, dnd5e offers every trait of the same type for the rest
+    // (`TraitAdvancement#availableChoices`), so do the same. An imported Thieves' Cant asks for two
+    // languages from a pool holding only Thieves' Cant; the rules mean "Thieves' Cant and one other".
+    if ( adv.configuration?.allowReplacements ) options = await widenForReplacements(options, pool, count, grants, mode, crossTaken);
     if ( !options.length ) continue;
     // Drop a pick another source now grants for free, reopening the slot.
     const allGrants = crossTaken?.grants;
     if ( allGrants?.size && sel[selKey]?.some(k => allGrants.has(`${mode}|${k}`)) ) {
       sel[selKey] = sel[selKey].filter(k => !allGrants.has(`${mode}|${k}`));
     }
-    reqs.push(buildChoiceReq({
+    reqs.push(tipped(buildChoiceReq({
       advId: adv._id, choiceIndex: ci, source, ownerUuid, type: "Trait", level,
       title: advancementTitle(adv) || traitChoiceTitle(pool), hint: adv.hint,
       count, options, sel, crossDedupe: true, dedupeGroup: mode, crossTaken,
       mode, poolType: (pool[0] ?? "").split(":")[0]
-    }));
+    })));
   }
+}
+
+/**
+ * Add every trait of the pool's one type to a Trait choice that cannot otherwise be filled, as
+ * dnd5e does for an advancement that allows replacements. Left as it was when the pool still has
+ * room for every pick, or when it mixes trait types (dnd5e widens only a single type too).
+ * dnd5e's "All Languages" pseudo-entry is not a language anyone can learn, so it is left out.
+ * @param {{key: string}[]} options   The pool's options, grants already removed.
+ * @param {string[]} pool             The choice's configured pool.
+ * @param {number} count              How many the choice asks for.
+ * @param {Set<string>} grants        The advancement's own grants.
+ * @param {string} mode               The Trait mode, which keys `crossTaken.grants`.
+ * @param {object} [crossTaken]       What other sources already give the build.
+ * @returns {Promise<{key: string}[]>}
+ */
+async function widenForReplacements(options, pool, count, grants, mode, crossTaken) {
+  const held = k => !!crossTaken?.grants?.has(`${mode}|${k}`);
+  if ( options.filter(o => !held(o.key)).length >= count ) return options;
+  const types = new Set(pool.map(k => String(k).split(":")[0]));
+  if ( types.size !== 1 ) return options;
+  const [type] = types;
+  const have = new Set(options.map(o => o.key));
+  const wider = (await expandTraitPool([`${type}:*`]))
+    .filter(o => !grants.has(o.key) && !have.has(o.key) && !o.key.endsWith(":ALL"));
+  return [...options, ...wider];
 }
 
 /**
@@ -722,6 +778,7 @@ async function parseItemChoice(adv, ctx) {
   const granted = ctx.grantedFeats ?? new Set();
   const dropped = new Set();
   const poolKeys = new Set();
+  let fellBackFrom = null;
   for ( const p of Array.from(cfg.pool ?? []) ) {
     const uuid = typeof p === "string" ? p : p?.uuid;
     if ( !uuid || seen.has(uuid) ) continue;
@@ -742,7 +799,9 @@ async function parseItemChoice(adv, ctx) {
     // none. They differ only when the origin grids fell back to the other edition
     // (`SourceIndex#species`): a 2024 species on a 2014 class must still be offered its 2024 feats.
     const poolRules = ctx.ownerItem?.system?.source?.rules || ctx.rules;
-    for ( const opt of await findRestrictedItems(cfg, maxPrereqLevel, poolRules) ) {
+    const scanned = await findRestrictedItems(cfg, maxPrereqLevel, poolRules);
+    fellBackFrom = scanned.editionFallback;
+    for ( const opt of scanned ) {
       if ( seen.has(opt.key) || seenNames.has(nameKey(opt.label)) ) continue;
       if ( granted.has(nameKey(opt.label)) ) { dropped.add(opt.key); dropped.add(opt.uuid); continue; }
       // A lineage from the scan must name its species. Every lineage scan sees every species'
@@ -772,6 +831,7 @@ async function parseItemChoice(adv, ctx) {
   // Split into a "Recommended" + "Other" panel when the build unlocked any option (an item
   // prerequisite it satisfies); otherwise leaves the single ungrouped grid untouched.
   req.groups = groupRecommended(req.options) ?? req.groups;
+  req.editionNote = editionFallbackNote(fellBackFrom, req.title);
   // A choice among species features — a lineage (Elf, Gnome), an ancestry (Dragonborn, Goliath),
   // a legacy (Tiefling). The species step asks it beside the species page; see `lineageContext`.
   req.lineage = cfg.restriction?.type === "race";
@@ -845,6 +905,17 @@ async function optionalGrantReq(adv, { source, ownerUuid, sel, level }) {
  * Exported so the level-up trait/choices screens fall back to the same sentence.
  * @param {{type:string, mode?:string, poolType?:string, count:number}} descriptor
  */
+/**
+ * The note shown above a choice whose compendium scan fell back to every edition: why the other
+ * edition's options are there, and where a GM turns the asked edition's on. Null when it didn't.
+ * @param {string|undefined} edition   The edition the scan fell back from (`editionFallback`).
+ * @param {string} choice              The choice's title, as the screen shows it.
+ * @returns {string|null}
+ */
+export function editionFallbackNote(edition, choice) {
+  return edition ? t("choice.editionFallback", { edition, choice }) : null;
+}
+
 export function choiceBlurb({ type, mode = "default", poolType = null, count = 1 }) {
   // Blocks that are inherently a single pick read as complete sentences on their own.
   if ( type === "Size" ) return t("choice.blurb.size");
@@ -1195,8 +1266,16 @@ function preferredCopy(byName, key, uuid) {
  * edition packs into one option. Each result also carries its `prereqItems` (the item prerequisites)
  * so a caller can gate on or recommend them against a specific build — a check too build-dependent to
  * bake into this memo.
+ *
+ * `rules` scopes the scan to one edition. When that edition has nothing of this kind at all — a 2014
+ * feature asking in a 2024 world whose 2014 packs dnd5e hides — the scan offers every edition
+ * instead, as the origin grids do (`SourceIndex#originFallback`): an empty pool is never shown, so
+ * the pick would be silently lost, at creation and at level-up alike. Only an edition with *no*
+ * matching item falls back; one whose items all sit above `maxLevel` stays empty, so a low-level
+ * character is never handed the other edition's options for want of its own.
  * @param {object} cfg              The ItemChoice advancement configuration.
  * @param {number|null} [maxLevel]  Highest prerequisite level to include; null disables the gate.
+ * @param {string|null} [rules]     Edition to scope to ("2014"/"2024"); null scans every edition.
  */
 export async function findRestrictedItems(cfg, maxLevel = null, rules = null) {
   const docType = cfg.type;
@@ -1206,6 +1285,7 @@ export async function findRestrictedItems(cfg, maxLevel = null, rules = null) {
 
   const enabled = getEnabledPacks();
   const byName = new Map();
+  let editionHasAny = false;
   const nameKey = n => (n ?? "").trim().toLowerCase();
   for ( const pack of game.packs ) {
     // `visible` is this scan's own extra bar: an `allowDrops` pool must never offer the player
@@ -1225,6 +1305,7 @@ export async function findRestrictedItems(cfg, maxLevel = null, rules = null) {
         // offered every fighting style in the world, 2024 ones included — the pool is scanned from
         // the packs rather than authored on the advancement, so nothing else narrows it.
         if ( !matchesRules(e.system?.source?.rules, rules) ) continue;
+        editionHasAny = true;
         if ( (maxLevel != null) && (Number(e.system?.prerequisites?.level ?? 0) > maxLevel) ) continue;
         // Same feature shared across edition packs — keep the copy whose prerequisites can be
         // trusted, not simply the first one found. See {@link preferredCopy}.
@@ -1240,7 +1321,13 @@ export async function findRestrictedItems(cfg, maxLevel = null, rules = null) {
       log(`restricted-item scan failed for ${pack.collection}`, err);
     }
   }
-  const results = [...byName.values()];
+  // The asked edition has nothing of this kind at all (a 2014 class in a 2024 world, where dnd5e
+  // hides the 2014 packs): every edition rather than an empty choice. The copy carries the edition
+  // it fell back from, so the screen can tell the player why and the GM how to fix it; the
+  // every-edition list itself stays cached unmarked for the choices that asked for it.
+  const results = (rules && !editionHasAny)
+    ? Object.assign([...await findRestrictedItems(cfg, maxLevel, null)], { editionFallback: rules })
+    : [...byName.values()];
   restrictedCache.set(sig, results);
   return results;
 }

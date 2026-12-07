@@ -2,6 +2,67 @@
 
 All notable changes to the Simple D&D Character Creator.
 
+## 3.7.0
+
+### Added
+
+- **Hover a skill, tool or saving throw to see what it does.** On the Choices page and the
+  level-up trait screen, hovering a skill or saving throw shows its rules entry, and hovering a tool
+  or weapon shows its item. The text is dnd5e's own, so it follows your world's rules version and
+  language. Languages and armor types have no entry, so they show only their name, as before.
+- **See which choices suit your character.** Skill, tool and saving throw options now show the
+  ability they use, such as **INT** on Arcana. The ability is highlighted in gold when it is one of
+  your character's two highest scores, and a line above the options says which those are.
+- **Give a character you built to a player.** When a GM makes a new character, a **Give to** list
+  of the world's players appears on the Review page, on the Quick Build screen and on the
+  Ready-made screen. At Create, the player you choose becomes the character's owner, and it becomes
+  their character if they don't have one yet. **Keep it myself** leaves it with you, as before. The
+  list isn't shown when you build into a blank sheet you prepared for a player, because that sheet
+  already belongs to them.
+- **Skip levels with nothing to choose.** A new option in **Level-Up Options**, off by default.
+  When it's on, Next and Back pass over any level whose only decision is hit points, and those
+  levels keep the hit points they start with. A level-up that opens on such a level starts at the
+  first level with something to choose, or at Review if there isn't one. Skipped levels stay in
+  the list on the left, so a player can still open one to roll or change its hit points, and
+  Review still lists everything they grant.
+- **The Diagnostics report checks your classes, species and backgrounds.** A new **Content
+  checks** section lists choices that a player can't finish as written, such as a feature that
+  asks for two languages but lists only one, and grants or choice lists that point at an item that
+  no longer exists. It covers everything the creator offers and the features those items grant.
+  Imported and homebrew content is where these usually turn up, and the line names the item, its
+  compendium and the level, so you know what to fix.
+
+### Changed
+
+- **A class's suggested subclass is picked for you.** When a class names a suggested subclass,
+  as homebrew classes can, the subclass choice now starts on it, as dnd5e's own level-up does. It
+  is marked with a star that reads, for example, "Suggested for Cleric", and you can still pick
+  another. A class whose subclass is fixed still offers only that one. This applies on level-up
+  and on the Choices page for a class that takes its subclass at 1st level.
+
+- **Choice cards are easier to read.** On the Choices page and the level-up screen, proficiency
+  choices always use the compact cards with a small icon, and cards are as wide as the spell cards,
+  so long names such as "Great Weapon Fighting" are no longer cut short beside their badge.
+
+### Fixed
+
+- **A choice that asks for more than it lists gives you every pick.** Some imported classes ask for
+  more picks than their list holds. A Rogue's Thieves' Cant, for example, asks for two languages but
+  lists only Thieves' Cant. Before 3.6.2 the Choices page could never be finished, and in 3.6.2 it
+  finished with Thieves' Cant alone, a language short. When such a choice allows replacements, it
+  now also lists every other option of the same kind, as dnd5e's own level-up does. For Thieves'
+  Cant that is every language, so you take Thieves' Cant and one more.
+  ([#94](https://github.com/IainFielding/Simple-DnD5e-Character-Creator/issues/94))
+- **Level-up no longer offers the other rules edition's options in a choice that lists them from
+  the compendiums.** A 2024 Artificer's **Magic Item Plans** offered Tasha's 2014 **Infuse Item**,
+  because both editions file their infusions the same way. Character creation already kept such
+  choices to the edition of the class, species or background asking; level-up now does too. If
+  that edition has nothing of the kind at all, for example a 2014 class in a 2024 world where dnd5e
+  hides the 2014 compendiums, both now offer every edition instead of an empty choice that was
+  silently skipped. A note above the choice says so and tells the GM where to turn that edition's
+  options on, as the Species and Background pages already do. It appears on the Choices page, in
+  the Species page's lineage panel and on the level-up screen.
+
 ## 3.6.2
 
 ### Fixed

@@ -10,6 +10,7 @@
     </header>
     {{/unless}}
     {{#if hint}}<div class="creator-choice-hint">{{{hint}}}</div>{{/if}}
+    {{#if abilityLegend}}<p class="creator-choice-legend">{{abilityLegend}}</p>{{/if}}
 
     {{#each groups}}
     {{#if label}}<h3 class="creator-choice-group-head">{{label}}</h3>{{/if}}
@@ -19,10 +20,14 @@
         <button type="button" class="creator-choice-card {{#if owned}}creator-choice-card--owned{{/if}} {{#if selected}}is-selected{{/if}}"
                 data-action="stepAction" data-step-action="traitToggle"
                 data-index="{{../../index}}" data-key="{{key}}"
-                data-tooltip="{{label}}" {{#if disabled}}disabled{{/if}}>
+                {{!-- dnd5e's rules page or item when the option has one (see data/trait-tips.mjs),
+                      else the name. --}}
+                {{#if tipUuid}}data-tooltip="<section class='loading' data-uuid='{{tipUuid}}'><i class='fas fa-spinner fa-spin-pulse'></i></section>" data-tooltip-class="dnd5e2 dnd5e-tooltip {{tipClass}} themed theme-light"{{else}}data-tooltip="{{label}}"{{/if}}
+                {{#if disabled}}disabled{{/if}}>
           {{#if owned}}<span class="creator-choice-card-badge">{{localize "sogrom-dnd5e-character-creator.levelup.step.traits.known"}}</span>{{/if}}
           {{#if img}}<img class="creator-choice-card-img" src="{{img}}" alt="">{{/if}}
           <span class="creator-choice-card-name">{{label}}</span>
+          {{#if abilityAbbr}}<span class="creator-choice-card-ability {{#if abilityStrong}}is-strong{{/if}}">{{abilityAbbr}}</span>{{/if}}
           {{#if selected}}<span class="creator-choice-card-check"><i class="fa-solid fa-check"></i></span>{{/if}}
         </button>
       </li>

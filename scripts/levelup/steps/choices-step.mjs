@@ -1,7 +1,7 @@
 import { t, log } from "../../config.mjs";
 import { advancementTitle } from "../../data/advancement-util.mjs";
 import { atLevel, advancementHint } from "../levelup-state.mjs";
-import { choiceBlurb, findRestrictedItems, evalItemPrereq, groupRecommended, recommendAuthoredPool } from "../../data/choice-resolver.mjs";
+import { choiceBlurb, editionFallbackNote, findRestrictedItems, evalItemPrereq, groupRecommended, recommendAuthoredPool } from "../../data/choice-resolver.mjs";
 import { recommends, specializationOf } from "../../data/specializations.mjs";
 
 /**
@@ -169,8 +169,16 @@ async function buildOptions(record, st, spells) {
   // the scanned name/img (and item prerequisites) so those items don't each need a separate
   // `fromUuid` load.
   const meta = new Map();
+  let fellBackFrom = null;
   if ( cfg.allowDrops && (cfg.restriction?.subtype || cfg.restriction?.type) ) {
-    for ( const opt of await findRestrictedItems(cfg, featureLevel) ) {
+    // Scoped to the edition of the item that asks, as creation's scan is (`parseItemChoice`). Without
+    // it a 2024 Artificer's Magic Item Plans — `artificerInfusion` features, the subtype Tasha's 2014
+    // infusions share — offered Tasha's "Infuse Item", the one 2014 infusion no 2024 plan shares a
+    // name with. An item declaring no edition still scans every edition, as before.
+    const rules = record.advancement.item?.system?.source?.rules || null;
+    const scanned = await findRestrictedItems(cfg, featureLevel, rules);
+    fellBackFrom = scanned.editionFallback ?? null;
+    for ( const opt of scanned ) {
       meta.set(opt.uuid, { name: opt.label, img: opt.img, prereqItems: opt.prereqItems });
     }
   }
@@ -227,6 +235,9 @@ async function buildOptions(record, st, spells) {
   // a small static pool (fighting styles, maneuvers) keeps its authored order.
   if ( meta.size ) options.sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   recommendAuthoredPool(cfg, options, o => pool.includes(o.uuid));
+  // The edition the scan fell back from, for the section's note (see `findRestrictedItems`). Set
+  // only when it did, so the usual list stays a plain array.
+  if ( fellBackFrom ) options.editionFallback = fellBackFrom;
   return options;
 }
 
@@ -269,6 +280,8 @@ export const choicesStep = {
         // every decision reads with a sentence telling the player what the pick is.
         hint: (await advancementHint(record)) || choiceBlurb({ type: "ItemChoice", count: st.max }),
         replaceHint: hasOwned ? t("levelup.step.choices.replaceHint") : "",
+        editionNote: editionFallbackNote(options.editionFallback, advancementTitle(record.advancement)
+          || t("levelup.step.choices.choose")),
         options,
         // A "Recommended" + "Other" split when the build unlocked any option (an item prerequisite
         // it satisfies, e.g. an invocation needing Pact of the Blade); null leaves the flat grid.

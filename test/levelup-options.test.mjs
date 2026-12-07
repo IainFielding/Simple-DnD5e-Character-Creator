@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 
 /**
- * The Level-Up Options window writes eight settings, seven of which used to sit in four separate stretches of
+ * The Level-Up Options window writes nine settings, seven of which used to sit in four separate stretches of
  * the flat settings list. The keys are unchanged, so every existing accessor still reads them — the
  * only thing that moved is where a GM edits them.
  *
@@ -22,6 +22,7 @@ describe("Level-Up Options submit guards its values", () => {
     showContextMenu: !!data.showContextMenu,
     levelUpHpMode: oneOf(HP_MODES, data.levelUpHpMode, DEFAULTS.levelUpHpMode),
     levelUpHpRollToChat: !!data.levelUpHpRollToChat,
+    levelUpSkipQuiet: !!data.levelUpSkipQuiet,
     levelUpSummary: oneOf(SUMMARY_MODES, data.levelUpSummary, DEFAULTS.levelUpSummary),
     levelUpReadyNotice: oneOf(SUMMARY_MODES, data.levelUpReadyNotice, DEFAULTS.levelUpReadyNotice),
     contentUpdatePlayers: !!data.contentUpdatePlayers
@@ -30,11 +31,11 @@ describe("Level-Up Options submit guards its values", () => {
   it("keeps valid values as given", () => {
     expect(submit({
       showLevelUpButton: true, showLevelUpHeaderMenu: false, showContextMenu: true,
-      levelUpHpMode: "average-roll", levelUpHpRollToChat: true,
+      levelUpHpMode: "average-roll", levelUpHpRollToChat: true, levelUpSkipQuiet: true,
       levelUpSummary: "gm", levelUpReadyNotice: "off", contentUpdatePlayers: true
     })).toEqual({
       showLevelUpButton: true, showLevelUpHeaderMenu: false, showContextMenu: true,
-      levelUpHpMode: "average-roll", levelUpHpRollToChat: true,
+      levelUpHpMode: "average-roll", levelUpHpRollToChat: true, levelUpSkipQuiet: true,
       levelUpSummary: "gm", levelUpReadyNotice: "off", contentUpdatePlayers: true
     });
   });
@@ -46,6 +47,7 @@ describe("Level-Up Options submit guards its values", () => {
     expect(out.showLevelUpHeaderMenu).toBe(false);
     expect(out.showContextMenu).toBe(false);
     expect(out.levelUpHpRollToChat).toBe(false);
+    expect(out.levelUpSkipQuiet).toBe(false);
     expect(out.contentUpdatePlayers).toBe(false);
   });
 

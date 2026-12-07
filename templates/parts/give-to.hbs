@@ -1,0 +1,13 @@
+{{!-- The GM's "Give to" list, shared by Review, the quick screen and the ready-made screen so all
+      three offer it on the same terms. Context: build/give-to-player.mjs `giveToContext`, plus `id`.
+      Wired by a "change" listener in CreatorShell#_onRender rather than a step action: the quick and
+      ready-made screens are not steps. --}}
+<div class="creator-give-to">
+  <label class="creator-give-to-label" for="{{id}}"><i class="fa-solid fa-user-plus"></i> {{label}}</label>
+  <select id="{{id}}" data-give-to>
+    {{#each options}}
+      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+    {{/each}}
+  </select>
+  <p class="creator-pdf-note">{{note}}</p>
+</div>

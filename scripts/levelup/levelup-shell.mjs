@@ -1,6 +1,7 @@
 import {
-  MODULE_ID, HOOKS, tpl, t, log, ABILITIES, formatMod, fireHook, fireCancellableHook
+  MODULE_ID, HOOKS, tpl, t, log, ABILITIES, formatMod, fireHook, fireCancellableHook, levelUpSkipQuiet
 } from "../config.mjs";
+import { specializationsOfClass } from "../data/specializations.mjs";
 import { CreatorShellBase, shellOptions, railStageParts, dossierStageParts } from "../app/shell-base.mjs";
 import { illuminatePages } from "../app/page-illumination.mjs";
 import { buildSteps } from "./registry.mjs";
@@ -104,6 +105,10 @@ export class LevelUpShell extends CreatorShellBase {
   state;
   /** @type {object[]} The per-session step set (built from the driver's surfaced decisions). */
   #steps;
+  /** Ids of the level screens Next and Back pass over this render — see {@link #findQuietSteps}. */
+  #quiet = new Set();
+  /** Whether the opening screen has already been moved past quiet levels, which happens once. */
+  #openedPastQuiet = false;
   /** Keys of level-screen blocks complete at the previous render, plus the step they belong to, so
    *  {@link #guideToNext} can tell a fresh completion from a block that was already done. */
   #completeBlocks = null;
@@ -198,6 +203,46 @@ export class LevelUpShell extends CreatorShellBase {
     return this.#steps.length;
   }
 
+  /** @override Next passes over quiet level screens; Review is never quiet, so it always lands. */
+  _nextIndex() {
+    for ( let i = this._stepIndex + 1; i < this.#steps.length; i++ ) {
+      if ( !this.#quiet.has(this.#steps[i].id) ) return i;
+    }
+    return -1;
+  }
+
+  /**
+   * @override Back passes over quiet level screens too, but never gets stuck: when everything
+   * before this screen is quiet, it goes back one step as usual.
+   */
+  _prevIndex() {
+    for ( let i = this._stepIndex - 1; i >= 0; i-- ) {
+      if ( !this.#quiet.has(this.#steps[i].id) ) return i;
+    }
+    return super._prevIndex();
+  }
+
+  /**
+   * The level screens with nothing to decide but the hit points they start on, when the GM has
+   * turned on "Skip levels with nothing to choose". Empty otherwise, and always empty for the
+   * Ember hand-off, which is character creation rather than a level-up. The first level screen
+   * also carries the class's specialization advice when it has any, so it is never quiet then.
+   * @returns {Promise<Set<string>>}
+   */
+  async #findQuietSteps() {
+    const quiet = new Set();
+    const state = this.state;
+    if ( !levelUpSkipQuiet() || state.emberCreation || !state.driver ) return quiet;
+    const first = state.gainedLevels()[0];
+    for ( const step of this.#steps ) {
+      if ( !step.isQuiet?.(state) ) continue;
+      if ( (step.level === first) && !state.committed && state.classItem
+        && (await specializationsOfClass(state.classItem)).length ) continue;
+      quiet.add(step.id);
+    }
+    return quiet;
+  }
+
   /** @override One boolean per step, in list order: is it complete right now? */
   _completeFlags() {
     return this.#steps.map(s => s.isComplete(this.state));
@@ -229,6 +274,16 @@ export class LevelUpShell extends CreatorShellBase {
     // keeping the active index in range.
     this.#steps = buildSteps(this.state);
     this._stepIndex = Math.min(this._stepIndex, this.#steps.length - 1);
+    this.#quiet = await this.#findQuietSteps();
+    // Open on the first screen with something to decide, once. After that the player moves freely,
+    // and a quiet level they open from the rail stays open.
+    if ( !this.#openedPastQuiet && this.state.driver ) {
+      this.#openedPastQuiet = true;
+      if ( this.#quiet.has(this._activeStep?.id) ) {
+        const next = this._nextIndex();
+        if ( next >= 0 ) this._stepIndex = next;
+      }
+    }
     const step = this._activeStep;
     // Build the active screen BEFORE the completion flags: laying out its blocks refreshes the
     // per-record caches the flags read (e.g. a choice quota whose pool is exhausted), so Next

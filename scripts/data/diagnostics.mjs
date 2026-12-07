@@ -1,5 +1,7 @@
 import { MODULE_ID, SETTINGS, systemRulesEdition } from "../config.mjs";
 import { getSources, warmSources, warmStatus } from "./source-cache.mjs";
+import { forEachLimit } from "./concurrency.mjs";
+import { advancementTitle } from "./advancement-util.mjs";
 
 /**
  * The diagnostics report behind the settings menu's Diagnostics window (app/diagnostics.mjs).
@@ -117,6 +119,8 @@ export async function collectDiagnostics() {
     settings: collectSettings(),
     creatorView: null,
     creatorError: null,
+    contentChecks: null,
+    contentChecksError: null,
     warm: null,
     messages: capturedMessages()
   };
@@ -125,6 +129,14 @@ export async function collectDiagnostics() {
     data.creatorView = await collectCreatorView();
   } catch ( err ) {
     data.creatorError = String(err?.stack ?? err?.message ?? err);
+  }
+  // Separate from the view above, so a failure checking content still leaves the offer table.
+  if ( data.creatorView ) {
+    try {
+      data.contentChecks = await collectContentChecks();
+    } catch ( err ) {
+      data.contentChecksError = String(err?.message ?? err);
+    }
   }
   data.warm = warmStatus();
   return data;
@@ -243,6 +255,152 @@ async function collectCreatorView() {
   };
 }
 
+/* -------------------------------------------- */
+/*  Content checks                              */
+/* -------------------------------------------- */
+
+/** How many content findings the report lists before summarising the rest. */
+const MAX_FINDINGS = 60;
+
+/** Items whose content is checked at once. Reading a feature from a pack is the slow part. */
+const CHECK_CONCURRENCY = 8;
+
+/**
+ * Advancement data that dnd5e accepts but that no player can finish, or that only dnd5e's
+ * replacement rule rescues, in the classes, species and backgrounds the creator offers and the
+ * features they grant. Imported content is where these turn up. Issue #94's Thieves' Cant asked for
+ * two languages from a list of one, and finding that took an exchange of exports a line here would
+ * have saved.
+ *
+ * Checks, per item:
+ * - **Trait choices** (proficiencies, languages, masteries) whose list, once the advancement's own
+ *   grants are taken out, holds fewer options than the picks asked for. With `allowReplacements`
+ *   dnd5e offers every trait of the same type for the rest; without it the choice can't be finished.
+ *   Expertise choices are skipped: their options depend on the character, not the item.
+ * - **Item choices** whose fixed list holds fewer items than the picks asked for across all levels,
+ *   where dropping or browsing for another item isn't allowed.
+ * - **Grants and item-choice lists that point at an item that doesn't exist**, as left behind when a
+ *   pack is renamed or an import is partly redone.
+ * @returns {Promise<{item: string, pack: string, level: number|null, advancement: string, problem: string}[]>}
+ */
+export async function collectContentChecks() {
+  const { source } = getSources();
+  const origins = [...source.classes(), ...source.species(), ...source.backgrounds()];
+  const findings = [];
+  const seen = new Set();
+  const features = new Set();
+  await forEachLimit(origins, CHECK_CONCURRENCY, async card => {
+    const doc = await loadForCheck(card.uuid);
+    if ( !doc ) return;
+    seen.add(card.uuid);
+    findings.push(...await checkItem(doc, card.uuid, granted => features.add(granted)));
+  });
+  // One level down: the features those origins grant, where an imported language or skill choice
+  // usually lives. Not recursed further — a grant of a grant is rare, and each level costs a read.
+  await forEachLimit([...features].filter(u => !seen.has(u)), CHECK_CONCURRENCY, async uuid => {
+    const doc = await loadForCheck(uuid);
+    if ( doc ) findings.push(...await checkItem(doc, uuid));
+  });
+  return findings.sort((a, b) => (a.item.localeCompare(b.item)) || ((a.level ?? 0) - (b.level ?? 0)));
+}
+
+/** An item for checking, or null when it can't be read (reported elsewhere as a missing reference). */
+async function loadForCheck(uuid) {
+  try {
+    return await fromUuid(uuid);
+  } catch {
+    return null;
+  }
+}
+
+/** An item's advancement data, whether stored as an array or keyed by id. */
+function advancementData(doc) {
+  const raw = doc?._source?.system?.advancement ?? doc?.system?.advancement ?? [];
+  return Array.isArray(raw) ? raw : Object.values(raw);
+}
+
+/** Whether a reference resolves, read from the pack index so nothing is loaded. */
+function resolves(uuid) {
+  try {
+    return !!fromUuidSync(uuid, { strict: false });
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The findings for one item's own advancements.
+ * @param {Item5e} doc
+ * @param {string} uuid
+ * @param {(uuid: string) => void} [onGrant]   Told about each item a grant hands out, to check next.
+ */
+export async function checkItem(doc, uuid, onGrant = null) {
+  const out = [];
+  const finding = (adv, problem) => out.push({
+    item: doc.name, pack: packOf(uuid), level: Number.isFinite(adv.level) ? adv.level : null,
+    advancement: advancementTitle(adv) || adv.type, problem
+  });
+  for ( const adv of advancementData(doc) ) {
+    const cfg = adv.configuration ?? {};
+    if ( adv.type === "Trait" ) {
+      const problem = await traitProblem(cfg);
+      if ( problem ) finding(adv, problem);
+    } else if ( adv.type === "ItemGrant" ) {
+      for ( const ref of cfg.items ?? [] ) {
+        const target = typeof ref === "string" ? ref : ref?.uuid;
+        if ( !target ) continue;
+        if ( !resolves(target) ) finding(adv, `grants ${target}, which doesn't exist`);
+        else onGrant?.(target);
+      }
+    } else if ( adv.type === "ItemChoice" ) {
+      const pool = (cfg.pool ?? []).map(p => (typeof p === "string" ? p : p?.uuid)).filter(Boolean);
+      const missing = pool.filter(u => !resolves(u));
+      for ( const target of missing ) finding(adv, `lists ${target}, which doesn't exist`);
+      const asked = Object.values(cfg.choices ?? {})
+        .reduce((n, c) => n + (typeof c === "number" ? c : (c?.count ?? 0)), 0);
+      const usable = pool.length - missing.length;
+      if ( !cfg.allowDrops && pool.length && (usable < asked) ) {
+        finding(adv, `asks for ${asked} item(s) across its levels but lists only ${usable}, and doesn't allow others`);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * What is wrong with one Trait advancement's choices, or null. Pools are expanded by dnd5e itself
+ * (`Trait.mixedChoices`), so a wildcard counts as everything it stands for.
+ * @param {object} cfg   The advancement's configuration.
+ * @returns {Promise<string|null>}
+ */
+export async function traitProblem(cfg) {
+  const mode = cfg.mode || "default";
+  if ( !["default", "mastery"].includes(mode) ) return null;
+  const Trait = globalThis.dnd5e?.documents?.Trait;
+  if ( typeof Trait?.mixedChoices !== "function" ) return null;
+  const grants = new Set(cfg.grants ?? []);
+  const problems = [];
+  for ( const choice of cfg.choices ?? [] ) {
+    const count = choice?.count ?? 0;
+    const pool = Array.from(choice?.pool ?? []);
+    if ( !count || !pool.length ) continue;
+    let options;
+    try {
+      options = [...(await Trait.mixedChoices(new Set(pool))).asSet()]
+        .filter(k => !grants.has(k) && !k.endsWith(":ALL"));
+    } catch {
+      continue;
+    }
+    if ( options.length >= count ) continue;
+    const types = new Set(pool.map(k => String(k).split(":")[0]));
+    const listed = `asks for ${count} from [${pool.join(", ")}] but that offers ${options.length}`;
+    problems.push(cfg.allowReplacements && (types.size === 1)
+      ? `${listed}; dnd5e and the creator offer any ${[...types][0]} for the rest`
+      : `${listed}, so it can't be finished`);
+  }
+  return problems.length ? problems.join("; ") : null;
+}
+
 /** `Compendium.<package>.<pack>.Item.<id>` → `<package>.<pack>`. */
 export function packOf(uuid) {
   const parts = String(uuid ?? "").split(".");
@@ -291,6 +449,8 @@ export function formatDiagnostics(data) {
   }
   push("");
 
+  push(...formatContentChecks(data), "");
+
   const failed = (data.warm?.phases ?? []).filter(p => p.error || !p.done);
   if ( failed.length ) {
     push("#### Loading problems", "");
@@ -328,6 +488,26 @@ export function formatDiagnostics(data) {
     push("None since the page was loaded.");
   }
   return `${lines.join("\n")}\n`;
+}
+
+/**
+ * The content-check section's lines: one per finding, capped, or a line saying nothing was found.
+ * @param {object} data
+ * @returns {string[]}
+ */
+export function formatContentChecks(data) {
+  const lines = ["#### Content checks", ""];
+  if ( data.contentChecksError ) return [...lines, `The checks could not run: ${data.contentChecksError}`];
+  const found = data.contentChecks;
+  if ( !found ) return [...lines, "Not run: the creator could not read the compendiums."];
+  if ( !found.length ) return [...lines, "No problems found in the classes, species and backgrounds offered, or the features they grant."];
+  lines.push("Choices in the offered content that a player can't finish as written, and broken references.", "");
+  for ( const f of found.slice(0, MAX_FINDINGS) ) {
+    const level = f.level == null ? "" : `, level ${f.level}`;
+    lines.push(`- ${f.item} (${f.pack}${level}), "${f.advancement}": ${f.problem}`);
+  }
+  if ( found.length > MAX_FINDINGS ) lines.push(`- …and ${found.length - MAX_FINDINGS} more`);
+  return lines;
 }
 
 function formatCounts(counts = {}) {

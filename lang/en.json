@@ -139,6 +139,12 @@
       "missing": "There is no primary party, or that character no longer exists.",
       "failed": "Could not add the character to {party}."
     },
+    "giveTo": {
+      "label": "Give to",
+      "keep": "Keep it myself",
+      "note": "The player becomes the character's owner once it has been created, and it becomes their character if they don't have one yet.",
+      "failed": "Could not give the character to {player}."
+    },
     "pdfExport": {
       "label": "Export Character Sheet PDF",
       "tooltip": "Fill in an official character sheet PDF and download it.",
@@ -311,7 +317,8 @@
         },
         "subclass": {
           "label": "Subclass",
-          "intro": "Choose the subclass gained at this level."
+          "intro": "Choose the subclass gained at this level.",
+          "suggested": "Suggested for {class}"
         },
         "specialization": {
           "label": "Specialization"
@@ -885,6 +892,8 @@
       "chosenFor": "Already chosen for {source}",
       "allHeld": "You already have all of these from elsewhere, so there is nothing to choose here.",
       "allHeldStatus": "Already have",
+      "editionFallback": "No {edition} options for {choice} are enabled in this world, so options from every edition are listed. To offer {edition} options, a GM can turn them on in the D&D 5e system's Compendium Browser Sources settings.",
+      "abilityLegend": "Abilities shown in gold are {abilities}, your character's highest scores.",
       "emptyNoteSkills": "Pick skill proficiencies first to choose Expertise.",
       "simpleWeapons": "Simple Weapons",
       "martialWeapons": "Martial Weapons",
@@ -1006,6 +1015,10 @@
       "levelUpHpRollToChat": {
         "name": "Post hit-die rolls to chat",
         "hint": "When a player rolls hit points during a level-up, also post the roll to chat so the whole table can see the result."
+      },
+      "levelUpSkipQuiet": {
+        "name": "Skip levels with nothing to choose",
+        "hint": "Next and Back pass over a level whose only decision is hit points, which keep the value they start on. The level stays in the list on the left, so a player can still open it to change or roll hit points, and Review lists everything it grants."
       },
       "creationSummary": {
         "name": "Character summary to chat",

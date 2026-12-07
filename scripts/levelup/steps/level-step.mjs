@@ -71,6 +71,18 @@ export function levelStep(level, className = "") {
       return COMPONENTS.every(c => c.isCompleteAt(state, level));
     },
 
+    /**
+     * Whether this level asks nothing but hit points, which start answered (the average, or the
+     * maximum in a "Maximum only" world). Navigation passes over such a level when the GM turns on
+     * "Skip levels with nothing to choose" (see the level-up shell). The first level's specialization advice is checked by the shell,
+     * since finding it is asynchronous.
+     */
+    isQuiet(state) {
+      const decisions = [state.subclassSteps, state.asiSteps, state.choiceSteps, state.traitSteps,
+        state.grantSteps, state.optionalGrantSteps, state.nativeSteps];
+      return decisions.every(records => !atLevel(records, level).length) && hpStep.isCompleteAt(state, level);
+    },
+
     summary(state) {
       // Echo the chosen subclass in the rail (the one pick worth surfacing there); otherwise blank.
       const record = atLevel(state.subclassSteps, level)[0];

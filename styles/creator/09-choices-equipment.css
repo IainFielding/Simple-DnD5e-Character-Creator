@@ -99,6 +99,10 @@
 .creator-choice-count.is-complete { color: var(--cc-good); }
 .creator-choice-hint { color: var(--cc-muted); font-size: 0.85rem; margin: 0.4rem 0; }
 .creator-choice-empty { color: var(--cc-muted); font-style: italic; font-size: 0.85rem; }
+/* A choice listing every edition because the asked one has nothing of its kind (see
+   `editionFallbackNote`): the same muted info line the species and background drawers show. */
+.creator-choice-edition-note { margin: 0 0 0.5rem; font-size: 0.85rem; line-height: 1.4; color: var(--cc-muted); }
+.creator-choice-edition-note i { color: var(--cc-gold); margin-right: 0.25rem; }
 .creator-choice-group { margin-top: 0.5rem; }
 .creator-choice-group-label { font-size: 0.75rem; text-transform: uppercase; color: var(--cc-muted); }
 /* Options are rendered as the same image-forward cards as the level-up selections page
@@ -106,8 +110,10 @@
    the two screens read the same. Creation's mostly-text options (proficiencies, abilities,
    languages) use the level-up "chip" tier; decisions that carry item art ("choose a feature")
    get the full standard level-up card. */
+/* Row-shaped cards are as wide as the spell list's (`.creator-spells .creator-picklist`, 224px), so a
+   name, its ability tag and a Known badge share one row without running over each other. */
 .creator-choices .creator-choice-grid {
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));
   gap: 0.5rem;
   margin-top: 0.6rem;
 }
@@ -120,36 +126,15 @@
 }
 .creator-choices .creator-choice-card-img { width: 40px; height: 40px; }
 .creator-choices .creator-choice-card-name { font-size: 0.9rem; text-align: left; }
-/* Decisions that offer item art (a "choose a feature" pick) match the level-up standard card. */
+/* Iconned options are row-shaped cards — small icon, then name — at the spell list's width. Every
+   trait choice (skills, expertise, tools, languages) always takes this shape; its grid carries
+   `--rows`, set by the resolver. It was five fixed columns past nine options, which left too little
+   room for a name beside its ability tag. */
 .creator-choices .creator-choice-grid:has(.creator-choice-card-img) {
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 1rem;
-}
-.creator-choices .creator-choice-grid:has(.creator-choice-card-img) .creator-choice-card {
-  min-height: 170px;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.85rem;
-  padding: 1.5rem 1rem;
-}
-.creator-choices .creator-choice-grid:has(.creator-choice-card-img) .creator-choice-card-img {
-  width: 72px;
-  height: 72px;
-}
-.creator-choices .creator-choice-grid:has(.creator-choice-card-img) .creator-choice-card-name {
-  font-size: 1.05rem;
-  text-align: center;
-}
-
-/* A long iconned pick (Weapon Mastery's many weapons) would sprawl as full 72px cards, so once a
-   grid runs past nine options it drops to the same five-wide chip layout the level-up screen uses —
-   small icon then name. The `:nth-child(10)` probe fires only when a tenth option exists, matching
-   the level-up ">9" threshold; columns step down as the window narrows. */
-.creator-choices .creator-choice-grid:has(.creator-choice-card-img):has(> li:nth-child(10)) {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));
   gap: 0.5rem;
 }
-.creator-choices .creator-choice-grid:has(.creator-choice-card-img):has(> li:nth-child(10)) .creator-choice-card {
+.creator-choices .creator-choice-grid:has(.creator-choice-card-img) .creator-choice-card {
   min-height: 0;
   flex-direction: row;
   justify-content: flex-start;
@@ -157,22 +142,53 @@
   gap: 0.5rem;
   padding: 0.5rem 0.65rem;
 }
-.creator-choices .creator-choice-grid:has(.creator-choice-card-img):has(> li:nth-child(10)) .creator-choice-card-img {
+.creator-choices .creator-choice-grid:has(.creator-choice-card-img) .creator-choice-card-img {
   width: 34px;
   height: 34px;
   flex: 0 0 auto;
 }
-.creator-choices .creator-choice-grid:has(.creator-choice-card-img):has(> li:nth-child(10)) .creator-choice-card-name {
+.creator-choices .creator-choice-grid:has(.creator-choice-card-img) .creator-choice-card-name {
   font-size: 0.82rem;
   text-align: left;
   line-height: 1.2;
+}
+/* On any row-shaped card the name takes what the tag and badge leave, wrapping at word breaks to at
+   most two lines (the spell list's rule), so it can never run underneath them. */
+.creator-choices .creator-choice-card-name {
+  flex: 1 1 auto;
   min-width: 0;
+  overflow-wrap: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-@media (max-width: 1000px) {
-  .creator-choices .creator-choice-grid:has(.creator-choice-card-img):has(> li:nth-child(10)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* A "choose a feature" pick with art (a Fighting Style) and at most nine options keeps the level-up
+   standard card: tall, centred, 72px art. The `:nth-child(10)` probe matches the level-up ">9"
+   threshold; past it, even a feature pick drops to the rows above. The name is a plain centred block
+   here — the row clamp above would shrink it to nothing in a column. */
+.creator-choices .creator-choice-grid:not(.creator-choice-grid--rows):has(.creator-choice-card-img):not(:has(> li:nth-child(10))) {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
 }
-@media (max-width: 760px) {
-  .creator-choices .creator-choice-grid:has(.creator-choice-card-img):has(> li:nth-child(10)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.creator-choices .creator-choice-grid:not(.creator-choice-grid--rows):has(.creator-choice-card-img):not(:has(> li:nth-child(10))) .creator-choice-card {
+  min-height: 170px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 1.5rem 1rem;
+}
+.creator-choices .creator-choice-grid:not(.creator-choice-grid--rows):has(.creator-choice-card-img):not(:has(> li:nth-child(10))) .creator-choice-card-img {
+  width: 72px;
+  height: 72px;
+}
+.creator-choices .creator-choice-grid:not(.creator-choice-grid--rows):has(.creator-choice-card-img):not(:has(> li:nth-child(10))) .creator-choice-card-name {
+  flex: 0 0 auto;
+  display: block;
+  overflow: visible;
+  font-size: 1.05rem;
+  text-align: center;
 }
 
 .creator-choices .creator-choice-card.is-disabled { opacity: 0.35; cursor: not-allowed; }
@@ -182,7 +198,6 @@
    stays legible. On the row-shaped chip the badge sits inline at the row's end, as the level-up
    chip tier does; on the tall image card it keeps its top-left corner. */
 .creator-choices .creator-choice-card.is-disabled.creator-choice-card--taken { opacity: 0.6; }
-.creator-choices .creator-choice-card--taken .creator-choice-card-name { flex: 1 1 auto; min-width: 0; }
 .creator-choices .creator-choice-card-badge {
   position: static;
   order: 3;
@@ -192,7 +207,7 @@
   font-size: 0.55rem;
   padding: 0.06rem 0.32rem;
 }
-.creator-choices .creator-choice-grid:has(.creator-choice-card-img):not(:has(> li:nth-child(10))) .creator-choice-card-badge {
+.creator-choices .creator-choice-grid:not(.creator-choice-grid--rows):has(.creator-choice-card-img):not(:has(> li:nth-child(10))) .creator-choice-card-badge {
   position: absolute;
   margin-left: 0;
   font-size: 0.62rem;

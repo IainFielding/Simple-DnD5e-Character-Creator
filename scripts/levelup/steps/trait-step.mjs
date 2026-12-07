@@ -2,6 +2,18 @@ import { t } from "../../config.mjs";
 import { advancementTitle } from "../../data/advancement-util.mjs";
 import { atLevel, advancementHint } from "../levelup-state.mjs";
 import { choiceBlurb } from "../../data/choice-resolver.mjs";
+import { withTraitTips, strongAbilities, abilityLegend } from "../../data/trait-tips.mjs";
+
+/**
+ * The character's best abilities as this level-up stands: read from the working clone, so an ASI
+ * already taken on this level counts.
+ * @param {object} driver
+ * @returns {Set<string>}
+ */
+function strongOn(driver) {
+  const abilities = (driver.clone ?? driver.actor)?.system?.abilities ?? {};
+  return strongAbilities(Object.fromEntries(Object.entries(abilities).map(([k, a]) => [k, a?.value])));
+}
 
 /**
  * Trait choices — the choice-bearing `Trait` advancements a level grants. Weapon Mastery is the
@@ -58,9 +70,11 @@ export const traitStep = {
     // stay visibly separate — an option greying out because another decision already took it is
     // obvious when the two are distinct panels, and baffling when they share one.
     const blocks = [];
+    const strong = strongOn(driver);
     for ( const record of records ) {
       const st = driver.traitState(record);
-      const options = await driver.traitOptions(record);
+      // dnd5e's rules page or item behind each option on hover, and its ability as a tag.
+      const options = withTraitTips(await driver.traitOptions(record), strong);
       record.exhausted = !st.full && !options.some(o => !o.owned && !o.selected && !o.disabled);
       const section = {
         index: state.traitSteps.indexOf(record),
@@ -76,19 +90,20 @@ export const traitStep = {
         count: t("levelup.step.traits.count", { current: st.current, max: st.max }),
         complete: st.full || record.exhausted,
         groups: groupOptions(options),
+        abilityLegend: abilityLegend(options, strong, t),
         // The block header carries the title and count, so the body never repeats them.
         collapsed: true
       };
-      // Density per decision: art-less keyword pools (languages) become inline chips; a big iconned
-      // pool (Weapon Mastery's many weapons) packs into compact cards.
-      const count = section.groups.reduce((n, g) => n + g.options.length, 0);
+      // Density per decision: art-less keyword pools (languages) become inline chips; iconned pools
+      // (skills, Weapon Mastery's weapons) are always compact cards, as on the creation Choices page —
+      // the tall standard card left too little room for a name beside its ability tag.
       const anyImg = section.groups.some(g => g.options.some(o => o.img));
       blocks.push({
         key: record.advancement.id ?? String(section.index),
         blockLabel: section.title,
         blockStatus: section.count,
         complete: section.complete,
-        density: !anyImg ? "chip" : (count >= 9 ? "compact" : "standard"),
+        density: anyImg ? "compact" : "chip",
         sections: [section]
       });
     }

@@ -87,6 +87,12 @@ export class CreatorState {
   joinParty = true;
 
   /**
+   * The id of the player a GM is giving this character to, or "" to keep it. Only offered, on the
+   * Review step, to a GM building a brand-new character — see {@link module:build/give-to-player}.
+   */
+  giveTo = "";
+
+  /**
    * Identity & biography fields. `name` mirrors the actor name (the only mandatory
    * field); the rest are optional and written to `actor.system.details` on build.
    */

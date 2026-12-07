@@ -69,6 +69,11 @@
   {{/each}}
   {{/if}}
 
+  {{!-- Only for a GM, once a character is chosen: the footer's Create then gives it away. --}}
+  {{#if premades.giveTo}}
+  <div class="creator-premade-give-to">{{> "modules/sogrom-dnd5e-character-creator/templates/parts/give-to.hbs" premades.giveTo id="premade-give-to"}}</div>
+  {{/if}}
+
   {{!-- No buttons of its own. Back and Create are both the stage footer's — see _navBack and
         #entryAction. Selecting a card does not create anything; the footer's Create does, and it
         names who it is about to create, the one action in this window that cannot be undone from

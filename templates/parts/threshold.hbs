@@ -126,6 +126,8 @@
         <p class="creator-threshold-note">
           {{localize "sogrom-dnd5e-character-creator.quickBuild.threshold.nameNote"}}
         </p>
+        {{!-- Only for a GM building a new character. --}}
+        {{#if giveTo}}{{> "modules/sogrom-dnd5e-character-creator/templates/parts/give-to.hbs" giveTo id="threshold-give-to"}}{{/if}}
       </div>
     </div>
 

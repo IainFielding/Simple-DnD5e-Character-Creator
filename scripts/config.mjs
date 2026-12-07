@@ -187,6 +187,7 @@ export const SETTINGS = {
   headerMenu: "showLevelUpHeaderMenu",
   levelUpHpMode: "levelUpHpMode",
   levelUpHpRollToChat: "levelUpHpRollToChat",
+  levelUpSkipQuiet: "levelUpSkipQuiet",
   creationSummary: "creationSummary",
   levelUpSummary: "levelUpSummary",
   levelUpReadyNotice: "levelUpReadyNotice",
@@ -220,6 +221,8 @@ export const DEFAULTS = {
   headerMenu: false,
   levelUpHpMode: "choice",
   levelUpHpRollToChat: true,
+  // Off by default: every gained level gets its own screen unless the GM asks for the shortcut.
+  levelUpSkipQuiet: false,
   creationSummary: "public",
   levelUpSummary: "public",
   // Whispered to the GM by default: this is a nudge about one character, not table news.
@@ -299,6 +302,15 @@ export function levelUpHpDefault() {
  */
 export function levelUpHpRollToChat() {
   return !!game.settings.get(MODULE_ID, SETTINGS.levelUpHpRollToChat);
+}
+
+/**
+ * Whether Next and Back pass over level-up screens with nothing to decide but the hit points they
+ * already start on. Those levels stay in the rail, so a player can still open one to roll.
+ * @returns {boolean}
+ */
+export function levelUpSkipQuiet() {
+  return !!game.settings.get(MODULE_ID, SETTINGS.levelUpSkipQuiet);
 }
 
 /**

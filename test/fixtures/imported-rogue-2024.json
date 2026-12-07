@@ -1,0 +1,645 @@
+{
+  "name": "Rogue",
+  "type": "class",
+  "system": {
+    "identifier": "rogue",
+    "levels": 1,
+    "source": {
+      "rules": "2024",
+      "book": "PHB 2024"
+    },
+    "advancement": {
+      "J1dxC4KWA8mVyc7y": {
+        "configuration": {},
+        "_id": "J1dxC4KWA8mVyc7y",
+        "type": "Subclass",
+        "level": 3,
+        "name": "Rogue Subclass",
+        "value": {
+          "document": null,
+          "uuid": null
+        }
+      },
+      "6gMCliSyufJ9XgZ4": {
+        "configuration": {},
+        "_id": "6gMCliSyufJ9XgZ4",
+        "type": "HitPoints",
+        "value": {}
+      },
+      "OJa1WuKdH2R3FL2b": {
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.world.imported-classes.Item.uMCCu5JQOE0zDZ0M",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.world.imported-classes.Item.CcKQmLUuBU6iEfvz",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "sorting": "m",
+          "spell": null
+        },
+        "_id": "OJa1WuKdH2R3FL2b",
+        "type": "ItemGrant",
+        "level": 1,
+        "name": "Features",
+        "classRestriction": "",
+        "value": {}
+      },
+      "SeheRkbOZwGeVnIY": {
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.world.imported-classes.Item.RsmMs8xihfecihW2",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "sorting": "m",
+          "spell": null
+        },
+        "_id": "SeheRkbOZwGeVnIY",
+        "type": "ItemGrant",
+        "level": 2,
+        "name": "Features",
+        "classRestriction": "",
+        "value": {}
+      },
+      "fYse5MgODcgUVPL4": {
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.world.imported-classes.Item.EHW8YcPf4Ij83QMn",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "sorting": "m",
+          "spell": null
+        },
+        "_id": "fYse5MgODcgUVPL4",
+        "type": "ItemGrant",
+        "level": 3,
+        "name": "Features",
+        "classRestriction": "",
+        "value": {}
+      },
+      "ddSxDIGdlz0QoA7r": {
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.world.imported-classes.Item.Ua2XiWxk4DovJbdI",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.world.imported-classes.Item.GmXJzdEcZ7pczaie",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "sorting": "m",
+          "spell": null
+        },
+        "_id": "ddSxDIGdlz0QoA7r",
+        "type": "ItemGrant",
+        "level": 5,
+        "name": "Features",
+        "classRestriction": "",
+        "value": {}
+      },
+      "M82Q7WgWgDHWzcDV": {
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.world.imported-classes.Item.6Pqmuy22A2aKJMNi",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.world.imported-classes.Item.pf0XD4HdMzlsXATc",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "sorting": "m",
+          "spell": null
+        },
+        "_id": "M82Q7WgWgDHWzcDV",
+        "type": "ItemGrant",
+        "level": 7,
+        "name": "Features",
+        "classRestriction": "",
+        "value": {}
+      },
+      "JTAWpjL28Kv6E3Uh": {
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.world.imported-classes.Item.y4aLHGEopl084UOW",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "sorting": "m",
+          "spell": null
+        },
+        "_id": "JTAWpjL28Kv6E3Uh",
+        "type": "ItemGrant",
+        "level": 11,
+        "name": "Features",
+        "classRestriction": "",
+        "value": {}
+      },
+      "VjBiSl2mskdX8ZhR": {
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.world.imported-classes.Item.hJu7pTY6Y1NVyiHN",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "sorting": "m",
+          "spell": null
+        },
+        "_id": "VjBiSl2mskdX8ZhR",
+        "type": "ItemGrant",
+        "level": 14,
+        "name": "Features",
+        "classRestriction": "",
+        "value": {}
+      },
+      "5pfwBnVBdhdAAGnO": {
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.world.imported-classes.Item.1M2hlZjpkESeDxAx",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "sorting": "m",
+          "spell": null
+        },
+        "_id": "5pfwBnVBdhdAAGnO",
+        "type": "ItemGrant",
+        "level": 15,
+        "name": "Features",
+        "classRestriction": "",
+        "value": {}
+      },
+      "r6XsAlrPJijWzKKb": {
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.world.imported-classes.Item.nXsBNWf21KfV8HBZ",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "sorting": "m",
+          "spell": null
+        },
+        "_id": "r6XsAlrPJijWzKKb",
+        "type": "ItemGrant",
+        "level": 18,
+        "name": "Features",
+        "classRestriction": "",
+        "value": {}
+      },
+      "5WPlDf3ZjjlCGANX": {
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.world.imported-classes.Item.GuRA1Hz02mgbMZHQ",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "sorting": "m",
+          "spell": null
+        },
+        "_id": "5WPlDf3ZjjlCGANX",
+        "type": "ItemGrant",
+        "level": 20,
+        "name": "Features",
+        "classRestriction": "",
+        "value": {}
+      },
+      "LAyWCsSMsZdJ2ATJ": {
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [],
+          "grants": [
+            "saves:dex",
+            "saves:int"
+          ],
+          "mode": "default"
+        },
+        "_id": "LAyWCsSMsZdJ2ATJ",
+        "type": "Trait",
+        "level": 1,
+        "classRestriction": "primary",
+        "value": {}
+      },
+      "AgGJRJg1aBbIZSvR": {
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [],
+          "grants": [
+            "saves:wis",
+            "saves:cha"
+          ],
+          "mode": "default"
+        },
+        "_id": "AgGJRJg1aBbIZSvR",
+        "type": "Trait",
+        "level": 15,
+        "classRestriction": "",
+        "value": {}
+      },
+      "6NnIdq6rllmsP4jI": {
+        "configuration": {
+          "allowReplacements": true,
+          "choices": [
+            {
+              "count": 1,
+              "pool": [
+                "skills:acr",
+                "skills:ath",
+                "skills:dec",
+                "skills:ins",
+                "skills:itm",
+                "skills:inv",
+                "skills:prc",
+                "skills:per",
+                "skills:slt",
+                "skills:ste"
+              ]
+            }
+          ],
+          "grants": [],
+          "mode": "default"
+        },
+        "_id": "6NnIdq6rllmsP4jI",
+        "type": "Trait",
+        "level": 1,
+        "name": "Skill Proficiencies",
+        "classRestriction": "secondary",
+        "value": {}
+      },
+      "B1jvLh6ceQyeS7WT": {
+        "configuration": {
+          "allowReplacements": true,
+          "choices": [
+            {
+              "count": 4,
+              "pool": [
+                "skills:acr",
+                "skills:ath",
+                "skills:dec",
+                "skills:ins",
+                "skills:itm",
+                "skills:inv",
+                "skills:prc",
+                "skills:per",
+                "skills:slt",
+                "skills:ste"
+              ]
+            }
+          ],
+          "grants": [],
+          "mode": "default"
+        },
+        "_id": "B1jvLh6ceQyeS7WT",
+        "type": "Trait",
+        "level": 1,
+        "name": "Skill Proficiencies",
+        "classRestriction": "primary",
+        "value": {}
+      },
+      "ICzoSwmftFIhWaNe": {
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [
+            {
+              "count": 2,
+              "pool": [
+                "skills:*",
+                "tool:thief"
+              ]
+            }
+          ],
+          "grants": [],
+          "mode": "expertise"
+        },
+        "_id": "ICzoSwmftFIhWaNe",
+        "type": "Trait",
+        "level": 1,
+        "name": "Expertise",
+        "value": {}
+      },
+      "zodUPCGxND77hQr0": {
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [
+            {
+              "count": 2,
+              "pool": [
+                "skills:*",
+                "tool:thief"
+              ]
+            }
+          ],
+          "grants": [],
+          "mode": "expertise"
+        },
+        "_id": "zodUPCGxND77hQr0",
+        "type": "Trait",
+        "level": 6,
+        "name": "Expertise",
+        "value": {}
+      },
+      "M5QNylAGOZb2Gzbo": {
+        "configuration": {
+          "allowReplacements": true,
+          "choices": [
+            {
+              "count": 2,
+              "pool": [
+                "languages:exotic:cant"
+              ]
+            }
+          ],
+          "grants": [],
+          "mode": "default"
+        },
+        "_id": "M5QNylAGOZb2Gzbo",
+        "type": "Trait",
+        "level": 1,
+        "name": "Thieves’ Cant",
+        "value": {}
+      },
+      "T7xF2gH6pJjR7zn3": {
+        "configuration": {
+          "allowReplacements": true,
+          "choices": [],
+          "grants": [
+            "tool:thief"
+          ],
+          "mode": "default"
+        },
+        "_id": "T7xF2gH6pJjR7zn3",
+        "type": "Trait",
+        "level": 1,
+        "name": "Tool Proficiencies",
+        "classRestriction": "secondary",
+        "value": {}
+      },
+      "hgeQjr1DhUbTzJtu": {
+        "configuration": {
+          "allowReplacements": true,
+          "choices": [],
+          "grants": [
+            "tool:thief"
+          ],
+          "mode": "default"
+        },
+        "_id": "hgeQjr1DhUbTzJtu",
+        "type": "Trait",
+        "level": 1,
+        "name": "Tool Proficiencies",
+        "classRestriction": "primary",
+        "value": {}
+      },
+      "3vf3p4XTq0MXSlYy": {
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [],
+          "grants": [
+            "armor:lgt"
+          ],
+          "mode": "default"
+        },
+        "_id": "3vf3p4XTq0MXSlYy",
+        "type": "Trait",
+        "level": 1,
+        "name": "Armor Training",
+        "classRestriction": "secondary",
+        "value": {}
+      },
+      "WI3zoFvwPpIWLNLs": {
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [],
+          "grants": [
+            "armor:lgt"
+          ],
+          "mode": "default"
+        },
+        "_id": "WI3zoFvwPpIWLNLs",
+        "type": "Trait",
+        "level": 1,
+        "name": "Armor Training",
+        "classRestriction": "primary",
+        "value": {}
+      },
+      "kwD6ox9ezCdazeld": {
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [],
+          "grants": [
+            "weapon:sim",
+            "weapon:mar:handcrossbow",
+            "weapon:mar:rapier",
+            "weapon:mar:scimitar",
+            "weapon:mar:shortsword",
+            "weapon:mar:whip"
+          ],
+          "mode": "default"
+        },
+        "_id": "kwD6ox9ezCdazeld",
+        "type": "Trait",
+        "level": 1,
+        "name": "Weapon Proficiencies",
+        "classRestriction": "primary",
+        "value": {}
+      },
+      "XZ7XiERhX9WpVVDA": {
+        "configuration": {
+          "cap": 2,
+          "fixed": {},
+          "locked": [],
+          "points": 2,
+          "recommendation": null
+        },
+        "_id": "XZ7XiERhX9WpVVDA",
+        "type": "AbilityScoreImprovement",
+        "level": 4,
+        "name": "Ability Score Improvement",
+        "value": {}
+      },
+      "CxqsB79K6AMtJdRw": {
+        "configuration": {
+          "cap": 2,
+          "fixed": {},
+          "locked": [],
+          "points": 2,
+          "recommendation": null
+        },
+        "_id": "CxqsB79K6AMtJdRw",
+        "type": "AbilityScoreImprovement",
+        "level": 8,
+        "name": "8: Ability Score Improvement",
+        "value": {}
+      },
+      "Ru3rO5xlti1YSOpi": {
+        "configuration": {
+          "cap": 2,
+          "fixed": {},
+          "locked": [],
+          "points": 2,
+          "recommendation": null
+        },
+        "_id": "Ru3rO5xlti1YSOpi",
+        "type": "AbilityScoreImprovement",
+        "level": 10,
+        "name": "10: Ability Score Improvement",
+        "value": {}
+      },
+      "pGJaTAWq0YeyxrrB": {
+        "configuration": {
+          "cap": 2,
+          "fixed": {},
+          "locked": [],
+          "points": 2,
+          "recommendation": null
+        },
+        "_id": "pGJaTAWq0YeyxrrB",
+        "type": "AbilityScoreImprovement",
+        "level": 12,
+        "name": "12: Ability Score Improvement",
+        "value": {}
+      },
+      "Wfwo3ffenYIolma1": {
+        "configuration": {
+          "cap": 2,
+          "fixed": {},
+          "locked": [],
+          "points": 2,
+          "recommendation": null
+        },
+        "_id": "Wfwo3ffenYIolma1",
+        "type": "AbilityScoreImprovement",
+        "level": 16,
+        "name": "16: Ability Score Improvement",
+        "value": {}
+      },
+      "T5UqMg2cKV8Yu8HN": {
+        "configuration": {
+          "cap": 2,
+          "fixed": {},
+          "locked": [],
+          "points": 2,
+          "recommendation": null
+        },
+        "_id": "T5UqMg2cKV8Yu8HN",
+        "type": "AbilityScoreImprovement",
+        "level": 19,
+        "name": "Epic Boon",
+        "value": {}
+      },
+      "S8pvzsNygqFFBWJl": {
+        "configuration": {
+          "identifier": "cunning-strike-uses",
+          "type": "number",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "5": {
+              "value": 1
+            },
+            "11": {
+              "value": 2
+            }
+          }
+        },
+        "_id": "S8pvzsNygqFFBWJl",
+        "type": "ScaleValue",
+        "name": "Cunning Strike Uses",
+        "value": {}
+      },
+      "lYOfQrSB5a6uei1I": {
+        "configuration": {
+          "identifier": "sneak-attack",
+          "type": "dice",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "1": {
+              "number": 1,
+              "faces": 6
+            },
+            "3": {
+              "number": 2,
+              "faces": 6
+            },
+            "5": {
+              "number": 3,
+              "faces": 6
+            },
+            "7": {
+              "number": 4,
+              "faces": 6
+            },
+            "9": {
+              "number": 5,
+              "faces": 6
+            },
+            "11": {
+              "number": 6,
+              "faces": 6
+            },
+            "13": {
+              "number": 7,
+              "faces": 6
+            },
+            "15": {
+              "number": 8,
+              "faces": 6
+            },
+            "17": {
+              "number": 9,
+              "faces": 6
+            },
+            "19": {
+              "number": 10,
+              "faces": 6
+            }
+          }
+        },
+        "_id": "lYOfQrSB5a6uei1I",
+        "type": "ScaleValue",
+        "name": "Sneak Attack",
+        "value": {}
+      }
+    }
+  }
+}

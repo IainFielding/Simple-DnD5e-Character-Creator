@@ -2,6 +2,9 @@
   {{!-- Rich dnd5e item tooltip for any element backed by a compendium uuid. The
         `.loading[data-uuid]` placeholder is what dnd5e's tooltip observer fills in. --}}
   {{#*inline "itemTip"}} data-tooltip="<section class='loading' data-uuid='{{uuid}}'><i class='fas fa-spinner fa-spin-pulse'></i></section>" data-tooltip-class="dnd5e2 dnd5e-tooltip item-tooltip themed theme-light"{{/inline}}
+  {{!-- The same, for a trait option's explainer (`tipUuid`): a skill or ability's rules page, or a
+        tool or weapon item. dnd5e's own text, loaded on hover; see data/trait-tips.mjs. --}}
+  {{#*inline "traitTip"}} data-tooltip="<section class='loading' data-uuid='{{tipUuid}}'><i class='fas fa-spinner fa-spin-pulse'></i></section>" data-tooltip-class="dnd5e2 dnd5e-tooltip {{tipClass}} themed theme-light"{{/inline}}
 
   {{!-- One selectable option, rendered as a level-up-style card so the choice screen matches the
         level-up selections page. The image is optional — most creation choices (proficiencies,
@@ -14,13 +17,15 @@
             data-action="stepAction" data-step-action="{{#if stepAction}}{{stepAction}}{{else}}pick-choice{{/if}}"
             data-choice-source="{{source}}" data-sel-key="{{selKey}}" data-key="{{key}}" data-count="{{count}}"
             {{#if group}}data-group="{{group}}"{{/if}}
-            {{#if disabled}}disabled data-tooltip="{{disabledReason}}"{{else}}{{#if uuid}}{{> itemTip uuid=uuid}}{{else}}{{#if recommendTip}} data-tooltip="{{recommendTip}}"{{/if}}{{/if}}{{/if}}>
+            {{#if disabled}}disabled data-tooltip="{{disabledReason}}"{{else}}{{#if uuid}}{{> itemTip uuid=uuid}}{{else}}{{#if tipUuid}}{{> traitTip}}{{else}}{{#if recommendTip}} data-tooltip="{{recommendTip}}"{{/if}}{{/if}}{{/if}}{{/if}}>
       {{#if recommended}}<i class="creator-choice-card-star fa-solid fa-star" aria-hidden="true"></i>{{/if}}
       {{!-- Already held from another source: the level-up trait screen's "Known" badge, so the
             reason reads without hovering; the tooltip names the source. --}}
       {{#if known}}<span class="creator-choice-card-badge">{{localize "sogrom-dnd5e-character-creator.levelup.step.traits.known"}}</span>{{/if}}
       {{#if img}}<img class="creator-choice-card-img" src="{{img}}" alt="">{{/if}}
       <span class="creator-choice-card-name">{{label}}</span>
+      {{!-- The ability the option runs on; gold when it is one of the character's best. --}}
+      {{#if abilityAbbr}}<span class="creator-choice-card-ability {{#if abilityStrong}}is-strong{{/if}}">{{abilityAbbr}}</span>{{/if}}
       {{#if isSelected}}<span class="creator-choice-card-check"><i class="fa-solid fa-check"></i></span>{{/if}}
     </button>
   </li>
@@ -68,18 +73,20 @@
         {{#if hint}}<div class="creator-choice-hint">{{{hint}}}</div>{{/if}}
         {{#if emptyNote}}<p class="creator-choice-empty">{{emptyNote}}</p>{{/if}}
         {{#if heldNote}}<p class="creator-choice-empty">{{heldNote}}</p>{{/if}}
+        {{#if editionNote}}<p class="creator-choice-edition-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{editionNote}}</p>{{/if}}
+        {{#if abilityLegend}}<p class="creator-choice-legend">{{abilityLegend}}</p>{{/if}}
 
         {{#if groups}}
           {{#each groups}}
           <div class="creator-choice-group">
             <span class="creator-choice-group-label">{{label}}</span>
-            <ul class="creator-choice-grid">
+            <ul class="creator-choice-grid {{#if ../rowCards}}creator-choice-grid--rows{{/if}}">
               {{#each options}}{{> choiceOption}}{{/each}}
             </ul>
           </div>
           {{/each}}
         {{else}}
-          <ul class="creator-choice-grid">
+          <ul class="creator-choice-grid {{#if rowCards}}creator-choice-grid--rows{{/if}}">
             {{#each options}}{{> choiceOption}}{{/each}}
           </ul>
         {{/if}}

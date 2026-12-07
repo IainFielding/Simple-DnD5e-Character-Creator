@@ -93,7 +93,9 @@ const DRAFT_FIELDS = {
   // Whether they asked for a sheet PDF once the build finishes.
   exportPdf: "value",
   // Whether the character joins the primary party at Create.
-  joinParty: "value"
+  joinParty: "value",
+  // The player a GM is giving the character to at Create.
+  giveTo: "value"
 };
 
 /* -------------------------------------------- */

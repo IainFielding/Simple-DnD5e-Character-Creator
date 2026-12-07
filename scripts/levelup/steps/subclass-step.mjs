@@ -39,9 +39,22 @@ export const subclassStep = {
     // The subclass the class's World of Warcraft specialization names, badged on its card.
     const spec = await specializationOf(record.advancement.item);
     const suggested = recommendsAny(spec, "subclass") ? t("step.class.spec.recommended", { spec: spec.name }) : null;
+    // The subclass the class itself suggests, which the driver starts the decision on. Badged the
+    // same way, so a player arriving at a ready-made pick can see where it came from.
+    const classSuggested = fixed ? null : suggestedSubclass(record);
+    const classLabel = classSuggested ? t("levelup.step.subclass.suggested", { class: record.advancement.item.name }) : null;
     const cards = (await source.subclasses(identifier, { rules }))
       .filter(c => !fixed || (c.uuid === fixed))
-      .map(c => ({ ...c, selected: c.uuid === sub.uuid, suggested: recommends(spec, "subclass", c) ? suggested : null }));
+      .map(c => ({
+        ...c, selected: c.uuid === sub.uuid,
+        suggested: recommends(spec, "subclass", c) ? suggested : ((c.uuid === classSuggested) ? classLabel : null)
+      }));
+    // A suggestion the list does not carry (filed in another pack or edition) is still the one held,
+    // so it is shown rather than leaving a ticked-off step with nothing selected in it.
+    if ( sub.chosen && !cards.some(c => c.selected) ) {
+      cards.unshift({ uuid: sub.uuid, name: sub.name, img: sub.img, selected: true,
+        suggested: (sub.uuid === classSuggested) ? classLabel : null });
+    }
     const detail = sub.uuid ? await source.detail(sub.uuid) : null;
     const groups = sub.uuid ? await source.advancementGroups(sub.uuid) : null;
 
@@ -79,4 +92,9 @@ export const subclassStep = {
 function fixedSubclass(record) {
   const suggested = record?.advancement?.configuration?.suggested;
   return (suggested?.fixed && suggested.uuid) ? suggested.uuid : null;
+}
+
+/** The subclass a class's Subclass advancement suggests (`suggested.uuid`), fixed or not, or null. */
+function suggestedSubclass(record) {
+  return record?.advancement?.configuration?.suggested?.uuid || null;
 }
