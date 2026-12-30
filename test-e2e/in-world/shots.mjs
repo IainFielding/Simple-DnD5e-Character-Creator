@@ -20,6 +20,7 @@ const { StoreConfigApp } = await import(`${MODULE}/app/store-config.mjs`);
 const { MagicShopConfigApp } = await import(`${MODULE}/app/magic-shop-config.mjs`);
 const { magicEntryFromItem } = await import(`${MODULE}/data/magic-shop.mjs`);
 const { applyQuickBuild } = await import(`${MODULE}/data/quick-build.mjs`);
+const { thresholdRollName, thresholdSelect } = await import(`${MODULE}/app/threshold.mjs`);
 const { getSources, warmStatus } = await import(`${MODULE}/data/source-cache.mjs`);
 const { launchWindowOptions, MODULE_ID, SETTINGS } = await import(`${MODULE}/config.mjs`);
 
@@ -732,14 +733,16 @@ export async function entry(arg = "chooser") {
     if ( species ) {
       const card = find(source.species(), species);
       if ( !card ) throw new Error(`no species matching "${species}"`);
-      app.state.speciesUuid = card.uuid;
-      app.state.originAsi.species = await source.abilityScoreIncrease(card.uuid);
+      // Through the screen's own select, which drops the rolled species' lineage and settles one of
+      // the new species' own. Writing the uuid alone captioned the card "Elf (Forest Gnome)".
+      // The fixed rng takes the first lineage, so the picture doesn't change between runs.
+      await thresholdSelect(app._ctx(), "species", card.uuid, { rng: () => 0 });
+      thresholdRollName(app._ctx());
     }
     if ( background ) {
       const card = find(source.backgrounds(), background);
       if ( !card ) throw new Error(`no background matching "${background}"`);
-      app.state.backgroundUuid = card.uuid;
-      app.state.originAsi.background = await source.abilityScoreIncrease(card.uuid);
+      await thresholdSelect(app._ctx(), "background", card.uuid);
     }
   }
 
