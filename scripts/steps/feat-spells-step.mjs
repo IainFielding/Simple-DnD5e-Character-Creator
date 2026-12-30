@@ -2,7 +2,7 @@ import { t } from "../config.mjs";
 import { advancementArray, advancementTitle} from "../data/advancement-util.mjs";
 import { MAGIC_INITIATE_LISTS, spellFilterOptions } from "../data/spell-source.mjs";
 import { spellKey } from "../data/spell-identity.mjs";
-import { readableDoc } from "../data/warcraft.mjs";
+import { markUnmetPrereqSpells, prerequisiteKeysOfBuild, readableDoc } from "../data/warcraft.mjs";
 
 /**
  * The Feat Spells step: the spell picks a feat defers to the player — the Magic Initiate shape and
@@ -638,6 +638,9 @@ async function spellBrowser(state, grant, listId, spells, owned = new Set()) {
     count: list.length,
     // The same toolbar as the class spell list: level, school, casting time, range and properties.
     ...spellFilterOptions(list, t),
+    // And the World of Warcraft prerequisite filter: Magic Initiate (Wizard) draws on the Wizard list,
+    // which holds the Mage's and the Nightborne's spells; the prerequisite is the character's, not the feat's.
+    prereqFilter: markUnmetPrereqSpells(list, prerequisiteKeysOfBuild(state)),
     focused,
     selectedCantrips,
     selectedSpells,

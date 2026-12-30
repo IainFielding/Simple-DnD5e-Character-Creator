@@ -131,7 +131,8 @@ export const SPELL_FILTER_CONTROLS = [
   { selector: "[data-spell-filter-school]", stateKey: "spellSchoolFilter", event: "change" },
   { selector: "[data-spell-filter-prop]", stateKey: "spellPropFilter", event: "change" },
   { selector: "[data-spell-filter-casting]", stateKey: "spellCastingFilter", event: "change" },
-  { selector: "[data-spell-filter-range]", stateKey: "spellRangeFilter", event: "change" }
+  { selector: "[data-spell-filter-range]", stateKey: "spellRangeFilter", event: "change" },
+  { selector: "[data-spell-filter-prereq]", stateKey: "spellPrereqFilter", event: "change" }
 ];
 
 /**
@@ -410,7 +411,8 @@ export class CreatorShellBase extends HandlebarsApplicationMixin(ApplicationV2) 
 
   /**
    * Hide pick-rows that don't match the active spell filters — name search, spell level, school,
-   * property, casting time, range, and a level-up spell-level chip (that level and below) —
+   * property, casting time, range, the World of Warcraft prerequisite filter (on by default), and a level-up
+   * spell-level chip (that level and below) —
    * combined: a row must satisfy every active one to show. Each control reads its value straight
    * from the DOM so any of them can drive the same pass, and nothing re-renders, so the search
    * field keeps focus while typing.
@@ -430,12 +432,17 @@ export class CreatorShellBase extends HandlebarsApplicationMixin(ApplicationV2) 
     const prop = valueOf("data-spell-filter-prop");
     const casting = valueOf("data-spell-filter-casting");
     const range = valueOf("data-spell-filter-range");
+    // On unless the player chose "all" — and only while its control is on screen, which it is only
+    // when some row's prerequisite is unmet (see module:data/warcraft.isUnmetPrereqSpell).
+    const prereqControl = root.querySelector("[data-spell-filter-prereq]");
+    const prereqOnly = !!prereqControl && (prereqControl.value !== "all");
     // A chip filter only counts while its chip is on screen: the chips live on the Spells and
     // Spellbook tabs, and a cap left set must not empty the Cantrips tab of its level-0 rows.
     const capWant = this.state?.spellCapFilter ?? "";
     const cap = (capWant && root.querySelector(`[data-spell-cap-level="${capWant}"]`)) ? Number(capWant) : 0;
 
     const [propKey, propWant] = prop ? prop.split(":") : [];
+    let prereqHid = false;
     for ( const row of root.querySelectorAll(".creator-pickrow") ) {
       const has = propKey ? (row.dataset.props ?? "").split(" ").includes(propKey) : false;
       const matches = (!needle || (row.dataset.name ?? "").toLowerCase().includes(needle))
@@ -444,7 +451,9 @@ export class CreatorShellBase extends HandlebarsApplicationMixin(ApplicationV2) 
         && (!propKey || (has === (propWant === "yes")))
         && (!casting || (row.dataset.casting ?? "") === casting)
         && (!range || (row.dataset.range ?? "") === range)
+        && (!prereqOnly || !("prereqUnmet" in row.dataset))
         && (!cap || (Number(row.dataset.level) <= cap));
+      if ( !matches && prereqOnly && ("prereqUnmet" in row.dataset) ) prereqHid = true;
       (row.closest("li") ?? row).classList.toggle("is-hidden", !matches);
     }
     for ( const chip of root.querySelectorAll("[data-spell-cap-level]") ) {
@@ -452,7 +461,7 @@ export class CreatorShellBase extends HandlebarsApplicationMixin(ApplicationV2) 
       chip.classList.toggle("is-active", on);
       chip.setAttribute("aria-pressed", String(on));
     }
-    this._afterFilter(needle, !!(level || school || prop || casting || range || cap));
+    this._afterFilter(needle, !!(level || school || prop || casting || range || cap || prereqHid));
   }
 
   /**

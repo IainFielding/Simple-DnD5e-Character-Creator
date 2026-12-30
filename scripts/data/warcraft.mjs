@@ -1,4 +1,5 @@
 import { log } from "../config.mjs";
+import { chosenLineage } from "./lineage-name.mjs";
 
 /**
  * D&D World of Warcraft support: its hero classes and its Renown choices.
@@ -124,6 +125,219 @@ export function warcraftSourceBook() {
 
 /** Hero identifier → promise of its enriched description. Cleared with the sources. */
 const HERO_TEXT = new Map();
+
+/* -------------------------------------------- */
+/*  Spells with a prerequisite                  */
+/* -------------------------------------------- */
+
+/** Promise of the prerequisite spell gates, built once. Cleared with the sources. */
+let PREREQ_SPELLS = null;
+
+/** The module's lineages (`{identifier, name, uuid}`), read with the gates. Cleared with them. */
+let LINEAGES = [];
+
+/**
+ * The spells only some characters may learn — spell uuid → `{key, name}`, where `key` is
+ * `hero:<identifier>` or `lineage:<identifier>` and `name` is what the row shows ("Mage", "Nightborne").
+ *
+ * The module puts these spells on ordinary class lists: Frost Nova is on the Wizard list, so every
+ * Wizard is offered it, and Arcane Pulse is there too. What says Frost Nova is the Mage's is its own
+ * description, "*Prerequisite: Mage Subclass*" (the book calls a hero class a subclass there), and
+ * Arcane Pulse's says "*Prerequisite: Nightborne Elf*". That line is the rule: a spell is gated when
+ * its description names one of the module's hero classes or lineages as its prerequisite, and only
+ * then. A hero class is checked first, so a lineage can never claim a hero's spell.
+ *
+ * The candidates are the module's own spells (about eighty, loaded once). Each description's
+ * prerequisite is read by {@link prerequisiteText} and matched by {@link prerequisiteFor}.
+ *
+ * Empty without the module. A pack that fails to load is skipped, never fatal.
+ * @returns {Promise<Map<string, {key: string, name: string}>>}
+ */
+export function prerequisiteSpellGates() {
+  const config = wowConfig();
+  if ( !config ) return Promise.resolve(new Map());
+  PREREQ_SPELLS ??= (async () => {
+    const packs = [...(game.packs ?? [])].filter(p => (p.metadata?.packageName === PACKAGE) && (p.documentName === "Item"));
+    const lineages = [];
+    const spells = [];
+    for ( const pack of packs ) {
+      try {
+        const index = await pack.getIndex({ fields: ["type", "system.type", "system.identifier"] });
+        for ( const e of index ) {
+          if ( (e.type === "feat") && (e.system?.type?.value === "race") && (e.system?.type?.subtype === "lineage") ) {
+            lineages.push({ identifier: e.system?.identifier || e.name, name: e.name, uuid: e.uuid ?? `Compendium.${pack.collection}.Item.${e._id}` });
+          }
+        }
+        const ids = [...index].filter(e => e.type === "spell").map(e => e._id);
+        if ( ids.length ) spells.push(...await pack.getDocuments({ _id__in: ids }));
+      } catch ( err ) {
+        log(`warcraft: could not read the spells in ${pack.collection}`, err);
+      }
+    }
+    LINEAGES = lineages;
+    const heroes = Object.keys(config.heroClasses ?? {}).flatMap(id => heroClassesFor(id));
+    const gates = new Map();
+    for ( const spell of spells ) {
+      const gate = prerequisiteFor(prerequisiteText(spell.system?.description?.value), heroes, lineages);
+      if ( gate ) gates.set(spell.uuid, gate);
+    }
+    return gates;
+  })().catch(err => {
+    PREREQ_SPELLS = null;
+    log("warcraft: could not read the spells with a prerequisite", err);
+    return new Map();
+  });
+  return PREREQ_SPELLS;
+}
+
+/**
+ * The prerequisite a spell's description states, or "" — "Mage Subclass" from
+ * `<p><em>Prerequisite: Mage Subclass</em></p>`. The book writes it as an italic paragraph opening
+ * the description, "Label: Value"; that shape is read whatever the label says, so a translated book
+ * still answers, and an English "Prerequisite:" anywhere in the text is read too. **Pure.**
+ * @param {string} html
+ * @returns {string}
+ */
+export function prerequisiteText(html) {
+  const text = String(html ?? "");
+  const lead = text.match(/^\s*<p>\s*<em>(?:<strong>)?\s*[^<:]+:\s*([^<]+?)\s*(?:<\/strong>)?<\/em>\s*<\/p>/i);
+  if ( lead ) return lead[1];
+  return text.match(/Prerequisites?\s*:\s*([^<]+)/i)?.[1]?.trim() ?? "";
+}
+
+/**
+ * Whether a prerequisite opens with a name: the name, then anything but a letter, so "Mage Subclass",
+ * "Magier-Unterklasse" and "Nightborne Elf" open with "Mage", "Magier" and "Nightborne", while
+ * "Demon Hunter Subclass" does not open with "Hunter" and "Nightborne Elf" not with "Night Elf".
+ */
+function opensWith(value, name) {
+  const lower = String(value ?? "").toLowerCase();
+  const n = String(name ?? "").toLowerCase();
+  return !!n && lower.startsWith(n) && !/\p{L}/u.test(lower.charAt(n.length));
+}
+
+/** A name as an identifier: "Death Knight Subclass" → `death-knight-subclass`. */
+const slugOf = name => String(name ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/**
+ * The hero class a prerequisite names, or null. The prerequisite must *start* with the hero — its
+ * translated name, or its identifier's words ("death-knight" → "Death Knight Subclass") — so
+ * "Demon Hunter Subclass" is the Demon Hunter's and never the Hunter's. **Pure.**
+ * @param {string} prerequisite
+ * @param {{identifier: string, name: string}[]} heroes
+ * @returns {{identifier: string, name: string}|null}
+ */
+export function heroForPrerequisite(prerequisite, heroes) {
+  const value = String(prerequisite ?? "").trim();
+  if ( !value ) return null;
+  const slug = slugOf(value);
+  return heroes.find(h => opensWith(value, h.name) || (slug === h.identifier) || slug.startsWith(`${h.identifier}-`)) ?? null;
+}
+
+/**
+ * The lineage a prerequisite names, or null: it must start with the lineage's name — "Nightborne
+ * Elf" is the Nightborne's, "Void Elf" the Void Elf's. The longest name wins, so a lineage whose
+ * name begins another's never takes its spells. **Pure.**
+ * @param {string} prerequisite
+ * @param {{identifier: string, name: string}[]} lineages
+ * @returns {{identifier: string, name: string}|null}
+ */
+export function lineageForPrerequisite(prerequisite, lineages) {
+  const value = String(prerequisite ?? "").trim();
+  if ( !value ) return null;
+  return [...lineages].sort((a, b) => (b.name?.length ?? 0) - (a.name?.length ?? 0))
+    .find(l => opensWith(value, l.name)) ?? null;
+}
+
+/**
+ * The gate a prerequisite sets — a hero class first, else a lineage — as `{key, name}`, or null.
+ * **Pure.**
+ * @param {string} prerequisite
+ * @param {{identifier: string, name: string}[]} heroes
+ * @param {{identifier: string, name: string}[]} lineages
+ * @returns {{key: string, name: string}|null}
+ */
+export function prerequisiteFor(prerequisite, heroes, lineages) {
+  const hero = heroForPrerequisite(prerequisite, heroes);
+  if ( hero ) return { key: `hero:${hero.identifier}`, name: hero.name };
+  const lineage = lineageForPrerequisite(prerequisite, lineages);
+  if ( lineage ) return { key: `lineage:${lineage.identifier}`, name: lineage.name };
+  return null;
+}
+
+/**
+ * The prerequisites a character meets, as gate keys: `hero:<id>` for the module's flag on each class
+ * item, `lineage:<identifier>` for each lineage item it holds, plus any extra item (a level-up's
+ * incoming multiclass, still on the clone). An empty set for a character with none.
+ * @param {Actor5e|null} actor
+ * @param {...(Item5e|null)} extra
+ * @returns {Set<string>}
+ */
+export function prerequisiteKeysOf(actor, ...extra) {
+  const items = [...(actor?.items ?? []), ...extra].filter(Boolean);
+  const keys = new Set();
+  for ( const item of items ) {
+    const hero = (item.type === "class") ? (item.getFlag?.(FLAG, "heroClass") ?? item.flags?.[FLAG]?.heroClass) : null;
+    if ( hero ) keys.add(`hero:${hero}`);
+    const type = item.system?.type;
+    if ( (item.type === "feat") && (type?.value === "race") && (type?.subtype === "lineage") && item.system?.identifier ) {
+      keys.add(`lineage:${item.system.identifier}`);
+    }
+  }
+  return keys;
+}
+
+/**
+ * The prerequisites a creator build meets: its hero class (`state.heroClass`) and the lineage
+ * chosen for its species ({@link chosenLineage}), matched to the module's lineages by identifier,
+ * uuid or name — whichever the option carries.
+ * @param {object} state   A CreatorState.
+ * @returns {Set<string>}
+ */
+export function prerequisiteKeysOfBuild(state) {
+  const keys = new Set();
+  if ( state?.heroClass ) keys.add(`hero:${state.heroClass}`);
+  const option = chosenLineage(state);
+  if ( option ) {
+    const ref = String(option.key ?? option.uuid ?? "");
+    const lineage = LINEAGES.find(l => (option.identifier && (l.identifier === option.identifier))
+      || (l.uuid && ((l.uuid === option.uuid) || (l.uuid === ref) || ref.endsWith(l.uuid))))
+      ?? LINEAGES.find(l => l.name === option.label);
+    if ( lineage ) keys.add(`lineage:${lineage.identifier}`);
+    else if ( option.identifier ) keys.add(`lineage:${option.identifier}`);
+  }
+  return keys;
+}
+
+/**
+ * Whether a spell card has a prerequisite the character does not meet: it carries a gate (stamped
+ * by the spell source from {@link prerequisiteSpellGates}) missing from `have`. **Pure.**
+ * @param {{prereqKey?: string}} spell
+ * @param {Set<string>} have   The character's gate keys ({@link prerequisiteKeysOf}).
+ * @returns {boolean}
+ */
+export function isUnmetPrereqSpell(spell, have) {
+  return !!spell?.prereqKey && !have?.has(spell.prereqKey);
+}
+
+/**
+ * Flag a spell step's rows for the prerequisite filter: `prereqUnmet` on each row whose
+ * prerequisite the character does not meet. Answers whether any row was flagged — the step's cue to
+ * render the filter control, which is otherwise left off the toolbar. **Pure** apart from the rows,
+ * which must be the step's own copies, never the spell source's memoised cards.
+ * @param {object[]} rows
+ * @param {Set<string>} have   The character's gate keys.
+ * @returns {boolean}
+ */
+export function markUnmetPrereqSpells(rows, have) {
+  let any = false;
+  for ( const row of rows ) {
+    if ( !isUnmetPrereqSpell(row, have) ) continue;
+    row.prereqUnmet = true;
+    any = true;
+  }
+  return any;
+}
 
 /**
  * A page's text without the art it opens with: a leading paragraph holding nothing but an `@Embed`.
@@ -327,6 +541,8 @@ const DOCS = new Map();
 /** Forget the transformed documents — called when the enabled sources or the Renown rule change. */
 export function resetWarcraftDocs() {
   HERO_TEXT.clear();
+  PREREQ_SPELLS = null;
+  LINEAGES = [];
   DOCS.clear();
 }
 

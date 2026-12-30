@@ -14,6 +14,9 @@
   character already has, offered as a swap-out candidate) and `swapMarked` (one picked for
   replacement). Both come through untouched when absent.
 
+  A World of Warcraft spell with a prerequisite (a hero class or a lineage) carries `prereqName` (shown as
+  a tag) and, when the character does not meet it, `prereqUnmet` — the prerequisite filter's input ({@link module:data/warcraft.isUnmetPrereqSpell}).
+
   Any row may also carry a state flag (`ownedTag` + `ownedTip`) without being owned: the spellbook's
   "Prepared" / "In book" / "Always" / "New", on both steps' Spellbook and Prepare tabs. A `granted`
   row is a spell a feature already gives the character, shown locked (with the owned tint) so the
@@ -25,6 +28,7 @@
           data-action="stepAction" data-step-action="focus-spell"
           data-uuid="{{uuid}}" data-name="{{name}}" data-level="{{level}}" data-school="{{school}}"
           data-props="{{propertyKeys}}" data-casting="{{castingTimeKey}}" data-range="{{rangeKey}}"
+          {{#if prereqUnmet}}data-prereq-unmet{{/if}}
           data-tooltip="{{ccItemTooltip uuid}}">
     <img class="creator-pickrow-img" src="{{img}}" alt="">
     <span class="creator-spellrow-text">
@@ -41,6 +45,14 @@
         {{#if isConcentration}}
         <span class="creator-spellrow-tag" data-tooltip="{{localize 'sogrom-dnd5e-character-creator.step.spells.concentration'}}">
           <i class="fa-solid fa-circle-dot" aria-hidden="true"></i>{{localize "sogrom-dnd5e-character-creator.step.spells.concentration"}}
+        </span>
+        {{/if}}
+        {{!-- A World of Warcraft spell's prerequisite: a hero class (Frost Nova: Mage) or a lineage
+              (Arcane Pulse: Nightborne). Shown on every such row, met or not, so the prerequisite
+              is never a surprise. --}}
+        {{#if prereqName}}
+        <span class="creator-spellrow-tag" data-tooltip="{{#if prereqHero}}{{localize 'sogrom-dnd5e-character-creator.levelup.step.spells.prereqTipHero' name=prereqName}}{{else}}{{localize 'sogrom-dnd5e-character-creator.levelup.step.spells.prereqTipLineage' name=prereqName}}{{/if}}">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>{{prereqName}}
         </span>
         {{/if}}
         {{#if isRitual}}

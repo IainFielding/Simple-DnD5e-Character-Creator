@@ -7,6 +7,7 @@ import { computeSpellPlan, applyLevelUpSpells } from "../levelup/steps/lvl-spell
 import { bookFreeUpdate, bookSpells } from "./spellbook.mjs";
 import { pickSpells } from "./quick-build.mjs";
 import { spellKey, ownedSpellKeys } from "./spell-identity.mjs";
+import { prerequisiteKeysOf, isUnmetPrereqSpell } from "./warcraft.mjs";
 
 /**
  * Quick Build's climb: carry a filled 1st-level character up to a higher starting level without
@@ -462,7 +463,10 @@ async function learnSpells(actor, classItem, profile, spells) {
   if ( !pool?.isSpellcaster ) return;
 
   const known = new Set(ownedSpellKeys(actor));
+  // A World of Warcraft spell whose prerequisite (hero class, lineage) is unmet is never picked.
+  const have = prerequisiteKeysOf(actor, classItem);
   const free = list => (list ?? []).filter(s => {
+    if ( isUnmetPrereqSpell(s, have) ) return false;
     const key = spellKey(s);
     return !key || !known.has(key);
   });

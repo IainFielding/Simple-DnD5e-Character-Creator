@@ -4,6 +4,7 @@ import { levelOneSpellLimits, spellFilterOptions, spellListNotice } from "../dat
 import { originGrantedSpellCards } from "./feat-spells-step.mjs";
 import { spellKey } from "../data/spell-identity.mjs";
 import { findSpecialization, recommends, recommendsAny } from "../data/specializations.mjs";
+import { markUnmetPrereqSpells, prerequisiteKeysOfBuild } from "../data/warcraft.mjs";
 
 /**
  * The Spells step: for a spellcasting class, choose the cantrips and level-1 spells
@@ -289,6 +290,10 @@ export const spellsStep = {
     // Filter dropdown options drawn from the active list, mirroring the level-up spell browser so
     // the two screens read the same. The level filter is only meaningful on the leveled tab.
     const filters = spellFilterOptions(list, t);
+    // World of Warcraft: spells whose prerequisite the build does not meet (the Mage's Frost Nova for
+    // a plain Wizard, the Nightborne's Arcane Pulse for any other elf) are flagged for the
+    // prerequisite filter, which is on by default.
+    filters.prereqFilter = markUnmetPrereqSpells(list, prerequisiteKeysOfBuild(state));
     const className = source?.card(state.classUuid)?.name ?? "";
     const listNotice = spellListNotice(data, state.spellListOverride, className);
     // Pin/compare, exactly as the class and origin pickers opt in — the shell owns the pins, the

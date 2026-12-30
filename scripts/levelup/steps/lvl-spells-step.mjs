@@ -6,6 +6,7 @@ import { recommends, specializationOf } from "../../data/specializations.mjs";
 import { planSpellReconciliation } from "../../build/spell-reconcile.mjs";
 import { swapAllowance } from "../../data/spell-swap.mjs";
 import { pinContext } from "../../app/compare.mjs";
+import { prerequisiteKeysOf, markUnmetPrereqSpells } from "../../data/warcraft.mjs";
 import { advancementArray } from "../../data/advancement-util.mjs";
 import { bookFreeUpdate, bookPicksOwed, bookSpells, bookTarget, spellbookRule } from "../../data/spellbook.mjs";
 import { canAddLevel, capSummary, ladderCaps, trimToCaps } from "../../data/spell-level-caps.mjs";
@@ -571,6 +572,10 @@ export const lvlSpellsStep = {
     // level 0); the rest apply to both. The <select> values mirror the row data-attributes the
     // client-side filter compares against ({@link CreatorShellBase#_applySpellFilters}).
     const filters = spellFilterOptions(list, t);
+    // World of Warcraft: spells whose prerequisite (a hero class, a lineage) the character does not
+    // meet are flagged for the prerequisite filter (on by default). The incoming class counts too — a
+    // multiclass into Wizard played as a Mage is offered the Mage's.
+    filters.prereqFilter = markUnmetPrereqSpells(list, prerequisiteKeysOf(state.actor, state.classItem));
     // Pin/compare, as the creation spell step and the origin pickers do. Owned swap-out rows are
     // pinnable too: "is the spell I already know still better than this one" is the same question.
     const pinned = pinContext(app?.pins, "spell", list);
