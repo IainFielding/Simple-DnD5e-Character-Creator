@@ -53,6 +53,19 @@
       </select>
     </label>
     {{/if}}
+    {{!-- World of Warcraft spells with a prerequisite — a hero class (Frost Nova: the Mage's) or a
+          lineage (Arcane Pulse: the Nightborne's). On by default (value ""), hiding those the
+          character does not meet. Rendered only when the list holds one, so a world without the
+          module never sees it. --}}
+    {{#if prereqFilter}}
+    <label class="creator-spell-filter" data-tooltip="{{localize 'sogrom-dnd5e-character-creator.levelup.step.spells.filterPrereqAria'}}">
+      <i class="fa-solid fa-shield-halved"></i>
+      <select data-spell-filter-prereq aria-label="{{localize 'sogrom-dnd5e-character-creator.levelup.step.spells.filterPrereqAria'}}">
+        <option value="">{{localize "sogrom-dnd5e-character-creator.levelup.step.spells.filterPrereqMet"}}</option>
+        <option value="all">{{localize "sogrom-dnd5e-character-creator.levelup.step.spells.filterPrereqAny"}}</option>
+      </select>
+    </label>
+    {{/if}}
     {{!-- Properties are grouped rather than listed flat: the same five keys appear twice, once as
           "only" and once as "without", and the group headings are what stop that reading as a
           duplicated menu. --}}

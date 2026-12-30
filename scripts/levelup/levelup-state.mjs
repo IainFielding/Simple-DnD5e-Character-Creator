@@ -204,6 +204,14 @@ export class LevelUpState {
   spellPropFilter = "";
   spellCastingFilter = "";
   spellRangeFilter = "";
+  /**
+   * The World of Warcraft prerequisite filter: "" (the default) hides spells whose prerequisite the
+   * character does not meet — a hero class (Frost Nova: the Mage's) or a lineage (Arcane Pulse: the
+   * Nightborne's) — and "all" shows them. Empty means *on* so the shared restore
+   * (`el.value = state[key] ?? ""`) lands on the default without a special case. Only rendered when
+   * the list holds such a spell.
+   */
+  spellPrereqFilter = "";
   /** The spell-level chip filtering the list to its level and below ("" for none). */
   spellCapFilter = "";
 
@@ -366,6 +374,7 @@ export class LevelUpState {
     this.spellPropFilter = "";
     this.spellCastingFilter = "";
     this.spellRangeFilter = "";
+    this.spellPrereqFilter = "";
     this.spellCapFilter = "";
     // The override answered "which list does *this* caster use", so it dies with the caster.
     this.spellListOverride = "";

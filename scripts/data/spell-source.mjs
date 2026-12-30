@@ -3,6 +3,7 @@ import { spellbookRule } from "./spellbook.mjs";
 import { advancementArray, advancementTitle} from "./advancement-util.mjs";
 import { getEnabledPacks, indexEntryFor, isUsableItemPack, loadDocument, packIndex, itemIndexFields } from "./compendium-util.mjs";
 import { forEachLimit, WARM_CONCURRENCY } from "./concurrency.mjs";
+import { prerequisiteSpellGates } from "./warcraft.mjs";
 
 /** The class spell lists a Magic Initiate-style feat can draw from — warmed up front so the
  *  feat-spells step opens instantly. Kept in sync with feat-spells-step's CLASS_LISTS. */
@@ -290,7 +291,7 @@ export class SpellSource {
       const promise = (async () => {
         const pool = await this.#fetchSpellPool();
         const entries = pool ? [...pool.values()].filter(e => withinLevel(e, maxLevel)) : await scanAllSpells(maxLevel);
-        const all = deduplicateSpells(entries.map(e => (e?.uuid ? buildSpellFromEntry(e) : e)).filter(Boolean));
+        const all = await stampPrereqGates(deduplicateSpells(entries.map(e => (e?.uuid ? buildSpellFromEntry(e) : e)).filter(Boolean)));
         const byName = (a, b) => a.name.localeCompare(b.name, game.i18n.lang);
         const byLevel = {};
         for ( let l = 0; l <= maxLevel; l++ ) byLevel[l] = all.filter(s => s.level === l).sort(byName);
@@ -330,8 +331,8 @@ export class SpellSource {
   }
 
   async #resolveList(classId, maxLevel) {
-    const all = deduplicateSpells(
-      await loadSpellsForClass(classId, maxLevel, "class", this.#fetchSpellPool()));
+    const all = await stampPrereqGates(deduplicateSpells(
+      await loadSpellsForClass(classId, maxLevel, "class", this.#fetchSpellPool())));
     const byName = (a, b) => a.name.localeCompare(b.name, game.i18n.lang);
     const byLevel = {};
     for ( let l = 0; l <= maxLevel; l++ ) byLevel[l] = all.filter(s => s.level === l).sort(byName);
@@ -355,8 +356,8 @@ export class SpellSource {
 
     const classId = doc.system?.identifier ?? doc.name?.toLowerCase() ?? "";
     const list = spellListFor(doc, classId, listType, listOverride);
-    const all = deduplicateSpells(
-      await loadSpellsForClass(list.id, maxSpellLevel, list.type, this.#fetchSpellPool()));
+    const all = await stampPrereqGates(deduplicateSpells(
+      await loadSpellsForClass(list.id, maxSpellLevel, list.type, this.#fetchSpellPool())));
     const byName = (a, b) => a.name.localeCompare(b.name, game.i18n.lang);
     const byLevel = {};
     for ( let l = 0; l <= maxSpellLevel; l++ ) byLevel[l] = all.filter(s => s.level === l).sort(byName);
@@ -419,8 +420,8 @@ export class SpellSource {
     const maxSpells = scaleCount(doc, classId, "spell", DEFAULT_LEVEL1_SPELLS);
 
     const list = spellListFor(doc, classId, "class", listOverride);
-    const all = deduplicateSpells(
-      await loadSpellsForClass(list.id, 1, list.type, this.#fetchSpellPool()));
+    const all = await stampPrereqGates(deduplicateSpells(
+      await loadSpellsForClass(list.id, 1, list.type, this.#fetchSpellPool())));
     const byName = (a, b) => a.name.localeCompare(b.name, game.i18n.lang);
     const cantrips = all.filter(s => s.level === 0).sort(byName);
     const level1 = all.filter(s => s.level === 1).sort(byName);
@@ -821,6 +822,26 @@ async function scanSpellsByClassTag(classId, maxLevel = 1) {
     }
   }
   return out;
+}
+
+/**
+ * Mark each card a World of Warcraft prerequisite gates — `prereqKey` (`hero:mage`,
+ * `lineage:nightborne-lineage`) and `prereqName` ("Mage", "Nightborne") — so every picker can tell
+ * Frost Nova, on the Wizard list but the Mage's alone, from the rest of the list
+ * ({@link module:data/warcraft.prerequisiteSpellGates}). The gate is a fact about the spell, not the
+ * build, so it rides on the memoised cards; whether a row is hidden is each step's call. Without the
+ * module nothing is stamped.
+ * @param {object[]} spells   Fresh cards, mutated.
+ * @returns {Promise<object[]>}
+ */
+async function stampPrereqGates(spells) {
+  const gates = await prerequisiteSpellGates();
+  if ( !gates.size ) return spells;
+  for ( const spell of spells ) {
+    const gate = gates.get(spell.uuid);
+    if ( gate ) Object.assign(spell, { prereqKey: gate.key, prereqName: gate.name, prereqHero: gate.key.startsWith("hero:") });
+  }
+  return spells;
 }
 
 /**

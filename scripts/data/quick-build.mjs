@@ -8,6 +8,7 @@ import { normalizePrepared, spellInfoFor, spellLimits } from "../steps/spells-st
 import { findSpecialization, recommendedInOrder } from "./specializations.mjs";
 import { generateName, speciesNameKey } from "./name-generator.mjs";
 import { chosenLineage } from "./lineage-name.mjs";
+import { isUnmetPrereqSpell, prerequisiteKeysOfBuild } from "./warcraft.mjs";
 
 /**
  * The Quick Build engine: fill the whole CreatorState from the selected class's suggestion
@@ -155,7 +156,11 @@ export async function applyQuickBuild({ state, source, spells, equipment }, {
     // offers another's, so a uuid comparison matches nothing in any world running the Player's
     // Handbook module beside the system's packs. See {@link originGrantedSpellKeys}.
     const granted = await originGrantedSpellKeys(state).catch(() => new Set());
+    // Nor a World of Warcraft spell whose prerequisite the build does not meet: a plain Wizard never
+    // auto-picks the Mage's Frost Nova, whatever the Spells step's prerequisite filter is set to.
+    const have = prerequisiteKeysOfBuild(state);
     const free = list => (list ?? []).filter(spell => {
+      if ( isUnmetPrereqSpell(spell, have) ) return false;
       const key = spellKey(spell);
       return !key || !granted.has(key);
     });
@@ -453,6 +458,7 @@ async function fillFeatSpells(state, source, spells, profile, classDoc) {
     .map(s => spellKey(s)).filter(Boolean));
   for ( const key of await originGrantedSpellKeys(state).catch(() => []) ) known.add(key);
   const classAbility = classDoc?.system?.spellcasting?.ability || null;
+  const have = prerequisiteKeysOfBuild(state);
 
   for ( const grant of state.featSpellCache ) {
     const list = grant.classList.length === 1
@@ -469,7 +475,7 @@ async function fillFeatSpells(state, source, spells, profile, classDoc) {
       const out = [];
       const add = s => {
         const key = s ? spellKey(s) : null;
-        if ( !s || (key && known.has(key)) || (out.length >= max) ) return;
+        if ( !s || (key && known.has(key)) || isUnmetPrereqSpell(s, have) || (out.length >= max) ) return;
         if ( key ) known.add(key);
         out.push(s.uuid);
       };

@@ -2,6 +2,22 @@
 
 All notable changes to the Simple D&D Character Creator.
 
+## 3.7.1
+
+### Changed
+
+- **World of Warcraft spells with a prerequisite are offered only to characters who meet it.** The
+  World of Warcraft module adds some spells to class lists that only certain characters may learn.
+  Each one's description says who: Frost Nova, on the Wizard list, needs the Mage hero class, and
+  Arcane Pulse, also on the Wizard list, needs the Nightborne lineage. Before, every Wizard was
+  offered both. Spell lists now hide a spell whose hero class or lineage your character doesn't
+  have. This applies when you create a character, when you level up, and to Magic Initiate. A new
+  **Prereq** filter on the spell list is set to **Prereq: met** by default. Set it to **Prereq: any**
+  to see them all. The filter appears only when the list has such a spell. Each of these spells
+  shows what it needs, such as **Mage** or **Nightborne**. Quick Build never chooses a spell your
+  character doesn't meet the prerequisite for. The prerequisites come from the World of Warcraft
+  module's own spells; the printed book lists some of these spells, such as Frost Nova, without one.
+
 ## 3.7.0
 
 ### Added

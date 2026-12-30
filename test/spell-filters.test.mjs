@@ -206,3 +206,44 @@ describe("the spell-level chip filter", () => {
     expect(shell.afterFilter.filtered).toBe(true);
   });
 });
+
+/**
+ * World of Warcraft's hero-class filter: on by default (the control's value is "" until the player
+ * picks "all"), hiding the rows marked `data-prereq-unmet` — another hero class's spells, which the
+ * module files on the base class's list (Frost Nova on the Wizard list is the Mage's).
+ */
+describe("the hero-class filter", () => {
+  const heroRows = () => [
+    row({ name: "Magic Missile", level: "1" }),
+    row({ name: "Frost Nova", level: "1", prereqUnmet: "" }),
+    row({ name: "Shield", level: "1" })
+  ];
+
+  it("hides another hero class's spells by default", () => {
+    const rows = heroRows();
+    const shell = shellLike(rows, { "data-spell-filter-prereq": "" });
+    apply(shell);
+    expect(visible(rows)).toEqual(["Magic Missile", "Shield"]);
+    expect(shell.afterFilter.filtered).toBe(true);
+  });
+
+  it("shows them all once the player asks for every hero class's spells", () => {
+    const rows = heroRows();
+    const shell = shellLike(rows, { "data-spell-filter-prereq": "all" });
+    apply(shell);
+    expect(visible(rows)).toEqual(["Magic Missile", "Frost Nova", "Shield"]);
+    expect(shell.afterFilter.filtered).toBe(false);
+  });
+
+  it("does nothing while its control is not rendered", () => {
+    const rows = heroRows();
+    apply(shellLike(rows));
+    expect(visible(rows)).toEqual(["Magic Missile", "Frost Nova", "Shield"]);
+  });
+
+  it("does not count as narrowing when it hid nothing", () => {
+    const shell = shellLike([row({ name: "Shield", level: "1" })], { "data-spell-filter-prereq": "" });
+    apply(shell);
+    expect(shell.afterFilter.filtered).toBe(false);
+  });
+});
